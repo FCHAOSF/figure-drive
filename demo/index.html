@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FigureDrive G1-05 · 两轴仿真台</title>
+<style>
+:root{
+  --bg:#0a0c10; --panel:#12161d; --line:#232c38; --fg:#e8eef6; --dim:#8b99ab;
+  --acc:#4da3ff; --acc2:#7cf0c0; --warn:#ffb020; --bad:#ff4d4f;
+  --pan:0deg; --pitch:0deg;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;background:radial-gradient(1200px 600px at 50% -10%,#1a2333 0%,#0a0c10 60%),var(--bg);
+  color:var(--fg);font:14px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  display:flex;flex-direction:column;min-height:100vh;overflow-x:hidden;
+}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:10px;font-weight:600}
+.brand b{color:var(--acc)}
+.brand span{color:var(--dim);font-weight:400;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:12px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;color:var(--dim);background:#0e1319;font-variant-numeric:tabular-nums}
+.chip.ok{color:#3ddc84;border-color:#1f6f45}
+.chip.bad{background:var(--bad);border-color:var(--bad);color:#fff;font-weight:600}
+
+main{flex:1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(330px,.7fr);min-height:0}
+@media (max-width:920px){main{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .hint{display:none}
+  .scene{min-height:380px}
+  .stageCard{min-height:460px}
+  .badge2{font-size:11px;padding:3px 9px}
+  footer{gap:10px 14px;font-size:11px}
+}
+
+/* ---------------- 3D 舞台 ---------------- */
+.stageCard{position:relative;display:flex;flex-direction:column;min-height:520px;overflow:hidden}
+.scene{position:relative;flex:1;perspective:1300px;perspective-origin:50% 44%;min-height:420px}
+.floor{
+  position:absolute;left:50%;top:72%;width:min(80%,560px);height:210px;transform:translate(-50%,-50%);
+  background:radial-gradient(closest-side,rgba(77,163,255,.20),rgba(77,163,255,.05) 55%,transparent 72%);
+  filter:blur(2px);
+}
+.floorRing{
+  position:absolute;left:50%;top:72%;width:min(62%,430px);height:150px;transform:translate(-50%,-50%);
+  border:1px solid rgba(140,180,230,.20);border-radius:50%;
+  box-shadow:0 0 0 1px rgba(140,180,230,.05) inset,0 30px 60px -30px rgba(0,0,0,.9);
+}
+.anchor{position:absolute;left:50%;top:71%;width:0;height:0;transform-style:preserve-3d;transform:scale(1.08)}
+.pan{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;transform:rotateY(var(--pan))}
+.disc{
+  position:absolute;left:-112px;top:-112px;width:224px;height:224px;border-radius:50%;
+  transform:rotateX(90deg);
+  background:radial-gradient(closest-side,rgba(38,52,70,.99) 56%,rgba(74,96,124,.96) 57%,rgba(15,21,29,.99) 100%);
+  box-shadow:0 0 0 2px rgba(140,180,240,.45),0 0 26px rgba(77,163,255,.16),0 24px 50px -12px #000;
+}
+.spoke{position:absolute;left:-108px;top:-1px;width:216px;height:2px;background:linear-gradient(90deg,transparent,rgba(120,180,255,.5),transparent)}
+.spoke.v{transform:rotate(90deg)}
+.spoke.d{transform:rotate(45deg);opacity:.5}
+.disc::after{content:"";position:absolute;inset:4px;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(150,195,245,.38) 0deg .9deg,transparent .9deg 9deg);
+  -webkit-mask:radial-gradient(closest-side,transparent 74%,#000 76% 95%,transparent 97%);
+  mask:radial-gradient(closest-side,transparent 74%,#000 76% 95%,transparent 97%)}
+.index{position:absolute;left:50%;top:-4px;width:0;height:0;margin-left:-6px;
+  border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:15px solid var(--acc);
+  filter:drop-shadow(0 0 6px rgba(77,163,255,.9))}
+.hex{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 14px var(--acc)}
+.column{
+  position:absolute;left:-19px;bottom:0;width:38px;height:122px;
+  background:linear-gradient(90deg,#182231,#3a4f68 45%,#182231);
+  border-radius:7px 7px 2px 2px;box-shadow:0 8px 22px rgba(0,0,0,.6),0 0 0 1px rgba(130,170,220,.16) inset;
+}
+.column.side{transform:rotateY(90deg)}
+.column.third{transform:rotateY(45deg)}
+.column.fourth{transform:rotateY(-45deg)}
+.collar{position:absolute;left:-26px;bottom:114px;width:52px;height:12px;border-radius:4px;background:linear-gradient(180deg,#40556e,#1b2532);box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.pitch{
+  position:absolute;left:0;bottom:122px;width:0;height:0;transform-style:preserve-3d;
+  transform:rotateX(var(--pitch));
+}
+.cradle{
+  position:absolute;left:-64px;bottom:0;width:128px;height:16px;border-radius:6px;
+  background:linear-gradient(180deg,#33455c,#161f2a);border:1px solid rgba(130,170,220,.28);
+  box-shadow:0 10px 22px rgba(0,0,0,.55);
+}
+.cradle.side{transform:rotateY(90deg)}
+.armPost{position:absolute;bottom:14px;width:12px;height:44px;border-radius:5px;
+  background:linear-gradient(180deg,#46607c,#1a2430);box-shadow:0 0 0 1px rgba(140,180,230,.18) inset}
+.armPost.l{left:-60px;transform:rotate(-7deg)}
+.armPost.r{left:48px;transform:rotate(7deg)}
+.figureWrap{position:absolute;left:-52px;bottom:20px;width:104px;height:186px;transform-style:preserve-3d}
+.figure{position:absolute;inset:0;transform-origin:50% 100%}
+.figure .part{position:absolute;background:linear-gradient(160deg,#f6f9fd,#c3d0e0 62%,#93a3b8);box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.head{left:50%;top:0;width:42px;height:42px;margin-left:-21px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff,#cbd7e6 58%,#96a6bb)!important}
+.neck{left:50%;top:38px;width:13px;height:9px;margin-left:-6.5px;border-radius:3px}
+.torso{left:50%;top:45px;width:42px;height:70px;margin-left:-21px;border-radius:15px 15px 11px 11px}
+.arm{top:51px;width:12px;height:58px;border-radius:6px;transform-origin:50% 4px}
+.arm.l{left:50%;margin-left:-28px;transform:rotate(8deg)}
+.arm.r{left:50%;margin-left:16px;transform:rotate(-8deg)}
+.leg{top:112px;width:15px;height:68px;border-radius:7px 7px 5px 5px;transform-origin:50% 2px}
+.leg.l{left:50%;margin-left:-17px;transform:rotate(2.5deg)}
+.leg.r{left:50%;margin-left:2px;transform:rotate(-2.5deg)}
+.stand{left:50%;top:178px;width:50px;height:8px;margin-left:-25px;border-radius:4px;background:linear-gradient(180deg,#69798d,#2b3746)!important}
+.figureShadow{position:absolute;left:-44px;bottom:12px;width:88px;height:16px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);filter:blur(2px)}
+.hint{position:absolute;left:18px;top:16px;font-size:12px;color:var(--dim);background:rgba(12,17,23,.6);border:1px solid var(--line);border-radius:9px;padding:6px 11px;backdrop-filter:blur(6px)}
+.hint b{color:#c4d1e0;font-weight:600}
+.readout{position:absolute;left:18px;bottom:16px;display:flex;gap:10px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.metric{background:rgba(12,17,23,.72);border:1px solid var(--line);border-radius:10px;padding:6px 10px;min-width:98px;backdrop-filter:blur(6px)}
+.metric .k{font-size:10px;color:var(--dim);letter-spacing:.12em;text-transform:uppercase}
+.metric .v{font-size:16px;font-weight:600}
+.metric .v small{font-size:11px;color:var(--dim);font-weight:400}
+.badge2{position:absolute;right:16px;top:14px;font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:rgba(12,17,23,.6)}
+.estopVeil{position:absolute;inset:0;background:radial-gradient(circle,rgba(255,77,79,.16),rgba(255,77,79,.04) 60%,transparent);opacity:0;transition:opacity .18s;pointer-events:none}
+body.estop .estopVeil{opacity:1}
+
+/* ---------------- 控制面板 ---------------- */
+aside{border-left:1px solid var(--line);background:linear-gradient(180deg,#0f141b,#0b0f14);padding:12px;display:flex;flex-direction:column;gap:8px;overflow:auto;max-height:calc(100vh - 58px)}
+@media (max-width:920px){aside{max-height:none;border-left:none;border-top:1px solid var(--line)}}
+.block{border:1px solid var(--line);border-radius:11px;padding:10px;background:var(--panel)}
+.block h2{margin:0 0 7px;font-size:10.5px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase;font-weight:600}
+.row{display:flex;align-items:center;gap:10px;margin:7px 0}
+.row .lab{width:48px;color:var(--dim);font-size:12px}
+.row output{width:70px;text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
+input[type=range]{flex:1;accent-color:var(--acc);height:20px;min-width:0}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+button{font:inherit;font-size:13px;color:var(--fg);background:#1a222d;border:1px solid var(--line);border-radius:9px;padding:7px 9px;cursor:pointer;transition:.15s;text-align:center}
+button:hover{border-color:#3f5872;background:#1f2937}
+button.on{background:linear-gradient(180deg,#2f7fd8,#1f5fa8);border-color:#4da3ff;color:#fff;font-weight:600}
+button:disabled{opacity:.42;cursor:not-allowed}
+.bigStop{grid-column:span 2;background:linear-gradient(180deg,#ff5c5e,#c62828);border-color:#ff7b7d;color:#fff;font-weight:700;font-size:15px;padding:10px}
+.bigStop:hover{background:linear-gradient(180deg,#ff6f71,#d32f2f)}
+.seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{border:0;border-radius:0;flex:1;background:#151c25;padding:7px 4px;font-size:12px}
+.seg button.on{background:#233246;color:var(--acc2);font-weight:600}
+.bar{height:6px;border-radius:4px;background:#0a0e13;border:1px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3ddc84,#ffb020 60%,#ff4d4f)}
+.dot{width:9px;height:9px;border-radius:50%;background:#28323f;display:inline-block;transition:background .08s,box-shadow .08s;flex:none}
+.dot.beat{background:var(--acc);box-shadow:0 0 10px var(--acc)}
+canvas{width:100%;height:48px;display:block;border-radius:8px;background:#080b0f;border:1px solid var(--line)}
+.mini{font-size:11.5px;color:var(--dim);line-height:1.55}
+.mini b{color:#c4d1e0;font-weight:600}
+input[type=text]{width:100%;background:#0a0e13;border:1px solid var(--line);border-radius:8px;color:var(--fg);padding:6px 9px;font:inherit;font-size:12px;min-width:0}
+.connRow{display:flex;gap:7px}
+.connRow button{white-space:nowrap;padding:6px 12px}
+details summary{cursor:pointer;color:var(--dim);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸ ";color:#4c5b6d}
+details[open] summary::before{content:"▾ "}
+footer{border-top:1px solid var(--line);padding:9px 20px;display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--dim);background:#0a0e13}
+footer b{color:#c4d1e0;font-weight:600}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#1b2430;border:1px solid var(--line);color:var(--fg);padding:9px 14px;border-radius:10px;opacity:0;transition:.25s;pointer-events:none;font-size:12.5px;z-index:9;max-width:80vw}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">FigureDrive <b>G1-05</b><span>2-Axis Simulator</span></div>
+  <div class="chips">
+    <span class="chip" id="chipMode">仿真模式</span>
+    <span class="chip" id="chipBpm">90 BPM</span>
+    <span class="chip ok" id="chipSafe">安全 · 限位生效</span>
+  </div>
+</header>
+
+<main>
+  <section class="stageCard">
+    <div class="scene" id="scene">
+      <div class="floor"></div>
+      <div class="floorRing"></div>
+      <div class="anchor" id="anchor">
+        <div class="pan" id="pan">
+          <div class="disc">
+            <div class="spoke"></div>
+            <div class="spoke v"></div>
+            <div class="spoke d"></div>
+            <div class="index"></div>
+            <div class="hex"></div>
+          </div>
+          <div class="column"></div>
+          <div class="column side"></div>
+          <div class="column third"></div>
+          <div class="column fourth"></div>
+          <div class="collar"></div>
+          <div class="pitch" id="pitch">
+            <div class="cradle"></div>
+            <div class="cradle side"></div>
+            <div class="armPost l"></div>
+            <div class="armPost r"></div>
+            <div class="figureShadow"></div>
+            <div class="figureWrap">
+              <div class="figure" id="figure">
+                <div class="part head"></div>
+                <div class="part neck"></div>
+                <div class="part torso"></div>
+                <div class="part arm l"></div>
+                <div class="part arm r"></div>
+                <div class="part leg l"></div>
+                <div class="part leg r"></div>
+                <div class="part stand"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hint">拖动右侧滑杆，或点击 <b>预设动作</b> · 手办不改造，仅夹持底座</div>
+      <div class="badge2" id="scaleBadge">1/12 手办 · 约 15cm / 120g</div>
+      <div class="readout">
+        <div class="metric"><div class="k">Pan 水平</div><div class="v" id="mPan">0.0<small>°</small></div></div>
+        <div class="metric"><div class="k">Pitch 俯仰</div><div class="v" id="mPitch">0.0<small>°</small></div></div>
+        <div class="metric"><div class="k">PWM 脉宽</div><div class="v" id="mPwm">1500/1500<small>µs</small></div></div>
+      </div>
+      <div class="estopVeil"></div>
+    </div>
+  </section>
+
+  <aside>
+    <div class="block">
+      <h2>动作预设</h2>
+      <div class="presets">
+        <button data-preset="idle">待机呼吸</button>
+        <button data-preset="center">静止回中</button>
+        <button data-preset="sway">摇摆 8 字</button>
+        <button data-preset="dance">节拍舞蹈</button>
+        <button data-preset="greet" style="grid-column:span 2">打招呼（一次性）</button>
+        <button class="bigStop" id="btnStop">■ 急停</button>
+        <button id="btnClear" style="grid-column:span 2">解除急停 · 保持原位</button>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>手动 / 跟随</h2>
+      <div class="row"><span class="lab">水平</span><input type="range" id="slPan" min="-60" max="60" step="0.5" value="0"><output id="oPan">0.0°</output></div>
+      <div class="row"><span class="lab">俯仰</span><input type="range" id="slPitch" min="-12" max="32" step="0.5" value="0"><output id="oPitch">0.0°</output></div>
+      <div class="row"><span class="lab">速度</span><input type="range" id="slSpeed" min="5" max="120" step="1" value="45"><output id="oSpeed">45°/s</output></div>
+      <div class="mini">软限位 <b>水平 ±60°</b> / <b>俯仰 −12…32°</b>；机械硬限位 ±85° / −18…45°</div>
+    </div>
+
+    <div class="block">
+      <h2>节拍</h2>
+      <div class="row" style="margin:0">
+        <span class="lab">BPM</span><input type="range" id="slBpm" min="40" max="160" step="1" value="90"><output id="oBpm">90</output>
+      </div>
+      <div class="row" style="margin:6px 0 0"><span class="dot" id="beatDot"></span><span class="mini" id="beatTxt">每拍 667 ms · 4/4</span></div>
+    </div>
+
+    <div class="block">
+      <h2>负载 / 发热</h2>
+      <div class="row"><span class="lab">尺寸</span>
+        <div class="seg" style="flex:1"><button class="on" data-scale="12">1/12 · 15cm</button><button data-scale="10">1/10 · 20cm</button></div>
+      </div>
+      <div class="row"><span class="lab">热度</span><div class="bar" style="flex:1"><i id="heatBar"></i></div><output id="oHeat">0.00</output></div>
+      <canvas id="pwm" width="640" height="104"></canvas>
+      <div class="mini" style="margin-top:6px">50Hz PWM，脉宽 <b id="pwmRange">500–2500µs</b>；热累积越限自动降速。</div>
+    </div>
+
+    <div class="block">
+      <details>
+        <summary>连接真机（可选）</summary>
+        <div class="connRow" style="margin-top:8px">
+          <input type="text" id="devIp" placeholder="192.168.4.1 或 figuredrive.local">
+          <button id="btnConn">连接</button>
+        </div>
+        <div class="mini" style="margin-top:6px" id="connTxt">未连接：当前为本地仿真，指令不会下发。</div>
+      </details>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <span>机械硬限位 <b>pan ±85° / pitch −18…45°</b></span>
+  <span>速度上限 <b>pan 100°/s · pitch 70°/s</b></span>
+  <span>加速度上限 <b>600°/s²</b></span>
+  <span>急停 <b>锁存式</b>，需显式解除</span>
+  <span>参数来源 <b>firmware/include/config.h</b></span>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="motion-core.js"></script>
+<script>
+(function(){
+  'use strict';
+  const {LIMITS, Axis, Sequencer} = window.FDMotion;
+  const $ = s => document.querySelector(s);
+
+  const axes = LIMITS.joints.map(c => new Axis(c));
+  const seq = new Sequencer(LIMITS.bpmDefault);
+  const ui = {speed:45, bpm:LIMITS.bpmDefault, estop:false, scale:'12', connected:false, base:'', device:null};
+
+  const panEl = $('#pan'), pitchEl = $('#pitch'), figureEl = $('#figure');
+
+  function render(){
+    const pan = axes[0].pos, pitch = axes[1].pos;
+    panEl.style.setProperty('--pan', pan.toFixed(2) + 'deg');
+    figureEl.style.transform = 'rotateY(' + (-pan).toFixed(2) + 'deg)'; // 手办始终面向观众
+    pitchEl.style.setProperty('--pitch', (-pitch).toFixed(2) + 'deg');
+    $('#mPan').innerHTML = pan.toFixed(1) + '<small>°</small>';
+    $('#mPitch').innerHTML = pitch.toFixed(1) + '<small>°</small>';
+    $('#mPwm').innerHTML = Math.round(axes[0].pulseUs()) + '/' + Math.round(axes[1].pulseUs()) + '<small>µs</small>';
+    const heat = Math.max(axes[0].heat, axes[1].heat);
+    $('#heatBar').style.width = Math.min(100, heat / LIMITS.heatStopAt * 100).toFixed(1) + '%';
+    $('#oHeat').textContent = heat.toFixed(2);
+    $('#beatDot').classList.toggle('beat', seq.beatPhase() < 0.16 && !ui.estop);
+    if (document.activeElement !== $('#slPan')) $('#slPan').value = axes[0].target.toFixed(1);
+    if (document.activeElement !== $('#slPitch')) $('#slPitch').value = axes[1].target.toFixed(1);
+    $('#oPan').textContent = axes[0].target.toFixed(1) + '°';
+    $('#oPitch').textContent = axes[1].target.toFixed(1) + '°';
+  }
+
+  function drawPwm(){
+    const cv = $('#pwm'), ctx = cv.getContext('2d');
+    const W = cv.width, H = cv.height, period = 20, spanMs = 45;
+    ctx.clearRect(0, 0, W, H);
+    for (let r = 0; r < 2; r++){
+      const y0 = 12 + r * 46, amp = 24, us = axes[r].pulseUs();
+      ctx.strokeStyle = 'rgba(120,150,190,.16)';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(0, y0 + amp); ctx.lineTo(W, y0 + amp); ctx.stroke();
+      ctx.strokeStyle = r === 0 ? '#4da3ff' : '#7cf0c0';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      let x = 0;
+      while (x < W){
+        const x1 = x + (us / 1000) / spanMs * W;
+        const x2 = x + period / spanMs * W;
+        ctx.moveTo(x, y0 + amp); ctx.lineTo(x, y0);
+        ctx.lineTo(x1, y0); ctx.lineTo(x1, y0 + amp);
+        ctx.lineTo(Math.min(x2, W), y0 + amp);
+        x = x2;
+      }
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(180,200,225,.55)';
+      ctx.font = '11px ui-monospace,monospace';
+      ctx.fillText((r === 0 ? 'PAN ' : 'PITCH ') + Math.round(us) + 'µs', 8, y0 + amp + 11);
+    }
+  }
+
+  let last = performance.now();
+  function frame(now){
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    if (ui.connected && ui.device){
+      const d = ui.device;
+      for (let i = 0; i < 2; i++){
+        const j = d.joints[i];
+        axes[i].pos = j.pos; axes[i].target = j.target; axes[i].heat = j.heat;
+        axes[i].cal.softMin = j.softMin; axes[i].cal.softMax = j.softMax;
+      }
+      seq.bpm = d.bpm;
+    } else if (!ui.estop){
+      const [p, q] = seq.update(dt);
+      axes[0].setTarget(p); axes[1].setTarget(q);
+      axes[0].update(dt); axes[1].update(dt);
+    } else {
+      axes[0].update(dt); axes[1].update(dt);
+    }
+    render();
+    drawPwm();
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  function toast(msg){
+    const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 1900);
+  }
+  async function post(path, body){
+    if (!ui.connected) return null;
+    try{
+      const r = await fetch(ui.base + path, {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body});
+      if (!r.ok) throw new Error(r.status);
+      return await r.json();
+    }catch(e){ toast('下发失败：' + e.message); return null; }
+  }
+
+  function setPreset(name){
+    if (ui.estop) return toast('急停锁存中，先解除');
+    seq.setPreset(name);
+    document.querySelectorAll('[data-preset]').forEach(b => b.classList.toggle('on', b.dataset.preset === name));
+    if (ui.connected) post('/api/preset', 'name=' + name);
+  }
+  document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => setPreset(b.dataset.preset)));
+
+  function setEstop(on){
+    ui.estop = on;
+    document.body.classList.toggle('estop', on);
+    axes.forEach(a => on ? a.latch() : a.clearLatch());
+    if (!on) axes.forEach(a => a.hold());
+    const chip = $('#chipSafe');
+    chip.textContent = on ? '急停锁存' : '安全 · 限位生效';
+    chip.className = 'chip ' + (on ? 'bad' : 'ok');
+    $('#btnStop').disabled = on; $('#btnClear').disabled = !on;
+    if (ui.connected) post(on ? '/api/estop' : '/api/estop/clear', on ? 'e=1' : 'e=0');
+  }
+  $('#btnStop').onclick = () => { setEstop(true); toast('急停已锁存（仿真）'); };
+  $('#btnClear').onclick = () => { setEstop(false); toast('已解除，保持当前角度'); };
+
+  function applyManual(){
+    if (ui.estop) return;
+    const p = parseFloat($('#slPan').value), q = parseFloat($('#slPitch').value);
+    axes[0].setTarget(p, ui.speed); axes[1].setTarget(q, ui.speed);
+    seq.setPreset('center');
+    document.querySelectorAll('[data-preset]').forEach(b => b.classList.remove('on'));
+    if (ui.connected) post('/api/pose', 'pan=' + p + '&pitch=' + q + '&speed=' + ui.speed + '&stream=1');
+  }
+  $('#slPan').addEventListener('input', () => { $('#oPan').textContent = (+$('#slPan').value).toFixed(1) + '°'; applyManual(); });
+  $('#slPitch').addEventListener('input', () => { $('#oPitch').textContent = (+$('#slPitch').value).toFixed(1) + '°'; applyManual(); });
+  $('#slSpeed').addEventListener('input', e => { ui.speed = +e.target.value; $('#oSpeed').textContent = ui.speed + '°/s'; });
+
+  $('#slBpm').addEventListener('input', e => {
+    ui.bpm = +e.target.value;
+    seq.setBpm(ui.bpm);
+    $('#oBpm').textContent = ui.bpm;
+    $('#chipBpm').textContent = ui.bpm + ' BPM';
+    $('#beatTxt').textContent = '每拍 ' + Math.round(60000 / ui.bpm) + ' ms · 4/4';
+    if (ui.connected) post('/api/bpm', 'v=' + ui.bpm);
+  });
+
+  document.querySelectorAll('[data-scale]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-scale]').forEach(x => x.classList.toggle('on', x === b));
+    ui.scale = b.dataset.scale;
+    const small = ui.scale === '12';
+    figureEl.style.height = small ? '166px' : '186px';
+    figureEl.style.width = small ? '93px' : '104px';
+    $('#scaleBadge').textContent = small ? '1/12 手办 · 约 15cm / 120g' : '1/10 手办 · 约 20cm / 260g';
+    toast(small ? '1/12：MG90S + MG996R 余量充足' : '1/10：俯仰主要靠 MG996R 扭矩');
+  }));
+
+  let pollTimer = null;
+  function normalizeBase(v){
+    v = (v || '').trim();
+    if (!v) return '';
+    if (!/^https?:\/\//i.test(v)) v = 'http://' + v;
+    return v.replace(/\/$/, '');
+  }
+  $('#btnConn').onclick = async () => {
+    if (ui.connected){
+      ui.connected = false; ui.device = null; clearInterval(pollTimer);
+      $('#chipMode').textContent = '仿真模式'; $('#chipMode').className = 'chip';
+      $('#connTxt').textContent = '已断开，恢复本地仿真。'; $('#btnConn').textContent = '连接';
+      return;
+    }
+    const base = normalizeBase($('#devIp').value);
+    if (!base) return toast('请输入设备 IP 或 figuredrive.local');
+    ui.base = base;
+    try{
+      const r = await fetch(base + '/api/state');
+      if (!r.ok) throw new Error(r.status);
+      ui.device = await r.json();
+      ui.connected = true;
+      $('#chipMode').textContent = '真机 · ' + base.replace('http://', '');
+      $('#chipMode').className = 'chip ok';
+      $('#connTxt').textContent = '已连接：' + base + '（固件 ' + ui.device.fw + '）';
+      $('#btnConn').textContent = '断开';
+      pollTimer = setInterval(async () => {
+        try{
+          const rr = await fetch(ui.base + '/api/state');
+          ui.device = await rr.json();
+          if (ui.device.estop && !ui.estop) setEstop(true);
+        }catch(e){ /* 掉线时保持最后已知状态 */ }
+      }, 250);
+      toast('已连接真机');
+    }catch(e){
+      ui.base = '';
+      toast('连接失败：检查同一 Wi-Fi 与设备地址');
+    }
+  };
+
+  setEstop(false);
+  setPreset('idle');
+  $('#chipBpm').textContent = seq.bpm + ' BPM';
+})();
+</script>
+</body>
+</html>
