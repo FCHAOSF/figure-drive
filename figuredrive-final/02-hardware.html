@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>02 硬件 · FigureDrive 终极方案</title>
+<title>FigureDrive v3 · 02 硬件 · 25 轴总线/供电/热</title>
 <style>
 :root{--ink:#151a1e;--mut:#5d6a73;--line:#dfe5ea;--soft:#f6f9fb;--acc:#0b5c8a;--ok:#1c6b3c;--warn:#8a5a00;--bad:#a12622;--bg:#eceff2}
 *{box-sizing:border-box}
@@ -21,7 +21,7 @@ h1{margin:6px 0 8px;font-size:26px;line-height:1.32}
 .verdict{margin:16px 0 0;border-left:5px solid var(--acc);background:#f2f7fa;padding:11px 15px;font-size:14px;color:#173a4d}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 0}
 .tile{border:1px solid var(--line);padding:9px 11px;background:#fcfdfe}
-.tile>b{display:block;font-size:11.5px;color:var(--mut);font-weight:600;letter-spacing:.04em}
+.tile>b{display:block;font-size:11.5px;color:var(--mut);font-weight:600}
 .tile .v{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
 .tile .s{font-size:12px;color:var(--mut)}
 section{padding:22px 26px;border-bottom:1px solid var(--line)}
@@ -34,7 +34,7 @@ th{background:var(--soft);font-size:12.3px;color:#2c3a42;font-weight:700}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 tr.total td{font-weight:700;background:#f2f6f9;border-top:2px solid #b9c6cf}
 .fig{margin:10px 0 0;border:1px solid var(--line);background:#fbfcfd;padding:8px}
-.fig img,.fig svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.fig img{max-width:100%;height:auto;display:block;margin:0 auto}
 .cap{font-size:12px;color:var(--mut);margin-top:6px;line-height:1.6}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .card{border:1px solid var(--line);padding:10px 12px;background:#fcfdfe;font-size:13.5px}
@@ -49,23 +49,14 @@ tr.total td{font-weight:700;background:#f2f6f9;border-top:2px solid #b9c6cf}
 .mid{background:#eef3f7;color:#4a5a66}
 ul{margin:6px 0 6px 20px;padding:0} li{margin:4px 0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
-.frame{position:relative;width:100%;border:1px solid var(--line);background:#f7f9fb;margin-top:8px}
-.frame iframe{width:100%;display:block;border:0;background:#fff}
 footer{padding:18px 26px;background:#151a1e;color:#93a3ae;font-size:12px;line-height:1.7}
 footer code{background:#232b31;color:#c9d6df}
 a{color:#0b5c8a}
-code{background:#f2f6f9;padding:0 3px;font-size:12.5px}
+.demo{border:1px solid var(--line);background:#fbfcfd;margin-top:8px}
+.demo iframe{display:block;width:100%;height:600px;border:0}
 @media screen and (max-width:840px){.grid,.two,.tiles{grid-template-columns:1fr}}
-
 @page{size:A4 landscape;margin:10mm}
-@media print{
-  nav{position:static}
-  body{background:#fff}
-  .page{box-shadow:none;max-width:none}
-  .frame{page-break-inside:avoid}
-  tr{break-inside:avoid}
-  section{break-inside:auto}
-}
+@media print{nav{position:static}body{background:#fff}.page{box-shadow:none;max-width:none}tr{break-inside:avoid}.demo{display:none}}
 </style>
 </head>
 <body>
@@ -77,278 +68,194 @@ code{background:#f2f6f9;padding:0 3px;font-size:12.5px}
   <a href="03-control.html">03 控制</a>
   <a href="04-rsi-log.html">04 RSI 迭代</a>
   <a href="05-decisions-next.html">05 决策与下一步</a>
-  <span class="tagv">SIM-H v1.0 · L2/L3</span>
+  <span class="tagv">V3.0 · R3-HW-1.0</span>
 </nav>
 
 <header>
-  <div class="kicker">02 · SIM-H 硬件仿真（总线 / 供电 / 时序 / 热 / 转台布线）</div>
-  <h1>1 Mbps / 100 Hz / 13 节点这条链有 10 倍余量；真正的问题在保持电流、软启动与回环寿命</h1>
-  <p class="lead">五项仿真逐条跑：帧长 47 B 的 SYNC_WRITE、13 台舵机的力→电流模型、11 段串联延迟的 20 万次蒙特卡洛、一阶热网络、中空轴 5 线的扭转寿命。结论很干脆：带宽不是问题，延迟不是问题，盒内散热也不是问题。</p>
+  <div class="kicker">02 硬件 · 25 轴扩容</div>
+  <h1>带宽完全不是问题；供电、热、拓扑三件全是问题</h1>
+  <p class="lead">25 轴不是"13 轴加 12 个舵机"，而是换一代架构：一条菊花链换成七条分区总线、链式供电换成星型、持续保持换成点动保持、控制盒散热换成整机热预算。本页数字按 25 只舵机计算；关节命名口径与需求表的差异见 §7。</p>
   <div class="verdict">
-    <b>结论条：</b>总线占用 <b>9.31%</b>（余量 90.7%）、延迟 p95 <b>31.9 ms</b>（判据 50/100）、盒内 <b>29.5 °C</b>（限 45）——三项都过。但 ① 保持电流被文档低估 <b>7.6 倍</b>（0.30 → 2.29 A），②「100 ms RC 软启动」方案本身不成立（7.54 A，无余量），③ 中空轴回环在 L=60 mm 下寿命只有 <b>5.9 万次</b>（差 1.7 倍）。三项均已在仿真中给出改法与代价。
+    <b>结论：</b>写帧占用 2.6%、延迟 p95 32.5 ms、回环寿命 1.1e5 次三项过线；<b>保持功耗 56.0 W（v3 A 级 ≤50 W、v2 ≤10 W 均超）与连续保持壳温 96.2 °C（判据 55 °C）两项硬不通过</b>，唯一可交付解是"点动保持 + 抱闸 + 热预算调度"。成本 ¥2,896 落 C 档，六项降本全上仍 ¥2,101，回不到 B 档。25 轴不是 13 轴的替代品，是并行的 C 档高档 SKU。
   </div>
   <div class="tiles">
-    <div class="tile"><b>总线占用 @100 Hz</b><div class="v">9.31%</div><div class="s">写 4.70 + 读 4.61</div></div>
-    <div class="tile"><b>峰值电流（推荐方案）</b><div class="v">3.00 A</div><div class="s">判据 ≤8 A，无软启动 8.00 A</div></div>
-    <div class="tile"><b>端到端 p95（Wi-Fi）</b><div class="v">31.9 ms</div><div class="s">p50 18.1 / p99 42.9</div></div>
-    <div class="tile"><b>回环寿命（PVC, L=60）</b><div class="v">5.9 万次</div><div class="s">判据 10 万；改硅胶 → 30 万</div></div>
+    <div class="tile"><b>写帧占用（七分区）</b><div class="v">2.6%</div><div class="s">判据 &lt;25%，余量 9.6×</div></div>
+    <div class="tile"><b>端到端延迟 p95</b><div class="v">32.5 ms</div><div class="s">p99 43.5；USB 21.4</div></div>
+    <div class="tile"><b>精确保持</b><div class="v">56.0 W</div><div class="s">4.67 A；壳温 96.2 °C</div></div>
+    <div class="tile"><b>25 轴 BOM</b><div class="v">¥2,896</div><div class="s">C 档；零售 ¥5,800+</div></div>
   </div>
 </header>
 
 <section>
-  <h2>1 总线带宽：1 Mbps 够不够</h2>
+  <h2>1 总线拓扑：单链 25 节点已到物理层边缘</h2>
+  <div class="two">
+    <div>
+      <p>上升时间 <code>tr = 2.2·R_eq·C</code>，双端 120 Ω 时 R_eq=60 Ω。25 节点 3.2 m 的容性负载 910 pF → tr=120 ns，占 1 Mbps 位宽的 <b>12.0%</b>（判据 ≤10%），理论上限只有 0.83 Mbps。<b>提波特率不是解</b>：3 Mbps 需 tr ≤33 ns，要求 R_eq ≤16 Ω，终端从 120 Ω 降到 32 Ω、驱动电流 ×3.7，24 个节点全要换；6 Mbps 需 R_eq ≤8.4 Ω，物理不可行。</p>
+      <p>唯一有效杠杆是<b>分区</b>：单区 ≤6 节点、≤0.70 m，C 降到 215 pF，tr=28 ns（2.8%），理论上限反而升到 3.52 Mbps。7 条 1 Mbps 半双工总线在同一 tick 并行启动，帧尾统一锁存。</p>
+      <table>
+        <tr><th>拓扑</th><th class="n">总线数</th><th class="n">关键帧</th><th class="n">写占用</th><th class="n">单周期</th></tr>
+        <tr><td>T1 单菊花链 25 节点</td><td class="n">1</td><td class="n">83 B / 830 µs</td><td class="n">8.3%</td><td class="n">39.0%</td></tr>
+        <tr><td>T2 双总线（24+2）</td><td class="n">2</td><td class="n">80 B / 800 µs</td><td class="n">8.0%</td><td class="n">39.5%</td></tr>
+        <tr><td><b>T3 七分区（6+1）</b></td><td class="n">7</td><td class="n">26 B / 260 µs</td><td class="n"><b>2.6%</b></td><td class="n"><b>25.7%</b>（优化 19.7%）</td></tr>
+      </table>
+      <div class="cap">判据：单周期 ≤2.5 ms / ≤25%（本报告自定）。T1 口径 3.90 ms 超判据；T3 2.57 ms，把 INA226 挪 SPI、NTC 走 ADC DMA 后 1.97 ms。这是固件必做项，不是优化项。</div>
+    </div>
+    <div class="fig"><img src="assets/img/hw/dg-01-topology-25axis.png" alt="七分区拓扑"><div class="cap">图 1　七分区总线拓扑（trunk / head / armL / armR / legL / legR / base）。来源 <code>hardware/diagrams/01-topology-25axis.png</code>，L2。</div></div>
+  </div>
+  <div class="note"><b>双总线是被机械结构逼出来的</b>：底座舵机必须装在定子上，它的总线必然跨转台。分区方案把跨转台收敛成一条 2 节点、14 B / 140 µs 的底座总线，体侧 24 个关节一条线都不跨。这也解释了为什么电控舱必须在旋转侧（D-01）。</div>
+  <div class="two" style="margin-top:12px">
+    <div class="fig"><img src="assets/img/hw/03-bus-phy-limit.png" alt="物理层"><div class="cap">图 2　容性负载 → 上升时间与最高波特率。来源 <code>03-bus-phy-limit.png</code>，L2。</div></div>
+    <div class="fig"><img src="assets/img/hw/05-bus-timing.png" alt="单周期预算"><div class="cap">图 3　单周期预算三口径；总线只占 0.26 ms，传感采样 + 状态机才是大头。来源 <code>05-bus-timing.png</code>，L2。</div></div>
+  </div>
+  <p><b>回读必须"慢刷新 + 分块"</b>：逐节点轮询 6,000 µs 不可接受；SYNC_READ 全量 4,300 µs；分块（≤5 节点）1,045 µs，按 20 Hz 摊薄到 209 µs（8.4%）。25 个节点的温度/负载/位置不需要 100 Hz，热时间常数以分钟计。分区还顺带解决"一个节点掉线整段超时"的问题——最多只损失 6 个节点。</p>
+</section>
+
+<section>
+  <h2>2 供电：25 台什么都不干就要 2.76 A</h2>
+  <table>
+    <tr><th style="width:34%">口径</th><th class="n">25 台合计</th><th class="n">功率</th><th class="n">13 轴对照</th><th>说明</th></tr>
+    <tr><td>卸力（扭矩关，电子静耗）</td><td class="n">0.86 A</td><td class="n">10.3 W</td><td class="n">5.1 W</td><td>点动保持的常态</td></tr>
+    <tr><td><b>使能但不出力</b></td><td class="n">2.76 A</td><td class="n">33.1 W</td><td class="n">16.0 W</td><td>物理下限；适配器不可小于 6 A</td></tr>
+    <tr><td>静音保持（30% 力矩）</td><td class="n">3.33 A</td><td class="n">40.0 W</td><td class="n">—</td><td>B 级目标的现实值</td></tr>
+    <tr><td><b>精确保持（100% 静力矩）</b></td><td class="n"><b>4.67 A</b></td><td class="n"><b>56.0 W</b></td><td class="n">27.4 W</td><td>H-18 判据 ≤4.2 A → <span class="no">不通过</span></td></tr>
+    <tr><td>启动（全部同时，60% 上限）</td><td class="n">12.82 A</td><td class="n">154 W</td><td class="n">5.85 A</td><td>需 12 V/12.5 A 适配器 + 储能</td></tr>
+    <tr><td>堵转（全部同时）</td><td class="n">36.30 A</td><td class="n">436 W</td><td class="n">16.40 A</td><td>10 A 慢熔 0.30 s 内熔断</td></tr>
+  </table>
+  <div class="two">
+    <div>
+      <h3>两阶段软启动（一次真实翻车）</h3>
+      <p>第一轮照抄 r2 的"恒流 3.5 A 软启动"，25 轴下母线电压永远上不去——因为 3.5 A <b>小于</b> 25 台的保持电流 4.67 A，电容充不进去（仿真直接出 NaN）。正确做法是两阶段：</p>
+      <ul>
+        <li><b>预充</b>：舵机卸力（电子静耗 0.86 A），恒流 4 A 把 21.9 mF 充到 11.5 V（46.4 ms）；</li>
+        <li><b>分组使能</b>：5 只 / 40 ms，限流抬到 7 A；I²t 18.1 A²s，入口 10 A 慢熔有 22× 裕量。</li>
+      </ul>
+      <table>
+        <tr><th>方案</th><th class="n">峰值</th><th class="n">到 11 V</th><th class="n">I²t</th></tr>
+        <tr><td>无软启动，25 只直接使能</td><td class="n">12.5 A</td><td class="n">27.4 ms</td><td class="n">22.9</td></tr>
+        <tr><td>恒流 4 A + 一次使能</td><td class="n">7.0 A</td><td class="n">89.2 ms</td><td class="n">21.4</td></tr>
+        <tr><td><b>恒流 4 A + 分组 5 只/40 ms</b></td><td class="n"><b>7.0 A</b></td><td class="n"><b>46.4 ms</b></td><td class="n"><b>18.1</b></td></tr>
+      </table>
+    </div>
+    <div class="fig"><img src="assets/img/hw/09-power-inrush.png" alt="软启动"><div class="cap">图 4　上电电流/电压：无软启动顶到适配器 CC 点；两阶段把 I²t 压到 18.1。来源 <code>09-power-inrush.png</code>，L2。</div></div>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr 1fr">
+    <div class="fig"><img src="assets/img/hw/dg-02-power-tree.png" alt="星型供电"><div class="cap">图 5　星型供电树 + 7 路 eFuse。来源 <code>02-power-tree.png</code>，L2。</div></div>
+    <div class="fig"><img src="assets/img/hw/10-power-droop.png" alt="压降"><div class="cap">图 6　星型 178 mV vs 单链 1,452 mV（末端 10.55 V，−12%）。来源 <code>10-power-droop.png</code>，L2。</div></div>
+  </div>
+  <p><b>星型是必须的</b>：12 关节同时启动（9.41 A）时，单链 25 段的 I²R 损耗 19.8 W（占输入 17%）、末端压降 1.45 V；星型把损耗压到 0.75 W、压降 178 mV。这 20 W 还会直接变成线束热，叠到 §4 的热问题上。</p>
+  <div class="note"><b>运动预算</b>：同时动作关节数 4 / 8 / 12 / 16 / 20 / 25 对应峰值 6.68 / 8.68 / 9.41 / 10.09 / 11.30 / 12.82 A。12 V/8 A 只能同启 7 个，12 V/10 A 15 个，12 V/12.5 A 24 个（25 只同启超 0.32 A，靠储能兜）。"运动预算"必须成为固件里的一等概念，与热预算联动。</div>
+</section>
+
+<section>
+  <h2>3 延迟：与节点数几乎无关</h2>
+  <table>
+    <tr><th style="width:34%">工况</th><th class="n">p50</th><th class="n">p95</th><th class="n">p99</th><th class="n">姿势 ≤50</th><th class="n">舞蹈 ≤100</th></tr>
+    <tr><td>Wi-Fi 100 Hz · 七分区</td><td class="n">18.8</td><td class="n">32.5</td><td class="n">43.5</td><td class="n">1.54×</td><td class="n">3.1×</td></tr>
+    <tr><td>Wi-Fi 100 Hz · 单链 25 节点</td><td class="n">19.4</td><td class="n">33.0</td><td class="n">43.9</td><td class="n">1.52×</td><td class="n">3.0×</td></tr>
+    <tr><td>Wi-Fi 200 Hz · 七分区</td><td class="n">16.1</td><td class="n">30.0</td><td class="n">39.2</td><td class="n">1.67×</td><td class="n">3.3×</td></tr>
+    <tr><td>Wi-Fi 50 Hz · 七分区</td><td class="n">24.2</td><td class="n">37.5</td><td class="n">51.7</td><td class="n">1.33×（p99 已超）</td><td class="n">2.7×</td></tr>
+    <tr><td><b>USB CDC 100 Hz · 七分区</b></td><td class="n">16.5</td><td class="n"><b>21.4</b></td><td class="n">22.6</td><td class="n">2.34×</td><td class="n">4.7×</td></tr>
+  </table>
+  <div class="two">
+    <div>
+      <p>25 个节点对端到端的净贡献只有 <b>+0.26 ms</b>（关键帧从 830 µs 降到 260 µs，反而比 13 轴的 470 µs 更短）。所以"轴数翻倍会不会让姿势超 50 ms"的答案是：不会，延迟预算几乎全在 Wi-Fi 往返（p95 17.5 ms）与 100 Hz 环相位等待（p95 10 ms）上。</p>
+      <p>但 p99=43.5 ms 只剩 13% 余量，50 Hz 档直接破线。建议摆拍默认 USB（p95 21.4 ms），Wi-Fi 作为便利通道；舞蹈必须走预测式节拍，不能"听到起音才动"。</p>
+    </div>
+    <div class="fig"><img src="assets/img/hw/11-latency-waterfall.png" alt="延迟分解"><div class="cap">图 7　延迟瀑布：Wi-Fi 往返 + 环相位占 84%。来源 <code>11-latency-waterfall.png</code>，L2（20 万次蒙特卡洛）。</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>4 热：25 轴的一等约束，必须进固件</h2>
+  <div class="two">
+    <div>
+      <p>包络 A=0.118 m²、自然对流 h=8.5 W/m²K → <b>R=1.00 K/W</b>，即每 1 W 耗散升 1 K。包络只能散 18 W 就顶到硅胶接触面 45 °C。控制盒反而很凉（跳舞时盒内 33.1 °C），真正的热问题在盒外。</p>
+      <table>
+        <tr><th>保持策略</th><th class="n">平均功率</th><th class="n">舵机壳温</th><th>判定</th></tr>
+        <tr><td>连续精确保持（100%）</td><td class="n">56.0 W</td><td class="n">96.2 °C</td><td><span class="no">超</span></td></tr>
+        <tr><td>连续静音保持（30%）</td><td class="n">40.0 W</td><td class="n">75.9 °C</td><td><span class="no">超</span></td></tr>
+        <tr><td><b>点动保持（每 30 min 上电 3 s）</b></td><td class="n"><b>0.09 W</b></td><td class="n">25.1 °C</td><td><span class="ok">通过</span></td></tr>
+        <tr><td>抱闸 + 卸力（仅电子静耗）</td><td class="n">10.3 W</td><td class="n">38.1 °C</td><td><span class="ok">通过</span></td></tr>
+        <tr><td>eFuse 断开（深待机）</td><td class="n">0 W</td><td class="n">25.0 °C</td><td><span class="ok">通过</span></td></tr>
+      </table>
+    </div>
+    <div class="fig"><img src="assets/img/hw/14-thermal-hold.png" alt="保持策略温度"><div class="cap">图 8　保持策略的温度后果：连续保持不可交付，点动保持是唯一解。来源 <code>14-thermal-hold.png</code>，L2/L4。</div></div>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <tr><th style="width:30%">散热配置</th><th class="n">R (K/W)</th><th class="n">热预算</th><th class="n">可连续动作关节（100% 占空）</th><th class="n">50% 占空</th></tr>
+      <tr><td>裸机自然对流</td><td class="n">1.00</td><td class="n">18.1 W</td><td class="n">0</td><td class="n">2</td></tr>
+      <tr><td>骨架兼散热器</td><td class="n">0.57</td><td class="n">31.7 W</td><td class="n">1</td><td class="n">13</td></tr>
+      <tr><td><b>底座轴流风扇</b></td><td class="n">0.35</td><td class="n">51.8 W</td><td class="n">6</td><td class="n">19</td></tr>
+    </table>
+  </div>
+  <p>4 h 连续 18 关节舞蹈：裸机 67.7 °C / 热预算调度 42.2 °C / 底座风扇 39.9 °C——<b>前两者必须二选一</b>（风扇 +¥15，或固件调度）。固件需要三个新模块：热预算管理（1 Hz，预测包络温度，超 42 °C 收紧 motion_budget）、运动预算（100 Hz，按腿 &gt; 躯干 &gt; 臂 &gt; 头 &gt; 腕排队，不丢帧）、R_fig 在线自适应（NTC 与预测偏差 &gt;5 K 时 ±30% 学习）。</p>
+  <div class="grid">
+    <div class="fig"><img src="assets/img/hw/13-thermal-figure.png" alt="包络温度"><div class="cap">图 9　包络温度 vs 动作关节数、三种散热配置。来源 <code>13-thermal-figure.png</code>，L2/L4。</div></div>
+    <div class="fig"><img src="assets/img/hw/15-thermal-curve.png" alt="4 h 温升"><div class="cap">图 10　4 h 温升曲线与控制盒温度。来源 <code>15-thermal-curve.png</code>，L2/L4（h=8.5 是待实测参数）。</div></div>
+  </div>
+  <div class="note bad"><b>未闭合 Gate · 25 轴噪声 53–55 dB：</b>声源数量从 13 翻到 25 带来的 +2.84 dB 是物理事实（10·log₁₀(25/13)），所以跳舞验收线从 53 放到 55、峰值 58；"静音保持 ≤45"升为唯一硬承诺，靠 B 级卸力（15 个关节出力，50→31 W，等效 −2.1 dB）达成。当前 53–55 dB 是 L4 预测，<b>没有声学台架实测</b>，R4 必须补。</div>
+</section>
+
+<section>
+  <h2>5 走线：中空轴从 5 线推到 8 线</h2>
   <div class="two">
     <div>
       <table>
-        <tr><th style="width:52%">段</th><th class="n">耗时 ms</th><th class="n">占 10 ms</th></tr>
-        <tr><td>采样 + 状态机 + 限幅 + 安全</td><td class="n">1.20</td><td class="n">12.0%</td></tr>
-        <tr><td>turn 分配器 + 直驱映射</td><td class="n">0.20</td><td class="n">2.0%</td></tr>
-        <tr><td>帧打包（47 B 固定帧）</td><td class="n">0.10</td><td class="n">1.0%</td></tr>
-        <tr><td><b>总线 SYNC_WRITE 13 节点</b></td><td class="n"><b>0.47</b></td><td class="n"><b>4.7%</b></td></tr>
-        <tr><td>舵机解码生效（帧尾校验）</td><td class="n">0.30</td><td class="n">3.0%</td></tr>
-        <tr><td>回读 SYNC_READ 20 Hz 摊薄</td><td class="n">0.46</td><td class="n">4.6%</td></tr>
-        <tr class="total"><td>关键路径合计</td><td class="n">2.73</td><td class="n">27.3%</td></tr>
-        <tr><td><b>判据口径：单周期总线</b></td><td class="n"><b>0.93</b></td><td class="n"><b>9.3%</b></td></tr>
+        <tr><th>配置</th><th class="n">线数</th><th class="n">束外径</th><th class="n">γ</th><th class="n">PVC 寿命</th><th class="n">硅胶寿命</th></tr>
+        <tr><td>v2：主馈 2 + 底座 3</td><td class="n">5</td><td class="n">4.56 mm</td><td class="n">5.8%</td><td class="n">9.1e4 ✗</td><td class="n">3.4e5 ✓</td></tr>
+        <tr><td><b>v3：主馈 2 + 底座 3 + 预留 3</b></td><td class="n"><b>8</b></td><td class="n"><b>5.47 mm</b></td><td class="n"><b>8.0%</b></td><td class="n"><b>1.9e4 ✗</b></td><td class="n"><b>1.1e5 ✓</b></td></tr>
       </table>
-      <p class="cap">帧结构：帧头+指令 7 B + 载荷 13×3 B + 校验 1 B = <b>47 B = 470 bit</b>，8N1 @1 Mbps = 470 µs。与 <code>technical-plan.md</code> §3.1 的 47 B/0.47 ms 完全一致（H-12 前半段成立）。</p>
+      <p>最外层半径 1.43→2.18 mm，扭转应变 +53%，PVC 寿命掉 79%。<b>必须硅胶绝缘 + 每根独立导向（不捆束）</b>，并把轴孔从 Ø8 加到 Ø10（填充 34%→22%）。要更长寿命只能加大回环服务段长度（73→100 mm，寿命 ×2.8）。</p>
+      <p>体侧 7 分区填充率 25.6–36.4%，最紧是 head（36.4%）。线径 Ø1.35（28 AWG 硅胶），最小弯曲半径 8.1 mm，所有通道按 ≥8 mm 设计。回环 Coffin-Manson 寿命 Nf=4.79e7（机械侧按 7 分区算），与硬件侧 1.1e5 的差别是"线束整体 vs 最外层单线"的口径差，两者都 ≥10 万次。</p>
     </div>
-    <div class="fig">
-      <img src="assets/img/hw-01-bus-gantt.png" alt="总线甘特与帧结构">
-      <div class="cap">图 2-A　单周期总线甘特（<code>plots/01-bus-gantt.png</code>）。13 个槽位全部落在同一帧内——这是 F-01 的物理依据。</div>
-    </div>
+    <div class="fig"><img src="assets/img/hw/16-harness-loop.png" alt="回环寿命"><div class="cap">图 11　中空轴回环寿命：8 线 PVC 1.9e4、硅胶 1.1e5。来源 <code>16-harness-loop.png</code>，L2。</div></div>
   </div>
-  <table>
-    <tr><th style="width:34%">回读方案</th><th class="n">单次耗时</th><th class="n">20 Hz 下占用</th><th>说明</th></tr>
-    <tr><td>逐节点轮询 READ</td><td class="n">3.12 ms</td><td class="n">10.94%</td><td>13×[REQ 8 B + 换向 + ACK 13 B + 换向]</td></tr>
-    <tr><td><b>SYNC_READ 0x82</b></td><td class="n"><b>2.31 ms</b></td><td class="n">9.31%</td><td>单请求 21 B + 13 个应答时隙 + 30 µs 应答延时（推荐）</td></tr>
-    <tr><td>分组轮询 4 节点/周期</td><td class="n">1.00 ms/周期</td><td class="n">6.62%</td><td>13 节点 3.25 周期轮完，节点刷新约 31 Hz（降频方案）</td></tr>
-  </table>
-  <div class="note"><b>文件 §3.1 的 "1.3 ms 回读" 复现不出来</b>：它只算了 13×8 B 应答 + 210 bit 请求，<b>没有计入 13 次应答时隙与两次换向</b>，低估 78%。建议 FD-P2 冻结时按 2.31 ms（SYNC_READ）写常量。相应地，"单周期 21%" 只是总线口径；把 CPU 侧算进周期占用是 27.3%，要压回 25% 以下，把回读降到 10 Hz（→23.8%）或改分组轮询（→21.6%）。</div>
-  <div class="two">
-    <div class="fig">
-      <img src="assets/img/hw-02-bus-utilization.png" alt="带宽占用">
-      <div class="cap">图 2-B　带宽占用随写频率（<code>plots/02-bus-utilization.png</code>）。400 Hz 时才撞 25% 线；100 Hz 有 10 倍余量。</div>
-    </div>
-    <div class="fig">
-      <img src="assets/img/hw-03-bus-phy.png" alt="信号完整性">
-      <div class="cap">图 2-C　物理层（<code>plots/03-bus-phy.png</code>）。容性负载 450 pF、双端 120 Ω → 上升 59 ns（5.9% 位宽），电缆传播 6 ns，<b>电短、无反射问题</b>。</div>
-    </div>
-  </div>
-  <h3>三个容易漏的细节</h3>
-  <table>
-    <tr><th style="width:24%">项</th><th class="n" style="width:16%">值</th><th>结论</th></tr>
-    <tr><td>13 节点解析偏斜</td><td class="n">0.36 ms</td><td>立即生效时首末节点差 360 µs（180 °/s 下 0.065°，不影响 ±1.0°）；<b>帧尾统一锁存则为 0</b>，建议补固件约束 F-01b</td></tr>
-    <tr><td>每端直流驱动电流</td><td class="n">55 mA</td><td>3.3 V 单端驱动 60 Ω 需 55 mA，<b>超出 ESP32-S3 GPIO（40 mA）与 74HC126（35 mA）</b> → 换 ≥100 mA 半双工缓冲器（74LVC245 等）</td></tr>
-    <tr><td>单端 120 Ω 折中</td><td class="n">27 mA</td><td>直流负载减半，代价上升时间翻倍到 118 ns（11.8% 位宽），1 Mbps 仍可用；属备选</td></tr>
-  </table>
 </section>
 
 <section>
-  <h2>2 供电与保持电流：文档低估 7.6 倍</h2>
-  <p>舵机电流不是"额定值"，而是由力矩反推：<code>I = I_nl + τ / Kt_eff</code>，其中 <code>Kt_eff = τ_stall/(I_stall − I_nl)</code>。SCS0009 = 0.185 N·m/A、SCS15 = 0.728、STS3215 = 1.053。静摩擦折减取 50%（齿轮/输出静摩擦承担一半静力矩，区间 30–60%）。</p>
-  <table>
-    <tr><th style="width:30%">关节</th><th style="width:12%">型号</th><th class="n">保持 A</th><th class="n">启动 A（60% 力矩上限）</th><th class="n">堵转 A</th></tr>
-    <tr><td>TORSO.YAW / PITCH</td><td>SCS15</td><td class="n">0.20 / 0.26</td><td class="n">0.76</td><td class="n">2.20</td></tr>
-    <tr><td>HEAD.YAW / PITCH</td><td>SCS0009</td><td class="n">0.12 / 0.14</td><td class="n">0.33</td><td class="n">0.90</td></tr>
-    <tr><td>SHOULDER.PITCH.L/R</td><td>SCS0009</td><td class="n">0.20</td><td class="n">0.33</td><td class="n">0.90</td></tr>
-    <tr><td>SHOULDER.ROLL.L/R</td><td>SCS0009</td><td class="n">0.18</td><td class="n">0.33</td><td class="n">0.90</td></tr>
-    <tr><td>ELBOW.L/R</td><td>SCS0009</td><td class="n">0.15</td><td class="n">0.33</td><td class="n">0.90</td></tr>
-    <tr><td>WRIST.L/R</td><td>SCS0009</td><td class="n">0.13</td><td class="n">0.33</td><td class="n">0.90</td></tr>
-    <tr><td>BASE.YAW</td><td>STS3215</td><td class="n">0.26</td><td class="n">1.01</td><td class="n">3.00</td></tr>
-    <tr class="total"><td>13 台合计</td><td>—</td><td class="n">2.29</td><td class="n">5.85</td><td class="n">16.40</td></tr>
-  </table>
-  <table>
-    <tr><th style="width:44%">口径</th><th class="n">13 台合计</th><th class="n">功率</th><th class="n">隐含每台</th><th>判定</th></tr>
-    <tr><td><code>technical-plan.md</code> §3.2「精确保持 100%」</td><td class="n">0.30 A</td><td class="n">3.6 W</td><td class="n">23 mA</td><td><span class="no">不可达</span></td></tr>
-    <tr><td>本仿真（静力矩 100%，摩擦折减 50%）</td><td class="n"><b>2.29 A</b></td><td class="n"><b>27.4 W</b></td><td class="n">176 mA</td><td><span class="ok">口径正确</span></td></tr>
-    <tr><td>本仿真（静音保持 30%）</td><td class="n">1.62 A</td><td class="n">19.4 W</td><td class="n">124 mA</td><td><span class="ok">可用于验收线</span></td></tr>
-    <tr><td>仅空载电流（不算任何力矩）</td><td class="n">1.33 A</td><td class="n">16.0 W</td><td class="n">—</td><td>这就是"保持 ≤10 W"不可能的下界</td></tr>
-  </table>
-  <div class="two">
-    <div class="fig">
-      <img src="assets/img/hw-05-power-joints.png" alt="关节电流">
-      <div class="cap">图 2-D　逐关节三档电流（<code>plots/05-power-joints.png</code>）。</div>
-    </div>
-    <div class="fig">
-      <img src="assets/img/hw-06-power-droop.png" alt="链上压降">
-      <div class="cap">图 2-E　13 节点链上压降（<code>plots/06-power-droop.png</code>）。8 关节同启 3.81 A 时链路 126 mΩ，末端 11.48 V、压降 520 mV（−4.3%）。</div>
-    </div>
-  </div>
-  <h3>结论与修订</h3>
-  <ul>
-    <li><b>R-PERF-22「保持 ≤10 W」在当前选型下不可达</b>：仅空载就 1.33 A / 16 W。改三档口径：<b>卸力待机 ≤1.5 W / 静音保持（30%）≤22 W / 精确保持（100%）≤32 W</b>。</li>
-    <li>"待机"必须重新定义为<b>卸力</b>（扭矩关，0.1 A / 1.2 W）——这才是 8 h 不用时的状态。</li>
-    <li>敏感项：静摩擦折减 30/40/50/60% → 保持电流 2.67 / 2.48 / 2.29 / 2.09 A。这是最该先用 3 只样品实测的数（¥180）。</li>
-    <li>520 mV 压降意味着末端舵机转速比首端低 4%（180 °/s × 4% = 7.2 °/s），对 13 关节同步是隐性误差；建议 12 节段用 16 AWG 或双端馈电。</li>
-  </ul>
-  <div class="note in"><b>一个反直觉的连带结论：</b>正因为 27.4 W 的热几乎全耗在盒外的舵机上，盒内反而很凉（§5）。这不是"散热做得好"，而是"热源不在盒里"。</div>
-</section>
-
-<section>
-  <h2>3 软启动：固定 100 ms 斜坡不成立</h2>
-  <div class="fig">
-    <img src="assets/img/hw-04-power-inrush.png" alt="上电涌流与母线电压">
-    <div class="cap">图 2-F　上电电流与母线电压（<code>plots/04-power-inrush.png</code>）。S2 的 7.5 A 二次冲流发生在 t=100 ms，而不是 t=0。</div>
-  </div>
-  <table>
-    <tr><th style="width:28%">上电方式</th><th class="n">峰值</th><th class="n">&gt;5 A 持续</th><th class="n">到 11 V</th><th class="n">保险 I²t 裕量</th><th>判定</th></tr>
-    <tr><td>S1 无软启动</td><td class="n">8.00 A（顶到 CC）</td><td class="n">17.9 ms</td><td class="n">20.8 ms</td><td class="n">15.3×</td><td><span class="warn">贴线，无余量</span></td></tr>
-    <tr><td>S2 100 ms RC 软启动</td><td class="n">7.54 A</td><td class="n">23.1 ms</td><td class="n">93.1 ms</td><td class="n">15.8×</td><td><span class="no">名义通过，实际无余量</span></td></tr>
-    <tr><td>S3 RC + 分组（3 只/50 ms）</td><td class="n">5.11 A</td><td class="n">5.1 ms</td><td class="n">88.0 ms</td><td class="n">19.7×</td><td><span class="ok">通过</span></td></tr>
-    <tr><td><b>S4 恒流 3 A 充满 + 分组</b></td><td class="n"><b>3.00 A</b></td><td class="n"><b>0</b></td><td class="n">49.6 ms</td><td class="n">20.4×</td><td><span class="ok">推荐</span></td></tr>
-  </table>
-  <div class="note"><b>为什么 S2 不行：</b>固定 100 ms 的 RC 斜坡结束时母线还差 2–3 V 没充满，串联电阻一降到 22 mΩ，剩余压差在 11.46 mF 上产生 <b>7.5 A 的二次冲流</b>。它只是把浪涌从 t=0 挪到 t=100 ms。正确做法是<b>恒流/限流直到母线充满</b>（eFuse 的行为）。分组使能把 13 只舵机的力矩使能摊到 4 个 50 ms 时隙，峰值再降 2.1 A。</div>
-  <table>
-    <tr><th style="width:28%">保护层</th><th style="width:32%">配置</th><th>校核</th></tr>
-    <tr><td>5 A 慢熔</td><td>I²t = 80 A²s</td><td>最恶劣工况累计 5.2 A²s，裕量 15×；13 关节全堵转 16.4 A 持续 0.5 s 累计 134 A²s → 正确熔断</td></tr>
-    <tr><td>支路 2 A 自恢复</td><td>每 4 只一组</td><td>单关节堵转（0.90–3.00 A）不触发；同组 2 只堵转即触发</td></tr>
-    <tr><td>INA226 系统门限</td><td>原 "&gt;4 A/500 ms"</td><td>8 关节合法峰值 3.81 A 距 4 A 只有 5%，13 关节同启 4.99 A 会直接撞门限 → 改 <b>&gt;4.5 A 持续 300 ms</b></td></tr>
-  </table>
-</section>
-
-<section>
-  <h2>4 时序延迟：p95 31.9 ms，瓶颈是 Wi-Fi 与环相位</h2>
+  <h2>6 成本：六项降本后仍停在 C 档</h2>
   <div class="two">
     <div>
       <table>
-        <tr><th style="width:48%">段</th><th class="n">均值</th><th class="n">p50</th><th class="n">p95</th><th class="n">占 p95</th></tr>
-        <tr><td>UI 事件 + JSON 序列化</td><td class="n">1.30</td><td class="n">1.30</td><td class="n">1.93</td><td class="n">4.8%</td></tr>
-        <tr><td><b>Wi-Fi / WebSocket 往返</b></td><td class="n">4.97</td><td class="n">3.30</td><td class="n"><b>17.49</b></td><td class="n"><b>43.8%</b></td></tr>
-        <tr><td>ESP32 网络栈 → 应用</td><td class="n">1.10</td><td class="n">1.10</td><td class="n">1.55</td><td class="n">3.9%</td></tr>
-        <tr><td>协议解析 + CRC</td><td class="n">0.30</td><td class="n">0.30</td><td class="n">0.44</td><td class="n">1.1%</td></tr>
-        <tr><td>Core1 → Core0 邮箱</td><td class="n">0.05</td><td class="n">0.05</td><td class="n">0.08</td><td class="n">0.2%</td></tr>
-        <tr><td><b>100 Hz 环相位等待</b></td><td class="n">5.00</td><td class="n">5.00</td><td class="n"><b>9.50</b></td><td class="n"><b>23.8%</b></td></tr>
-        <tr><td>运动环计算</td><td class="n">1.65</td><td class="n">1.65</td><td class="n">1.88</td><td class="n">4.7%</td></tr>
-        <tr><td>总线 SYNC_WRITE</td><td class="n">0.47</td><td class="n">0.47</td><td class="n">0.47</td><td class="n">1.2%</td></tr>
-        <tr><td>舵机解码生效</td><td class="n">0.30</td><td class="n">0.30</td><td class="n">0.30</td><td class="n">0.8%</td></tr>
-        <tr><td>舵机控制环量化</td><td class="n">1.00</td><td class="n">1.00</td><td class="n">1.90</td><td class="n">4.8%</td></tr>
-        <tr><td>机构起转到 5 °/s</td><td class="n">3.25</td><td class="n">3.25</td><td class="n">4.38</td><td class="n">11.0%</td></tr>
-        <tr class="total"><td>合计</td><td class="n">19.4</td><td class="n">18.1</td><td class="n">31.9</td><td class="n">100%</td></tr>
+        <tr><th>科目</th><th class="n">金额</th><th class="n">占比</th><th>内容</th></tr>
+        <tr><td>执行器</td><td class="n">¥1,572</td><td class="n">54.3%</td><td>SCS0009×15 + SCS15×9</td></tr>
+        <tr><td>机械</td><td class="n">¥445</td><td class="n">15.4%</td><td>适配件 24 件 ¥190 + 骨盆架/腿托 + 配重</td></tr>
+        <tr><td>电源与保护</td><td class="n">¥397</td><td class="n">13.7%</td><td>12V/12.5A + 配电板 + 储能 + 风扇</td></tr>
+        <tr><td>转台</td><td class="n">¥231</td><td class="n">8.0%</td><td>STS3215 + 盘/轴承 + 8 线回环 + 预留</td></tr>
+        <tr><td>主控与通信</td><td class="n">¥186</td><td class="n">6.4%</td><td>ESP32-S3 + RP2040 + 7 路收发</td></tr>
+        <tr><td>传感与安全</td><td class="n">¥65</td><td class="n">2.2%</td><td>IMU + INA226 + 急停 + NTC</td></tr>
+        <tr class="total"><td>合计</td><td class="n">¥2,896</td><td class="n">100%</td><td>零售 ×2.0–2.2 → ¥5,792–6,371</td></tr>
       </table>
-      <p class="cap">20 万次蒙特卡洛；Wi-Fi 2.4 GHz、100 Hz 环。单位 ms。<b>注意：各段 p95 不能相加</b>（分位数不可加），合计 31.9 ms 是整体仿真的 p95，"占 p95"按整体值归一。</p>
+      <p>六项降本全上（腿 6 轴→被动腿托 + 髋 2、肩 pitch 回 SCS0009、批量价、适配件注塑、板卡合并、10 A + 动态限流）累计 <b>¥2,101</b>，距 B 档上限 ¥1,800 仍差 ¥301。</p>
     </div>
-    <div class="fig">
-      <img src="assets/img/hw-07-latency-waterfall.png" alt="延迟瀑布">
-      <div class="cap">图 2-G　延迟瀑布（<code>plots/07-latency-waterfall.png</code>）。Wi-Fi 往返 43.8% + 环相位 23.8% 占了三分之二。</div>
-    </div>
+    <div class="fig"><img src="assets/img/hw/17-cost.png" alt="成本"><div class="cap">图 12　BOM 对照与降本路径。来源 <code>17-cost.png</code>，L2（价格为量产估算）。</div></div>
   </div>
-  <table>
-    <tr><th style="width:34%">链路</th><th class="n">p50</th><th class="n">p95</th><th class="n">p99</th><th>判定</th></tr>
-    <tr><td>Wi-Fi 2.4G · 100 Hz</td><td class="n">18.1</td><td class="n"><b>31.9</b></td><td class="n">42.9</td><td><span class="ok">姿势 ≤50 / 舞蹈 ≤100 均过</span></td></tr>
-    <tr><td>Wi-Fi 2.4G · 50 Hz（降级）</td><td class="n">23.5</td><td class="n">36.9</td><td class="n">51.0</td><td><span class="warn">仍过，但 p99 已越过 50</span></td></tr>
-    <tr><td>USB CDC · 100 Hz</td><td class="n">15.8</td><td class="n"><b>20.7</b></td><td class="n">21.9</td><td><span class="ok">余量 2.4×，推荐作摆拍默认链路</span></td></tr>
-  </table>
-  <div class="two">
-    <div class="fig">
-      <img src="assets/img/hw-08-latency-hist.png" alt="延迟分布">
-      <div class="cap">图 2-H　延迟分布（<code>plots/08-latency-hist.png</code>）。尾部由 Wi-Fi 重传与省电唤醒决定（1% 对数正态，p99 可到 120 ms）。</div>
-    </div>
-    <div class="card">
-      <b>能被工程消掉的只有两项</b>
-      <table style="font-size:12.8px">
-        <tr><th>方案</th><th class="n">p95</th><th>代价</th></tr>
-        <tr><td>环频率 100 → 200 Hz</td><td class="n">27.1 ms</td><td>总线占用 9.3% → 14.0%（仍安全）</td></tr>
-        <tr><td>摆拍改"事件触发立即下发"</td><td class="n">26.9 ms</td><td>破坏 100 Hz 采样节拍，仅 HOLD 状态可用</td></tr>
-        <tr><td>USB / 有线</td><td class="n">20.7 ms</td><td>摆拍工作台本来就插电，<b>推荐</b></td></tr>
-      </table>
-    </div>
-  </div>
-  <div class="note in"><b>给控制侧的边界：</b>舞蹈 ≤100 ms 判据余量 3.1×，C6 预测调度可以做得更激进（提前量 80 ms）；摆拍 50 ms 判据余量只有 1.6×，App 端任何动画/防抖都会破线——<b>姿势指令必须绕过 UI 动画直接下发</b>。</div>
+  <div class="note"><b>与需求口径的差异（必须记住）：</b>需求侧 T2 = <b>¥2,700</b>（模块单价 + 5% 装配损耗），硬件侧件表 = <b>¥2,896</b>。差 ¥196 来自适配件逐件计价（¥190 vs ¥110）、风扇 ¥15、预留件 ¥28 与四舍五入。对外报价用 ¥2,700，件表用 ¥2,896，R5 做 BOM 对账后统一。两者都落 C 档，结论不变。</div>
 </section>
 
 <section>
-  <h2>5 散热：盒内 29.5 °C，但结论有一个 5–10% 的临界点</h2>
-  <div class="two">
-    <div>
-      <table>
-        <tr><th style="width:56%">项</th><th class="n">值</th><th>依据</th></tr>
-        <tr><td>盒体 200×150×65（1.95 L），PETG 2 mm</td><td class="n">k=0.20 W/m·K</td><td>规格</td></tr>
-        <tr><td>R_int（内自然对流 h=4）</td><td class="n">2.53 K/W</td><td>L4</td></tr>
-        <tr><td>R_wall（2 mm PETG）</td><td class="n">0.098 K/W</td><td>L2</td></tr>
-        <tr><td>R_ext（外对流+辐射 h=9）</td><td class="n">1.05 K/W</td><td>L4</td></tr>
-        <tr><td><b>R_total</b></td><td class="n"><b>3.68 K/W</b></td><td>风扇时 1.61</td></tr>
-        <tr><td>热容 / 时间常数 τ</td><td class="n">450 J/K / 27.6 min</td><td>L4</td></tr>
-      </table>
-      <p class="cap">盒内热源逐项（舵机不计入）：ESP32-S3 0.35–0.45 W、DC-DC 0.30–0.34、采样电阻与铜箔 0.05–0.22、接插件 0.05–0.08、电容均压 0.05、状态灯 0.10 → <b>待机 0.97 / 保持 1.07 / 跳舞 1.24 W</b>。</p>
-    </div>
-    <div class="fig">
-      <img src="assets/img/hw-09-thermal.png" alt="温升曲线">
-      <div class="cap">图 2-I　温升曲线（<code>plots/09-thermal.png</code>）。跳舞稳态 29.5 °C（ΔT 4.5 K），自然对流足够，风扇占空比 0%。</div>
-    </div>
-  </div>
+  <h2>7 关节命名口径冲突（硬件 25 轴 vs 需求 24+1）</h2>
   <table>
-    <tr><th style="width:30%">工况</th><th class="n">自然对流</th><th class="n">40 mm 风扇</th><th>判定</th></tr>
-    <tr><td>待机</td><td class="n">28.6 °C</td><td class="n">27.5 °C</td><td><span class="ok">达标</span></td></tr>
-    <tr><td>保持</td><td class="n">29.0 °C</td><td class="n">27.7 °C</td><td><span class="ok">达标</span></td></tr>
-    <tr><td>跳舞</td><td class="n"><b>29.5 °C</b></td><td class="n">28.0 °C</td><td><span class="ok">达标，<b>不需要风扇</b></span></td></tr>
+    <tr><th style="width:22%">分区</th><th style="width:38%">硬件报告的轴</th><th>需求 / 机械 / 控制的槽位</th></tr>
+    <tr><td>trunk</td><td>yaw / pitch / <b>roll</b>（3）</td><td>腰 yaw / pitch（2），无 roll</td></tr>
+    <tr><td>head</td><td>yaw / pitch / <b>roll</b>（3）</td><td>头 yaw / pitch（2），无 roll</td></tr>
+    <tr><td>armL/R</td><td>肩 pitch / roll / yaw + 肘 + <b>腕 pitch / yaw</b>（6）</td><td>肩 pitch / abduct / twist + 肘 + 腕 pitch（5）</td></tr>
+    <tr><td>legL/R</td><td>髋 / 膝 / 踝（3）</td><td>髋 3 轴 + 膝 + 踝（5）</td></tr>
+    <tr><td>base</td><td>base yaw（+ 预留 1）</td><td>base yaw</td></tr>
   </table>
-  <h3>前提有多脆：舵机热泄漏敏感性</h3>
-  <table>
-    <tr><th class="n" style="width:18%">漏进盒内</th><th class="n" style="width:18%">盒内热源</th><th class="n" style="width:16%">无风扇</th><th class="n" style="width:14%">有风扇</th><th>风扇</th></tr>
-    <tr><td class="n">0%</td><td class="n">1.24 W</td><td class="n">29.5 °C</td><td class="n">28.0 °C</td><td>不需要</td></tr>
-    <tr><td class="n">5%</td><td class="n">2.94 W</td><td class="n">35.8 °C</td><td class="n">30.7 °C</td><td>不需要</td></tr>
-    <tr><td class="n"><b>10%</b></td><td class="n">4.64 W</td><td class="n"><b>42.1 °C</b></td><td class="n">33.4 °C</td><td><span class="warn">需要</span></td></tr>
-    <tr><td class="n">15%</td><td class="n">6.34 W</td><td class="n">48.3 °C</td><td class="n">36.2 °C</td><td><span class="warn">需要</span></td></tr>
-  </table>
-  <div class="note"><b>三条硬约束：</b>① 电控舱与立柱之间加 2 mm 空气隙/隔热垫，线束从下方绕行（不要贴着立柱导回热）；② 风扇保留在 BOM（¥12），但<b>只在 DANCE 状态允许启动</b>——40 mm 风扇在 0.3 m 处 25–30 dBA，一开就吃掉"静音保持 ≤45"的余量；③ 热验收按 <b>90 min</b>，不是 30 min（τ=27.6 min，30 min 只到稳态的 66%，会低估 34%）。</div>
+  <div class="note bad"><b>裁决：</b>以 <code>joint-inventory.md</code> §2 的 24+1 槽位表为唯一口径（与本页的功耗、热、带宽按"25 只舵机"量级仍一致）。硬件报告的分区命名是 r2 遗留，必须在 R2 结束前按 Δ-45 统一到槽位码，否则固件的 <code>mapping-table.csv</code> 与结构的 <code>masks</code> 会对不上——这是"A 表说 25、B 表说 24"里最危险的一条，因为它不影响总量、只影响每一条线接哪个关节。</div>
 </section>
 
-<section>
-  <h2>6 中空轴走线：几何很宽松，寿命不够</h2>
-  <div class="two">
-    <div>
-      <table>
-        <tr><th style="width:58%">项</th><th class="n">值</th></tr>
-        <tr><td>5 线（12V+/− 18AWG + 转台 V+/GND 22AWG + SIG 26AWG）加权包围圆</td><td class="n">Ø2.85 mm</td></tr>
-        <tr><td>Ø8 内孔截面积 / 铜+绝缘截面</td><td class="n">50.3 / 11.75 mm²</td></tr>
-        <tr><td><b>填充率</b></td><td class="n"><b>23.4%</b></td></tr>
-        <tr><td>径向余量</td><td class="n">2.57 mm</td></tr>
-        <tr><td>18 AWG 最小弯曲半径（4×OD）</td><td class="n">8.2 mm</td></tr>
-      </table>
-      <p class="cap">几何上完全可行，填充率 23% 意味着还能扩到 8–10 根。<b>真正的问题在寿命。</b></p>
-      <table>
-        <tr><th style="width:34%">回环长度 L</th><th class="n">PVC ±150°</th><th class="n">硅胶 ±150°</th><th class="n">PVC ±120°</th></tr>
-        <tr><td>40 mm</td><td class="n">2.6 万</td><td class="n">21 万</td><td class="n">3.9 万</td></tr>
-        <tr><td><b>60 mm（文件假设）</b></td><td class="n"><b>5.9 万 ✗</b></td><td class="n">21 万 ✓</td><td class="n">8.1 万 ✗</td></tr>
-        <tr><td>80 mm</td><td class="n">14 万 ✓</td><td class="n">49 万 ✓</td><td class="n">19 万 ✓</td></tr>
-        <tr><td>100 mm</td><td class="n">27 万 ✓</td><td class="n">96 万 ✓</td><td class="n">38 万 ✓</td></tr>
-      </table>
-    </div>
-    <div class="fig">
-      <img src="assets/img/hw-10-harness-life.png" alt="回环寿命">
-      <div class="cap">图 2-J　回环寿命（<code>plots/10-harness-life.png</code>）。Coffin-Manson：N = N_ref·(γ_ref/γ)^2.5，γ = r·θ/L。PVC 参考点 γ=2%→1e6 次，硅胶 4%。</div>
-    </div>
-  </div>
-  <table>
-    <tr><th style="width:22%">绝缘 / 行程</th><th class="n">10 万次所需 L</th><th class="n">20 万次（2× 余量）</th><th>结论</th></tr>
-    <tr><td>PVC / ±120°</td><td class="n">59.4 mm</td><td class="n">78.4 mm</td><td>勉强</td></tr>
-    <tr><td>PVC / ±150°</td><td class="n"><b>74.3 mm</b></td><td class="n">98.0 mm</td><td><b>可用空间只有 73 mm → 无余量</b></td></tr>
-    <tr><td>硅胶 / ±120°</td><td class="n">29.7 mm</td><td class="n">39.2 mm</td><td>宽裕</td></tr>
-    <tr><td><b>硅胶 / ±150°</b></td><td class="n"><b>37.1 mm</b></td><td class="n">49.0 mm</td><td><b>现有 73 mm 有 2× 余量 → 推荐</b></td></tr>
-  </table>
-  <div class="grid" style="grid-template-columns:repeat(3,1fr)">
-    <div class="card"><b>方案 A（推荐）</b>换硅胶绝缘细丝线：±150° 只需 37 mm。代价 +¥8/台；硅胶耐弯折但抗撕裂差，需加编织护套。</div>
-    <div class="card"><b>方案 B</b>5 根独立走线不捆束：r 1.43 → 1.02 mm，同 L 下寿命 5.9 万 → <b>13.4 万</b>（×2.3）。代价：管内布线工时 + 5 个独立导向槽。</div>
-    <div class="card"><b>方案 C（不取）</b>行程收到 ±120°：PVC 59.4 mm 达标，但与 R-TUR-01 的 ±150° 冲突，需改需求。<br><b>建议 A+B 组合：L=60 时约 30 万次。</b></div>
-  </div>
-  <table style="margin-top:10px">
-    <tr><th style="width:34%">线</th><th class="n">峰值电流</th><th class="n">回路电阻</th><th class="n">压降</th><th class="n">损耗</th></tr>
-    <tr><td>12V+ / 12V−（18 AWG）</td><td class="n">5.0 A</td><td class="n">12.6 mΩ</td><td class="n">63 mV</td><td class="n">0.31 W</td></tr>
-    <tr><td>舵机 V+ / GND（22 AWG）</td><td class="n">3.0 A</td><td class="n">31.7 mΩ</td><td class="n">95 mV</td><td class="n">0.29 W</td></tr>
-    <tr><td>舵机 SIG（26 AWG）</td><td class="n">0.03 A</td><td class="n">80 mΩ</td><td class="n">2 mV</td><td class="n">—</td></tr>
-  </table>
-  <p class="cap">18 AWG 在 5 根线束内、5 A 峰值下裕量 1.6×，可接受；若扩到 17 DOF 使峰值到 6.5 A，应升到 16 AWG。回环长 0.30 m。</p>
-</section>
-
-<section>
-  <h2>7 硬件交互演示</h2>
-  <div class="frame"><iframe src="demos/hardware/index.html" style="height:820px" title="硬件交互演示" loading="lazy"></iframe></div>
-  <p class="cap">演示（<code>demos/hardware/index.html</code>，单文件、无 CDN、4 个标签页）。建议操作路径：① 把"关节写频率"拉到 400 Hz，看带宽占用撞 25% 线；② 把"上电方式"从恒流 3 A 切到"无软启动"，峰值从 3.0 A 跳到 8.0 A；③ 把"Wi-Fi p95"从 15 拉到 45，看姿势判据破线；④ 把"舵机热漏进盒内"从 0 拉到 15%，盒内从 29.5 °C 升到 48.3 °C。</p>
+<section id="demo">
+  <h2>8 交互演示：六个子页（总线 / 供电 / 延迟 / 热 / 成本 / 关节）</h2>
+  <div class="demo"><iframe src="demos/hardware/index.html" title="25 轴硬件仿真交互演示"></iframe></div>
+  <div class="cap">演示：<a href="demos/hardware/index.html">demos/hardware/index.html</a>（单文件、无外链，支持 <code>#bus</code> <code>#pwr</code> <code>#lat</code> <code>#thm</code> <code>#cst</code> <code>#jnt</code> 深链）。演示内的数字与 <code>sim/params.py</code> 同源，可独立复算。<b>口径差：</b>演示默认参数下单周期显示 2.38 ms / 23.8%、上升时间 29 ns，报告口径为 2.57 ms / 25.7%、28 ns（回读分块与传感优化取值、pF 取整不同）；<b>以报告值 2.57 ms / 25.7% / 28 ns 为准</b>，两者都在判据内，不影响结论。</div>
 </section>
 
 <footer>
-  02 硬件 · SIMH-v1.0 ｜ 复现：<code>cd sim &amp;&amp; for m in bus power latency thermal harness; do python3 ${m}_sim.py; done &amp;&amp; python3 plot_all.py</code> ｜ 全部参数集中在 <code>sim/params.py</code> 一处<br>
-  证据等级：L2＝规格书参数推算，L3＝器件手册，L4＝工程估算 ｜ 明确不做：PCB 电磁仿真、舵机绕组热路、实物扭转台、Wi-Fi 射频层仿真。
+  <div>来源：<code>r3/hardware/report.md</code>（R3-HW-1.0）、<code>sim/</code>（bus / power / latency / thermal / harness / cost 六个仿真 + <code>params.py</code> 唯一参数源）、<code>plots/</code> 18 张、<code>diagrams/</code> 4 张。</div>
+  <div>复算：<code>cd sim &amp;&amp; python3 bus_sim.py &amp;&amp; python3 power_sim.py &amp;&amp; python3 latency_sim.py &amp;&amp; python3 thermal_sim.py &amp;&amp; python3 harness_sim.py &amp;&amp; python3 cost_sim.py</code></div>
 </footer>
 </div>
 </body>

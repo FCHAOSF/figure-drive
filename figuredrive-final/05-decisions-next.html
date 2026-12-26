@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>05 决策与下一步 · FigureDrive 终极方案</title>
+<title>FigureDrive v3 · 05 决策与下一步</title>
 <style>
 :root{--ink:#151a1e;--mut:#5d6a73;--line:#dfe5ea;--soft:#f6f9fb;--acc:#0b5c8a;--ok:#1c6b3c;--warn:#8a5a00;--bad:#a12622;--bg:#eceff2}
 *{box-sizing:border-box}
@@ -21,7 +21,7 @@ h1{margin:6px 0 8px;font-size:26px;line-height:1.32}
 .verdict{margin:16px 0 0;border-left:5px solid var(--acc);background:#f2f7fa;padding:11px 15px;font-size:14px;color:#173a4d}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 0}
 .tile{border:1px solid var(--line);padding:9px 11px;background:#fcfdfe}
-.tile>b{display:block;font-size:11.5px;color:var(--mut);font-weight:600;letter-spacing:.04em}
+.tile>b{display:block;font-size:11.5px;color:var(--mut);font-weight:600}
 .tile .v{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
 .tile .s{font-size:12px;color:var(--mut)}
 section{padding:22px 26px;border-bottom:1px solid var(--line)}
@@ -46,27 +46,16 @@ tr.total td{font-weight:700;background:#f2f6f9;border-top:2px solid #b9c6cf}
 .no{background:#fbeaea;color:var(--bad)}
 .mid{background:#eef3f7;color:#4a5a66}
 ul{margin:6px 0 6px 20px;padding:0} li{margin:4px 0}
-.check{list-style:none;margin:0;padding:0}
-.check li{padding:8px 12px;border:1px solid var(--line);border-bottom:0;background:#fcfdfe;font-size:13.5px}
-.check li:last-child{border-bottom:1px solid var(--line)}
-.check li b{color:var(--bad)}
-.step{display:grid;grid-template-columns:34px 1fr;gap:10px;margin:10px 0}
-.step .n{width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;text-align:center;line-height:28px;font-weight:700;font-size:13px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.chk{list-style:none;margin:6px 0;padding:0}
+.chk li{display:flex;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:13.3px}
+.chk li span:first-child{color:var(--bad);font-weight:700;min-width:14px}
 footer{padding:18px 26px;background:#151a1e;color:#93a3ae;font-size:12px;line-height:1.7}
 footer code{background:#232b31;color:#c9d6df}
 a{color:#0b5c8a}
-code{background:#f2f6f9;padding:0 3px;font-size:12.5px}
-@media screen and (max-width:840px){.grid,.tiles{grid-template-columns:1fr}}
-
+@media screen and (max-width:840px){.grid,.two,.tiles{grid-template-columns:1fr}}
 @page{size:A4 landscape;margin:10mm}
-@media print{
-  nav{position:static}
-  body{background:#fff}
-  .page{box-shadow:none;max-width:none}
-  .frame{page-break-inside:avoid}
-  tr{break-inside:avoid}
-  section{break-inside:auto}
-}
+@media print{nav{position:static}body{background:#fff}.page{box-shadow:none;max-width:none}tr{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -78,133 +67,143 @@ code{background:#f2f6f9;padding:0 3px;font-size:12.5px}
   <a href="03-control.html">03 控制</a>
   <a href="04-rsi-log.html">04 RSI 迭代</a>
   <a class="on" href="05-decisions-next.html">05 决策与下一步</a>
-  <span class="tagv">FINAL-v1.0 · 决策页</span>
+  <span class="tagv">V3.0 · SUM-v3.0</span>
 </nav>
 
 <header>
-  <div class="kicker">05 · 决策与下一步</div>
-  <h1>该定的都定了；剩下三件事必须先裁决，再花那 6 人周的适配件</h1>
-  <p class="lead">这一页只回答四个问题：关键取舍是什么、按优先级该先测什么、打样前必须闭合什么、下一轮具体做什么。所有判断都指向同一件事——<b>R3 是分水岭</b>，它在 ¥0 与 3 天里就能决定 6 人周的结构工作是否值得做。</p>
+  <div class="kicker">05 决策与下一步 · 打样前的最后一页</div>
+  <h1>5 项已定、5 项待裁决、4 个 Gate：先花 ¥900 关掉两个架构级假设</h1>
+  <p class="lead">v3 的"做什么"已经冻结：按手办清单驱动、24+1 槽位、三档整机、底座只自转。本页只列"还没定"与"还没验"的项，按"打样前必须闭合 / 可以并行 / 可以等"三档排序。所有数字与 <a href="index.html">00</a>–<a href="04-rsi-log.html">04</a> 同源。</p>
   <div class="verdict">
-    <b>结论条：</b>方向、适配基线、13 DOF 形态、turn 语义、100 Hz 单帧下发 <b>5 项已定</b>，不需重开评审。真正要决策者拍板的只有 3 件：<b>O-01 噪声走 N1 还是 N2</b>、<b>O-06 抱闸是否由选件转必配</b>（牵动 BOM ¥1,680）、<b>O-07 精度是否按静态/动态拆两条</b>。三件都定完，R3 的准入条件才齐。
+    <b>结论：</b>打样前必须闭合的只有 4 件——H-07 手办可承受力矩、H-15 髋/肩 pitch 摩擦、转台静不平衡称重、25 轴噪声实测。前两件在同一轮 R3（¥900、3.5 周）里一起做，是<b>全项目信息量/成本比最高的动作</b>；后两件必须等 R4 整机（¥2,700）。<b>顺序不能倒</b>：R3 若证明摩擦 &lt;0.043 N·m，T2 的 ¥2,700 整机与 25 件适配件都不该投。
   </div>
   <div class="tiles">
-    <div class="tile"><b>待裁决</b><div class="v">3 项</div><div class="s">O-01 / O-06 / O-07</div></div>
-    <div class="tile"><b>打样前 Gate</b><div class="v">4 条</div><div class="s">缺一条不得开打</div></div>
-    <div class="tile"><b>R3 现金</b><div class="v">¥600</div><div class="s">外购：素体 / 打印件 / 转台件</div></div>
-    <div class="tile"><b>当前 BOM</b><div class="v">¥1,680</div><div class="s">目标 1,600 已破 / 硬限 1,800</div></div>
+    <div class="tile"><b>已定决策</b><div class="v">5</div><div class="s">D1–D5，不再重开</div></div>
+    <div class="tile"><b>待裁决</b><div class="v">5</div><div class="s">O-11…O-15</div></div>
+    <div class="tile"><b>未闭合 Gate</b><div class="v">4</div><div class="s">R3/R4 认领</div></div>
+    <div class="tile"><b>打样前置现金</b><div class="v">¥900</div><div class="s">R3 单适配件实物轮</div></div>
   </div>
 </header>
 
 <section>
-  <h2>1 关键取舍：换了什么，放弃了什么</h2>
+  <h2>1 已定的 5 项决策（本套成果按此执行）</h2>
   <table>
-    <tr><th style="width:16%">取舍</th><th style="width:26%">选了什么</th><th style="width:26%">放弃了什么</th><th style="width:20%">代价</th><th>何时可反悔</th></tr>
-    <tr><td><b>方案形态</b></td><td>13 DOF 关节级驱动，能精确摆姿 + 保持 8 h</td><td>低成本、窄适配、低损伤风险；r2 评测 S′=59.8 仍属淘汰</td><td>BOM 翻倍、48 件打印件、每款手办一套适配件</td><td><b>R3</b>（若 H-07 不通则降级 4 DOF）</td></tr>
-    <tr><td><b>适配范围</b></td><td>仅 1/10，192–232 mm / 180–320 g</td><td>1/12 玩家（物理装不下）与 190–191 mm 段</td><td>市场规模缩小；覆盖率需 ≥65% 才成立</td><td>R5 扩族时可加 192–237（横梁 +5 mm）</td></tr>
-    <tr><td><b>成本</b></td><td>主机 BOM ¥1,588 → <b>¥1,680</b>（抱闸 + 轴承），守硬上限 ¥1,800</td><td>目标上限 ¥1,600（原余量只剩 0.8%）</td><td>定价须走 B 档上沿（BOM×2.0–2.2 ≈ ¥3,400–3,700）</td><td>若 Δ-15 被否（不装抱闸）则回到 ¥1,588，但静不平衡无解</td></tr>
-    <tr><td><b>噪声</b></td><td><span class="mid">未定</span>：N1 改验收线 / N2 换 BLDC</td><td>N1＝放弃"≤50 dB"承诺；N2＝放弃 B 档成本</td><td>N1 免费但要改包装话术；N2 +¥320 → C 档 ¥1,908</td><td>R4 噪声实测后（但那时包装已印）</td></tr>
-    <tr><td><b>转台 vs 腰</b></td><td>动作层只写 <code>total_yaw</code>，分配器拆（30° 阈值）</td><td>编排者直接控制两个关节的自由</td><td>编排需学新语义；>180° 会报 E01 拒绝</td><td><b>不可逆</b>（进协议，改要迁动作库）</td></tr>
-    <tr><td><b>过转台</b></td><td>±150° 限位 + 中空轴 5 线回环，无滑环</td><td>连续 360°（列为付费升级件）</td><td>回环寿命需 10 万次（改硅胶后约 30 万）</td><td>低（可升级滑环，+¥120）</td></tr>
-    <tr><td><b>用户</b></td><td>手办评测 / 定格动画工作室（1–5 人）</td><td>个人玩家"开箱即用"市场</td><td>必须做姿态库批量导出与适配件单独售卖</td><td>R5 定价时</td></tr>
-    <tr><td><b>精度口径</b></td><td><span class="mid">未定</span>：静态 ≤±1.0° + 动态 p95 ≤3.0°（前馈 1.5°）</td><td>"单指标 ±1.0° 包打天下"的说法</td><td>验收剧本要同步改；销售话术需区分两种精度</td><td>R4 实测后仍可调阈值</td></tr>
+    <tr><th style="width:6%">#</th><th style="width:17%">决策</th><th style="width:44%">内容</th><th style="width:18%">依据</th><th>不可逆度</th></tr>
+    <tr><td>D1</td><td><b>方向与耦合</b></td><td>04 外骨骼贴身驱动 + 自转底座；驱动手办自身关节，贴身直驱布置</td><td>用户选定；r2 评测 S′=59.8 仍淘汰，属"主动接受劣势换能力"</td><td>高（重选＝重做全部）</td></tr>
+    <tr><td>D2</td><td><b>驱动对象</b></td><td>由选中手办的关节清单决定，上限 25；槽位号永久固定，稀疏帧</td><td>Δ-32 / INV-AC-1 / R6-C1</td><td><b>最高</b>（进协议与数据结构）</td></tr>
+    <tr><td>D3</td><td><b>自由度与模块</b></td><td>24 手办 + 1 底座；四模块 P1 12 / P2 2 / P3 10 / P4 1；三档 T1 13 / T3 19 / T2 25</td><td>Δ-33/34/37；机械四档 13/15/19/25 严格嵌套</td><td>高（改要动结构、固件、成本）</td></tr>
+    <tr><td>D4</td><td><b>腿的语义</b></td><td>主动悬吊驱动：能摆姿势、能踢腿、<b>不承重、不行走</b>；骨盆夹持件承重</td><td>承重 0.131 / 0.262 N·m 对 0.15 上限（§8.4）</td><td>高（改承诺与安全条款）</td></tr>
+    <tr><td>D5</td><td><b>turn 与底盘</b></td><td>动作只写 <code>total_yaw</code>：≤30° 全给腰、30–180° 腰锁 30 余量给台、&gt;180° 报 E01；底座只自转 ±150°，常闭抱闸标配</td><td>ADR-003、Δ-35、R-BASE-01/06</td><td><b>最高</b>（进协议，改要迁动作库）</td></tr>
+  </table>
+  <div class="note"><b>不属"已定"：</b>O-11…O-15 五项（见 §3）。它们不影响 24+1 的关节表、模块边界与安全判据，只影响配置表、噪声线与定价，因此不阻塞文档定稿，但阻塞"下单页"上线。</div>
+</section>
+
+<section>
+  <h2>2 4 个未闭合 Gate：判据、现状、闭合方式</h2>
+  <table>
+    <tr><th style="width:17%">Gate</th><th style="width:20%">判据</th><th style="width:22%">现状（证据）</th><th style="width:26%">闭合方式</th><th>轮次</th></tr>
+    <tr><td><b>H-07 手办可承受力矩</b></td><td>输出 ≤3× 实测摩擦，且 ≤0.15 N·m（腰/肩/髋 pitch 0.18）</td><td>L4 从未实测；"实测摩擦"一直是假设（0.04–0.10）</td><td>5 款素体逐级加载破坏试验，记录启动力矩 / 弹性上限 / 永久变形点</td><td>R3（¥900）</td></tr>
+    <tr><td><b>H-15 髋/肩 pitch 摩擦</b></td><td>实测 ≥0.043 N·m（0.129/3）；机械侧建议 ≥0.048（0.142/3）</td><td>L4；需求 0.129–0.142，余量只 1.16–1.27×</td><td>逐关节摩擦测量，按素体族给分布；必须含 200 g 与 320 g 两端，用摩擦最小者做破坏</td><td>R3（¥900）</td></tr>
+    <tr><td><b>转台静不平衡</b></td><td>断电 8 h 漂移 ≤1.0°（A）/≤1.5°（B/C）；抱闸 4 N·m 保持</td><td>CoM 偏心 18.0 mm → ≈0.45 N·m（L2 重算）；抱闸 8.8×、轴承 1.39×；<b>无称重/配平记录</b></td><td>整机称重 + 配平，断电 8 h 漂移与抱闸保持实测</td><td>R4（¥2,700）</td></tr>
+    <tr><td><b>25 轴噪声</b></td><td>跳舞 ≤55、峰值 ≤58、静音保持（B 级）≤45</td><td>L4 预测 53–55 dB；静音 44–47 贴线；无声学台架</td><td>5 工况 × 3 次、1 m；B 级卸力（15 关节出力，50→31 W）验证 −2.1 dB</td><td>R4（¥2,700）</td></tr>
+  </table>
+  <div class="note bad"><b>降级链（H-15 失败时）：</b>① T2 → T3（只做髋 pitch + 膝，砍 abduct/rotation/踝）→ ② 质量上限 320 → 250 g → ③ 退回 T1（纯上肢），并把"全身"从 v3 承诺中删除、写进偏离表。三级都要重算 BOM、用户价值、承诺文案（V-8），不得只写"暂不支持"。</div>
+</section>
+
+<section>
+  <h2>3 待裁决 5 项（O-11…O-15）</h2>
+  <table>
+    <tr><th style="width:7%">编号</th><th style="width:40%">问题</th><th style="width:16%">裁决人</th><th style="width:18%">卡住什么</th><th>建议（供参考，不是决定）</th></tr>
+    <tr><td>O-11</td><td>T2 落 C 档（¥2,700）是否可接受，还是把 T2 砍成 T3</td><td>产品 + 硬件</td><td>定价、配置表、承诺</td><td>保留 T2 作"工作室版"，B 档由 T1 承担；先看 R3 摩擦结果再定 SKU 数</td></tr>
+    <tr><td>O-12</td><td>是否提供 T2-精简（20 关节，砍肩 twist ×2 与髋 rotation ×2，省 ¥232 + 4 处干涉风险）作为独立 SKU</td><td>结构 + 产品</td><td>M/O/S 边界、SKU 数</td><td>不建议新增 SKU；把 O/S 做成"默认关、可勾选"即可，避免 4 个配置表</td></tr>
+    <tr><td>O-13</td><td>噪声再放宽到 55 dB 是否需同步改"P0 门面"定位</td><td>产品</td><td>验收线、包装文案</td><td>把"静音保持 ≤45"作为唯一宣传点；跳舞噪声不写进主视觉</td></tr>
+    <tr><td>O-14</td><td>预留接口做到"孔位级"还是"整件级"（可插拔扩展底座）</td><td>结构 + 硬件</td><td>FD-M3 1.2、R6-C7</td><td>孔位级（¥13 电气 + 3 mm 底座高），整件级在 R6 前不做</td></tr>
+    <tr><td>O-15</td><td>B 级卸力的"漂移 ≤1.5°"是否够（卸力后手办会缓慢下沉）</td><td>控制 + 产品</td><td>AC-2、静音承诺</td><td>允许每 60 min 一次微抬，并把判据改为"逐段 ≤1.5°"（R4 失败回退已写）</td></tr>
   </table>
 </section>
 
 <section>
-  <h2>2 待实测清单（按"信息量 / 成本"排序）</h2>
-  <table>
-    <tr><th style="width:5%">序</th><th style="width:9%">优先级</th><th style="width:26%">测什么 / 怎么测</th><th class="n" style="width:11%">成本</th><th style="width:20%">关闭什么</th><th>若不通过</th></tr>
-    <tr><td>1</td><td><span class="no">P0</span></td><td>5 款便宜素体 12 关节：硬币/拉力计测静摩擦 → 逐级加载到破坏，记录启动/弹性/永久变形三点</td><td class="n">¥0 + 3 天</td><td>H-07（架构级）、torque_cap 实际值</td><td>降级 4 DOF + 手臂被动；重算 D1 / BOM（−¥464）/ 覆盖率 / 用户群</td></tr>
-    <tr><td>2</td><td><span class="no">P0</span></td><td>30 款 1/10 素体实测上臂/前臂段长、肩高、头宽、腰围</td><td class="n">¥0 + 2 天</td><td>H-09 覆盖率、192–232 区间</td><td>收窄承诺区间或改适配件布置（横梁 +5 mm → 237）</td></tr>
-    <tr><td>3</td><td><span class="no">P0</span></td><td>转台台架：1.7 kg 假负载 + 扭矩计 + 静不平衡 + 抱闸断电 + 盘面跳动</td><td class="n">¥250</td><td>H-08、R-05、Δ-10、Δ-15</td><td>换更大舵机 / 抱闸转必配 / 电控舱改分体</td></tr>
-    <tr><td>4</td><td><span class="warn">P1</span></td><td>3 只样品舵机：保持电流、堵转电流、单帧生效延迟（5 mΩ 分流 + 示波器）</td><td class="n">¥180</td><td>H-12、保持功耗口径、回读方案</td><td>降 50 Hz 写 + 插值（精度改 ±1.5°）或分组轮询</td></tr>
-    <tr><td>5</td><td><span class="warn">P1</span></td><td>回环线束扭转台：10 万次 ±150°，同步统计误码</td><td class="n">¥60</td><td>H-11、Δ-22</td><td>改滑环（+¥120）或行程收 ±120°（与 D3 冲突）</td></tr>
-    <tr><td>6</td><td><span class="warn">P1</span></td><td>A 族肩/腰 2 件适配件 × 200 次往返（±45°，1 Hz）+ 夹持损伤目检</td><td class="n">¥130</td><td>S1/S4/S5、H-13</td><td>改夹口（真空吸/绑带）或加宽接触面</td></tr>
-    <tr><td>7</td><td><span class="mid">P2</span></td><td>噪声实测：12+1 舵机 4 工况 × 3 次 @1 m，背景 ≤25 dBA</td><td class="n">¥180</td><td>A-02、O-01 的输入</td><td>走 N2（BLDC，+¥320 落 C 档）</td></tr>
-    <tr><td>8</td><td><span class="mid">P2</span></td><td>8 h 保持挂机 ×3 款手办：漂移、松旷、接触面温度、增塑剂迁移</td><td class="n">¥0 + 挂机</td><td>H-10、R-PERF-09、S5/S6</td><td>降力矩 / 提高呼吸频率 / 缩短单次保持</td></tr>
-    <tr><td>9</td><td><span class="mid">P2</span></td><td>整机 AC-1~AC-6 全剧本</td><td class="n">整机样机</td><td>全部残余指标、D1–D7 重打分</td><td>按失败项迭代，回到对应 Gate</td></tr>
-  </table>
-  <div class="note"><b>序 1 与序 2 合计 ¥0 与 5 天，却决定 6 人周的结构工作是否值得做。</b>任何"先出 CAD 再说"的建议都应被这条表驳回——这也是 r2 评测给 04 判"架构级风险"的唯一理由（D7=2）。</div>
-</section>
-
-<section>
-  <h2>3 打样前必须闭合（Gate）</h2>
-  <ul class="check">
-    <li><b>G1</b>　H-07 有明确结论：要么"装置输出力矩 ≤3× 实测摩擦扭矩且 ≤0.15 N·m 成立"，要么"必须降力矩/减重/改夹持"，并给出新的安全上限表（按素体族）。<span class="mid">当前 L4</span></li>
-    <li><b>G2</b>　静不平衡的处置在台架上验证过：抱闸断电 0.5 s 内停住、滑行 ≤15°、盘面跳动 ≤0.2 mm；电控舱分体后偏心 ≤70 mm。<span class="mid">当前仅仿真</span></li>
-    <li><b>G3</b>　O-01 已裁决并写进验收线（N1 或 N2 二选一），包装文案与 §6.3 同步。<span class="mid">未裁决</span></li>
-    <li><b>G4</b>　O-06（抱闸必配）与 O-07（精度拆两条）已裁决，BOM 与 REQ 同步升到 v2.1。<span class="mid">未裁决</span></li>
-  </ul>
-  <div class="note bad"><b>为什么这四条是硬 Gate：</b>12 件套适配件是 6 人周、¥600 台架费与全部结构工时的入口。G1 不过，适配件做出来就是废件；G2 不过，转台装不上或断电砸手办；G3 不过，验收线无法冻结；G4 不过，BOM 与需求会在 R4 前后互相打脸。</div>
-</section>
-
-<section>
-  <h2>4 下一轮动作（R3 · 单适配件实物轮）</h2>
-  <div class="step"><div class="n">1</div><div><b>先做"零成本"的两项实测（序 1、2）。</b>买 5 款 ¥150 内素体 + 30 款手办量三围，产出一张"摩擦扭矩 / 弹性上限 / 段长"的实测分布表。这一步不改任何设计，只决定方案是否成立。</div></div>
-  <div class="step"><div class="n">2</div><div><b>同周并行转台台架（序 3）。</b>1.7 kg 假负载测速度/温升/静不平衡；重点验两件事：常闭抱闸断电停住、电控舱分体后偏心 ≤70 mm。若抱闸方案不成立，Δ-15 需回退到"行程收窄到 ±120° + 配重"的备选并重算质量。</div></div>
-  <div class="step"><div class="n">3</div><div><b>按 G1 的结论改适配件，只打 2 件（肩 pitch + 腰）。</b>不做 12 件套。200 次往返 + 力矩复测 + 6 视角照片 diff；同时把 <code>torque_cap</code> 的默认值从 0.15 N·m 改为实测值的 3× 与 0.15 取小。</div></div>
-  <div class="step"><div class="n">4</div><div><b>用 3 只样品舵机闭合 SIM-H 的两个修订项（序 4）。</b>测保持电流、堵转电流、单帧生效延迟，把 §3.2 的保持功耗表与 §4 的延迟预算从 L2 抬到 L1；同时决定回读走 SYNC_READ 2.31 ms 还是分组轮询。</div></div>
-  <div class="step"><div class="n">5</div><div><b>回环扭转台（序 5）与夹持损伤（序 6）作为 R3 的收尾。</b>两条都便宜（¥60 + ¥130），但决定 FD-M3 与夹口形式是否要改——它们是"改起来最贵"的两个接口。</div></div>
-  <div class="step"><div class="n">6</div><div><b>R3 退出的强制动作：</b>把 Δ-13…Δ-31 回写四份文档并升 v2.1；用实测值重跑一次 D1–D7 打分（此时 D7 应 ≥3）；若 H-07 结论为"不够"，当场重算 D1 / BOM / 覆盖率 / 用户群三项，不允许"记录问题后继续"。</div></div>
-</section>
-
-<section>
-  <h2>5 需要裁决的开放问题</h2>
-  <table>
-    <tr><th style="width:7%">编号</th><th style="width:30%">问题</th><th style="width:14%">裁决人</th><th style="width:22%">卡住什么</th><th>建议</th></tr>
-    <tr><td><b>O-01</b></td><td>噪声走 N1（接受跳舞 ≤53、怠速 ≤36，改验收线）还是 N2（4 只 BLDC+FOC，+¥320 落 C 档 ¥1,908）</td><td>产品 + 硬件</td><td>REQ §6.3、BOM、定价、包装</td><td><b>取 N1</b>：摆拍用户要录视频，"静音保持 ≤45"是硬承诺，跳舞时的噪声可被音乐掩盖；N2 留作高端 SKU</td></tr>
-    <tr><td><b>O-02</b></td><td>转台连续 360° 是否首发选件（决定滑环 or 回环）</td><td>结构 + 硬件</td><td>FD-M3 冻结</td><td>基线不做，列为升级件（+¥120，滑环仅用于 360° 版本）</td></tr>
-    <tr><td><b>O-03</b></td><td>定制适配件（¥400–600）是否对外开放</td><td>产品</td><td>R-ADP-03 覆盖率承诺</td><td>开放但限流：每季度 20 单，建模 2 h/款，不承诺交期</td></tr>
-    <tr><td><b>O-04</b></td><td>FD-M2 升 MAJOR 后是否保留旧件兼容 1 个 MINOR 周期</td><td>结构 + 文档</td><td>老用户适配件是否报废</td><td>不保留（首发无存量用户），在迁移说明里写清</td></tr>
-    <tr><td><b>O-05</b></td><td>手办健康档案是否上云</td><td>产品 + 软件</td><td>FD-E2 1.1 冻结</td><td>默认本地，云端为可选加密同步（避免隐私合规前置）</td></tr>
-    <tr><td><b>O-06</b></td><td><b>常闭抱闸是否由选件转必配</b>（+¥60–90，BOM → ¥1,680）</td><td>结构 + 产品</td><td>Δ-15、Δ-10、BOM、定价</td><td><b>转必配</b>：静不平衡 1.04 N·m 无其他解法，配重会超 3.2 kg</td></tr>
-    <tr><td><b>O-07</b></td><td><b>精度是否拆"静态 ≤±1.0° / 动态 p95 ≤3.0°"两条</b></td><td>产品 + 控制</td><td>Δ-25、验收剧本、销售话术</td><td><b>拆</b>：动态误差下限由 L_mech×v 决定，±1.0° 在 180 °/s 下物理不可达</td></tr>
-  </table>
-</section>
-
-<section>
-  <h2>6 一页摘要（给不看长文的人）</h2>
-  <div class="grid">
-    <div class="card"><b>已经成立的</b>
-      <ul>
-        <li>13 DOF 在 400×400×450 内可达、不干涉（改型后 0% 穿透）、包络 Ø305、倾覆角 ≥28.8°</li>
-        <li>1 Mbps / 100 Hz / 13 节点占用 9.3%，同步 0.36 ms（锁存 0）</li>
-        <li>端到端 p95 31.9 ms（舞蹈判据 100 ms），盒内 29.5 °C</li>
-        <li>姿势 5 PASS / 1 WARN，节拍 F1 0.991、相位 −8.2 ms，同步 p95 25.6 ms</li>
+  <h2>4 打样前必须闭合 / 可以并行 / 可以等</h2>
+  <div class="two">
+    <div>
+      <h3 style="color:var(--bad)">A. 必须闭合（阻塞打样）</h3>
+      <ul class="chk">
+        <li><span>1</span><span><b>H-07 + H-15</b>：R3 摩擦与破坏试验，判据 ≥0.043 N·m（建议 0.048），0.18 上限下抬腿 90° 到位 ≤2°。</span></li>
+        <li><span>2</span><span><b>安全上限的槽位下发</b>：腰 pitch / 肩 pitch / 髋 pitch 走 0.18，其余 0.15，按槽位而非型号（S8）。</span></li>
+        <li><span>3</span><span><b>限位表冻结</b>：<code>limits.csv</code> 写入 mech_lo/hi（6–30、148/100/80、−14…26、−15），并做全帧可播性检查。</span></li>
+        <li><span>4</span><span><b>舞蹈底稿重排</b>：1,266 帧越界段按三级裁剪改到动作文件，不允许固件静默削角。</span></li>
       </ul>
     </div>
-    <div class="card"><b>还没成立的</b>
-      <ul>
-        <li>H-07 手办关节可承受力矩：从未实测（架构级）</li>
-        <li>转台静不平衡 1.04 N·m：超 4.2×，改抱闸 + 分体后才可控</li>
-        <li>噪声 46–53 dB 对 50：必然超，O-01 未裁决</li>
-        <li>肩 pitch 扭矩 1.34×：低于 1.5× 判据，换 SCS15 是开关项</li>
-        <li>回环寿命 5.9 万次：改硅胶 + 独立走线后约 30 万</li>
+    <div>
+      <h3 style="color:var(--warn)">B. 可以并行（不阻塞打样，但阻塞量产）</h3>
+      <ul class="chk">
+        <li><span>1</span><span>25 轴噪声（R4）：先搭 13 轴 + 12 只假负载做预演，把 L4 变 L3。</span></li>
+        <li><span>2</span><span>热模型 h（8.5–18）标定：4 路热电偶 + 红外，决定动作预算 0–19 的分布。</span></li>
+        <li><span>3</span><span>8 线回环 10 万次（硅胶 + Ø10 孔 + 独立导向）。</span></li>
+        <li><span>4</span><span>标定计时 12/18/24 三档（H-21）与局部性 EEPROM diff（H-22）。</span></li>
       </ul>
-    </div>
-    <div class="card"><b>今天要拍的板</b>
-      <ul>
-        <li>O-01 噪声 N1 / N2</li>
-        <li>O-06 抱闸必配（BOM ¥1,680）</li>
-        <li>O-07 精度拆两条</li>
-        <li>批准 R3 的 ¥600（5 款素体、打印件、转台件；另见 §2 中 ¥250 台架与 ¥180 样品舵机的分项）</li>
-      </ul>
-    </div>
-    <div class="card"><b>拍完板之后的顺序</b>
-      <ul>
-        <li>第 1 步：5 款素体破坏试验 + 30 款量三围（¥0）</li>
-        <li>第 2 步：转台台架 + 抱闸断电（¥250）</li>
-        <li>第 3 步：2 件适配件 × 200 次往返（¥130）</li>
-        <li>第 4 步：3 只样品舵机（¥180）→ 回写 v2.1 → 复评 D1–D7</li>
+      <h3 style="color:var(--mut)">C. 可以等（R5/R6）</h3>
+      <ul class="chk">
+        <li><span>1</span><span>30 款手办清单采集与 3 族适配件覆盖率。</span></li>
+        <li><span>2</span><span>注塑化评估、包装、说明书、外部用户复现。</span></li>
+        <li><span>3</span><span>预留接口 15 项（只验收"是否留了"，不做功能）。</span></li>
       </ul>
     </div>
   </div>
 </section>
 
+<section>
+  <h2>5 预留接口（不做公转，只留装配可能性）</h2>
+  <div class="two">
+    <div>
+      <p>六维评估 3.30 / 5（≥3.0 即不做），最硬的否决项是占地：<code>R_orbit + R_rotor ≤ 210</code> 与 <code>R_orbit ≥ 100</code>（可见性下限）互斥，包络会到 650×650（判据 420×420）。成本只 +¥465（仍在 C 档），所以特别容易被误判为"那就做吧"——真正的否决在几何与两级回环，不在钱。</p>
+      <p>首版只留接口，<b>不留功能</b>：机械 6 项（Ø200 止口复用、6×M4 盲孔、Ø16 过线孔、底座内腔 +3 mm、配重位、外形不预扩）、电气 4 项（XT30 + 5 A 保险位、4 pin 排针、2 路 IO、PMOS+TVS 空焊位，合计 <b>+¥13</b>）、协议 5 项（<code>orbit</code> 段、槽位 26 保留、<code>total_orbit</code> 枚举、状态机 4 位、分配器 N≤3）。</p>
+      <p><b>行为约定：</b>动作文件写了预留轴，控制器回 <code>E04_UNSUPPORTED</code> 并忽略——宁可报错，不可静默当 0。翻案条件三条：整机缩 30%、相机随动成为产品一部分、用户明确接受 650×650 台面。</p>
+    </div>
+    <div class="card">
+      <b>为什么不做（三条按硬度）</b>
+      <ul>
+        <li><b>占地</b>：包络 650×650 vs 判据 420×420（超 1.55×），且"看得见"与"不超标"在 1/10 尺寸上互斥。</li>
+        <li><b>走线</b>：二级回环需过 12 V/8.5 A，硅胶最坏叠向 ≈1.6e5 次（勉强），PVC 4.5e4 次（不可用）；且总线不能过二级，电控舱必须留在臂内侧。</li>
+        <li><b>价值</b>：固定机位下视差 1.5 m 处约 12 mm（画幅 3%），要看出差别必须相机随动——那是另一个产品（云台 + 跟踪算法）。</li>
+      </ul>
+      <div class="note in" style="margin:8px 0 0">结论：自转已覆盖"整体朝向"100% 需求与约 80% 观感价值；公转的唯一增量是视差 + 叙事，两者都以相机随动为前提。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>6 下一步动作（按顺序，含验收）</h2>
+  <table>
+    <tr><th style="width:6%">序</th><th style="width:24%">动作</th><th style="width:12%">轮次</th><th class="n" style="width:10%">现金</th><th>完成判据</th></tr>
+    <tr><td>1</td><td>5 款素体（含 200/320 g 两端）摩擦测量 + 破坏试验；髋/肩/腰适配件各 1 件，200 次往返</td><td>R3</td><td class="n">¥900</td><td>H-07/H-15 双 L1；摩擦 ≥0.043（建议 0.048）；S1/S2/S4 无超限；0.18 下抬腿 90° 到位 ≤2°</td></tr>
+    <tr><td>2</td><td>按实测摩擦重算三件事：质量上限、T2 的 DOF、BOM</td><td>R3 出口</td><td class="n">¥0</td><td>若摩擦 &lt;0.043 触发降级链，且 BOM/价值/文案三项同步改</td></tr>
+    <tr><td>3</td><td>把 W-1…W-5 写入 <code>limits.csv</code>；重排舞蹈底稿（1,266 帧越界段）</td><td>R3 并行</td><td class="n">¥0</td><td>全帧可播性检查 0 越界；削角 &gt;15° 的段全部回编排</td></tr>
+    <tr><td>4</td><td>T2 整机装调：AC-1/2/3/7/8、三级保持 8 h、噪声、热成像、错装、回环</td><td>R4</td><td class="n">¥2,700</td><td>B 级漂移 ≤1.5°；噪声落 Δ-43 新线；温升 ≤8 K；错装 6/6 拒；回环 10 万次</td></tr>
+    <tr><td>5</td><td>三档拆装与标定计时（R6）：T2→T1→T3→T2，EEPROM diff</td><td>R6</td><td class="n">¥400</td><td>C1–C8 全过；预留 15/15；O-14 已裁决</td></tr>
+    <tr><td>6</td><td>30 款清单 + 3 族适配件 + 三档 BOM 对账</td><td>R5</td><td class="n">¥600</td><td>覆盖 ≥65%；T1 ≤1,800 / T3 ≤2,300 / T2 ≤2,900；¥196 差额对平</td></tr>
+  </table>
+  <div class="note"><b>一句话给决策者：</b>先花 ¥900 做 R3，只回答"手办能不能承受 0.18 N·m、髋/肩摩擦够不够 0.043"。这两个数决定 T2 是"能卖"还是"只能卖 T3"。其余四轮的顺序与现金已经在 <a href="04-rsi-log.html">04 RSI</a> 排好，不需要再开会。</div>
+</section>
+
+<section>
+  <h2>7 口径冲突裁决表（全站 7 条，数字只有一种说法）</h2>
+  <table>
+    <tr><th style="width:5%">#</th><th style="width:20%">冲突</th><th style="width:30%">两种说法</th><th>裁决与影响</th></tr>
+    <tr><td>1</td><td>25 轴的分解</td><td>硬件：trunk/head 含 roll、双臂含腕 yaw；需求/机械/控制：肩 twist、无 roll、无腕 yaw</td><td><b>以槽位表为准</b>（24+1）。功耗/热/带宽按 25 只舵机的量级仍成立；命名必须在 R2 收尾统一（Δ-45），否则映射表接错关节。</td></tr>
+    <tr><td>2</td><td>包络与高度</td><td>需求 350×350 / 415；机械 371.1×371.1 / 405–408</td><td><b>以机械 L2 为准</b>；需求的 350 是早期估算，已作废。判据仍是 ≤420 / ≤450。</td></tr>
+    <tr><td>3</td><td>腰 pitch 扭矩</td><td>需求 0.152（余量 1.18×）；机械 0.142（余量 1.27×）</td><td><b>以机械为准</b>：肩 pod 外移降低腰以上质心。H-15 门槛仍按两者较严的 0.048 提。</td></tr>
+    <tr><td>4</td><td>T3 的关节数</td><td>需求 19；机械报告第三档标"21"，但槽位列表实为 19</td><td><b>取 19</b>（13 + 腰 2 + 髋 pitch 2 + 膝 2）。机械报告的"21"是标注错误，配置表不得使用。</td></tr>
+    <tr><td>5</td><td>T2 成本</td><td>需求 ¥2,700（模块 + 5% 装配损耗）；硬件 ¥2,896（件表）</td><td><b>对外 ¥2,700、内部件表 ¥2,896</b>；差 ¥196 由 R5 对账。两者都落 C 档，结论不变。</td></tr>
+    <tr><td>6</td><td>保持功耗</td><td>需求 A 级 ≤50 W；硬件精确保持 56.0 W、壳温 96.2 °C</td><td><b>产品工况改为点动保持</b>（平均 0.09 W）+ 抱闸；"持续精确保持"不作为交付工况，H-18 记不成立。</td></tr>
+    <tr><td>7</td><td>整机质量</td><td>需求 3.85 kg（设计值）；机械 BOM 3,900 g（0 余量）</td><td><b>两者并列</b>：设计值 3.85、件表 3,900；建议量产再减 30 g 配重，把余量做出来。</td></tr>
+  </table>
+  <div class="cap">凡本页与分页冲突，以本表裁决为准；凡本表与上游 <code>r3/</code> 文档冲突，以本表记录的裁决与理由为准，并在下一轮文档修订中回写。</div>
+</section>
+
 <footer>
-  05 决策与下一步 ｜ 依据：<code>requirements-v2.md</code> §12 开放问题、<code>technical-plan.md</code> §8.2 验证顺序与 §10 阶段、<code>rsi-plan.md</code> §5 R3、三路仿真 report.md 的"上游修订"章节<br>
-  本页不替其他角色做技术决策：所有"建议"均标注了依据与反悔时点；标 <span class="mid">未定</span>／<span class="warn">需裁决</span> 的项必须由对应裁决人确认后才可进入 R3。
+  <div>来源：<code>r3/requirements/summary.md</code>（SUM-v3.0）§4、<code>requirements-v3.md</code> §11/§13、<code>gongzhuan-assessment.md</code> §5/§6、<code>rsi-r6.md</code> §9、三路仿真报告。</div>
+  <div>本页是"决策页"，不是"进度页"：已定项不再重开评审；待裁决项需要产品/结构/硬件三方签字；Gate 项只有实物数据能关闭。</div>
 </footer>
 </div>
 </body>

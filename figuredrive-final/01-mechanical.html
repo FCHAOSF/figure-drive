@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>01 机械 · FigureDrive 终极方案</title>
+<title>FigureDrive v3 · 01 机械 · 25 槽位结构</title>
 <style>
 :root{--ink:#151a1e;--mut:#5d6a73;--line:#dfe5ea;--soft:#f6f9fb;--acc:#0b5c8a;--ok:#1c6b3c;--warn:#8a5a00;--bad:#a12622;--bg:#eceff2}
 *{box-sizing:border-box}
@@ -21,7 +21,7 @@ h1{margin:6px 0 8px;font-size:26px;line-height:1.32}
 .verdict{margin:16px 0 0;border-left:5px solid var(--acc);background:#f2f7fa;padding:11px 15px;font-size:14px;color:#173a4d}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 0}
 .tile{border:1px solid var(--line);padding:9px 11px;background:#fcfdfe}
-.tile>b{display:block;font-size:11.5px;color:var(--mut);font-weight:600;letter-spacing:.04em}
+.tile>b{display:block;font-size:11.5px;color:var(--mut);font-weight:600}
 .tile .v{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
 .tile .s{font-size:12px;color:var(--mut)}
 section{padding:22px 26px;border-bottom:1px solid var(--line)}
@@ -49,23 +49,15 @@ tr.total td{font-weight:700;background:#f2f6f9;border-top:2px solid #b9c6cf}
 .mid{background:#eef3f7;color:#4a5a66}
 ul{margin:6px 0 6px 20px;padding:0} li{margin:4px 0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
-.frame{position:relative;width:100%;border:1px solid var(--line);background:#f7f9fb;margin-top:8px}
-.frame iframe{width:100%;display:block;border:0;background:#fff}
 footer{padding:18px 26px;background:#151a1e;color:#93a3ae;font-size:12px;line-height:1.7}
 footer code{background:#232b31;color:#c9d6df}
 a{color:#0b5c8a}
-code{background:#f2f6f9;padding:0 3px;font-size:12.5px}
+.demo{border:1px solid var(--line);background:#fbfcfd;margin-top:8px}
+.demo iframe{display:block;width:100%;height:560px;border:0}
+.demo video{display:block;width:100%;height:auto;background:#000}
 @media screen and (max-width:840px){.grid,.two,.tiles{grid-template-columns:1fr}}
-
 @page{size:A4 landscape;margin:10mm}
-@media print{
-  nav{position:static}
-  body{background:#fff}
-  .page{box-shadow:none;max-width:none}
-  .frame{page-break-inside:avoid}
-  tr{break-inside:avoid}
-  section{break-inside:auto}
-}
+@media print{nav{position:static}body{background:#fff}.page{box-shadow:none;max-width:none}tr{break-inside:avoid}.demo{display:none}}
 </style>
 </head>
 <body>
@@ -77,198 +69,230 @@ code{background:#f2f6f9;padding:0 3px;font-size:12.5px}
   <a href="03-control.html">03 控制</a>
   <a href="04-rsi-log.html">04 RSI 迭代</a>
   <a href="05-decisions-next.html">05 决策与下一步</a>
-  <span class="tagv">SIM-M v1.0 · L2 仿真</span>
+  <span class="tagv">V3.0 · MECH-R3 2.0</span>
 </nav>
 
 <header>
-  <div class="kicker">01 · SIM-M 机械结构仿真</div>
-  <h1>13 DOF 全部可达，包络够用；卡住方案的是三个"再加舵机也解决不了"的物理量</h1>
-  <p class="lead">13 关节正运动学 + 雅可比转置动力学 + 胶囊体干涉 + 支撑多边形，20 s 舞蹈 401 个位形全扫。结论：机构不是瓶颈（峰值速度只用到 0.82 vmax），真正的瓶颈是肩 pitch 的扭矩余量、旋转体静不平衡、以及"20 mm 舵机装在 40 mm 手臂旁"的基线间隙。</p>
+  <div class="kicker">01 机械 · 25 槽位外骨骼机架</div>
+  <h1>25 个槽位在 400×400×450 的台面内成立，代价是肩 pod 耦合限位与髋后下舱</h1>
+  <p class="lead">结构侧按"槽位号 = 总线 ID"重做机架：24 个手办槽 + 1 个底座槽，四档 13 / 15 / 19 / 25 严格嵌套（机械报告原标 21，实为 19），缺装槽位用同质量替身件保持外廓与质心。本页只给结构与受力结论；控制怎么用这些限位见 <a href="03-control.html">03 控制</a>。</p>
   <div class="verdict">
-    <b>结论条：</b>包络 Ø305 / 整机高 408 / 质量 3.11 kg / 倾覆角 28.8–32.9° 全部通过；干涉经 M1–M4 改型从 <b>30% 穿透</b>降到 <b>0%</b>；但 <b>扭矩 11/13 达标（肩 pitch 1.34×，判据 1.5×）</b>、<b>静不平衡 1.04 N·m（判据 0.25，超 4.2×）</b>两项未通过，后者必须用常闭抱闸解决，不能用配重。
+    <b>结论：</b>七项结构判据全过——台面 371.1×371.1、整机高 405–408、整机 3,900 g（0 余量）、舞蹈 100 帧最小间隙 3.01 mm、24 轴安全余量最小 <b>1.27×</b>（槽 4 腰 pitch）。但结构回写给控制 <b>5 条硬限位</b>（肩外展 6–30°、肩 pitch 耦合 148/100/80、踝 ≥−15°、垂臂肘 ≤40°、编排基线偏移），舞蹈底稿因此有 <b>1,266 / 3,000 帧（42.2%）越界</b>，必须裁剪后才能播。
   </div>
   <div class="tiles">
-    <div class="tile"><b>扫掠 / 判据</b><div class="v">Ø305</div><div class="s">R152.5，余量 95 mm</div></div>
-    <div class="tile"><b>干涉最小间隙</b><div class="v">+3.6 mm</div><div class="s">改型后；原 −12.5 mm</div></div>
-    <div class="tile"><b>最小扭矩余量</b><div class="v">1.34×</div><div class="s">肩 pitch R，判据 1.5×</div></div>
-    <div class="tile"><b>静不平衡</b><div class="v">1.04 N·m</div><div class="s">偏心 62.1 mm，超 4.2×</div></div>
+    <div class="tile"><b>台面占用</b><div class="v">371.1×371.1</div><div class="s">判据 ≤400，余量 14.5/侧</div></div>
+    <div class="tile"><b>整机高</b><div class="v">404.9–408.2</div><div class="s">判据 ≤450</div></div>
+    <div class="tile"><b>安全余量最小</b><div class="v">1.27×</div><div class="s">槽 4 腰 pitch 0.142 / 0.18</div></div>
+    <div class="tile"><b>舞蹈最小间隙</b><div class="v">3.01 mm</div><div class="s">判据 ≥3，100 帧无硬违规</div></div>
   </div>
 </header>
 
 <section>
-  <h2>1 结构与自由度：13 DOF 的实际用量</h2>
-  <p>坐标系：世界系原点在转台轴线∩台面，<code>x</code>＝手办右侧、<code>y</code>＝正面、<code>z</code>＝竖直。关节链为 W →[J13 BASE.YAW ±150°]→ 台面/立柱/电控舱/腰托 →[J1/J2 腰 yaw/pitch]→ 躯干 →（颈 J3/J4）+（左右臂 J5–J8 / J9–J12）。</p>
-  <table>
-    <tr><th style="width:5%">#</th><th style="width:20%">关节</th><th style="width:9%">轴</th><th class="n" style="width:13%">行程</th><th class="n" style="width:9%">vmax °/s</th><th style="width:11%">执行器</th><th class="n" style="width:10%">需求 N·m</th><th class="n" style="width:8%">余量</th><th>判定</th></tr>
-    <tr><td>1</td><td>J.TORSO.YAW</td><td>z</td><td class="n">±35°</td><td class="n">180</td><td>SCS15</td><td class="n">0.104</td><td class="n">14.5×</td><td><span class="ok">OK</span></td></tr>
-    <tr><td>2</td><td>J.TORSO.PITCH</td><td>x</td><td class="n">±15°</td><td class="n">180</td><td>SCS15</td><td class="n">0.152</td><td class="n">9.9×</td><td><span class="ok">OK</span></td></tr>
-    <tr><td>3</td><td>J.HEAD.YAW</td><td>z</td><td class="n">±60°</td><td class="n">240</td><td>SCS0009</td><td class="n">0.060</td><td class="n">2.50×</td><td><span class="ok">OK</span></td></tr>
-    <tr><td>4</td><td>J.HEAD.PITCH</td><td>x</td><td class="n">−20…+30°</td><td class="n">240</td><td>SCS0009</td><td class="n">0.061</td><td class="n">2.45×</td><td><span class="ok">OK</span></td></tr>
-    <tr><td>5</td><td>J.SHOULDER.PITCH.L</td><td>x</td><td class="n">−20…+150°</td><td class="n">180</td><td>SCS0009</td><td class="n">0.110</td><td class="n"><b>1.37×</b></td><td><span class="warn">贴线</span></td></tr>
-    <tr><td>6</td><td>J.SHOULDER.ROLL.L</td><td>y</td><td class="n">−6…+45°（软限位）</td><td class="n">180</td><td>SCS0009</td><td class="n">0.089</td><td class="n">1.69×</td><td><span class="ok">OK</span></td></tr>
-    <tr><td>7</td><td>J.ELBOW.L</td><td>x</td><td class="n">0…135°</td><td class="n">240</td><td>SCS0009</td><td class="n">0.091</td><td class="n">1.65×</td><td><span class="ok">OK</span></td></tr>
-    <tr><td>8</td><td>J.WRIST.L</td><td>x</td><td class="n">±45°</td><td class="n">240</td><td>SCS0009</td><td class="n">0.041</td><td class="n">3.68×</td><td><span class="ok">OK</span></td></tr>
-    <tr><td>9</td><td>J.SHOULDER.PITCH.R</td><td>x</td><td class="n">−20…+150°</td><td class="n">180</td><td>SCS0009</td><td class="n">0.112</td><td class="n"><b>1.34×</b></td><td><span class="warn">贴线</span></td></tr>
-    <tr><td>10</td><td>J.SHOULDER.ROLL.R</td><td>y</td><td class="n">−45…+6°（软限位）</td><td class="n">180</td><td>SCS0009</td><td class="n">0.089</td><td class="n">1.69×</td><td><span class="ok">OK</span></td></tr>
-    <tr><td>11</td><td>J.ELBOW.R</td><td>x</td><td class="n">0…135°</td><td class="n">240</td><td>SCS0009</td><td class="n">0.091</td><td class="n">1.65×</td><td><span class="ok">OK</span></td></tr>
-    <tr><td>12</td><td>J.WRIST.R</td><td>x</td><td class="n">±45°</td><td class="n">240</td><td>SCS0009</td><td class="n">0.041</td><td class="n">3.68×</td><td><span class="ok">OK</span></td></tr>
-    <tr><td>13</td><td><b>J.BASE.YAW（转台）</b></td><td>z</td><td class="n">±150°</td><td class="n">180</td><td>STS3215</td><td class="n">0.161</td><td class="n">18.6×</td><td><span class="ok">OK</span></td></tr>
-  </table>
-  <p class="cap">来源：<code>sim/mech/data/torque-budget.csv</code>；"需求"＝动力学峰值 + 关节摩擦（A-06）。肩 roll 行程为软限位后的可用值，机械行程 ±45°。</p>
-  <div class="note bad"><b>本轮最重要的建模修正（S-01～S-04）：</b>舵机必须装在<b>近端肢体</b>上，而不是背板框架上。腰 yaw 一旦转 ±30°，解剖肩关节相对"固定在框架上的肩舵机"会平移 12 mm 以上，适配件会被撕扯。因此肩舵机随躯干、肘随上臂、腕随前臂、腰随骨盆——这一改动让两条完整手臂链（6 只舵机、0.21 kg）全部由腰 yaw 驱动，直接改变了腰的负载口径。另外三条修正：肩 roll 正方向原定义为向内（漏掉最危险的抱胸姿态）、舵机偏移量误用世界系（假违规 −20 mm）、左臂质量链索引错位（左臂扭矩恒为 0）。</div>
-  <h3>20 s 舞蹈中的实际用量</h3>
-  <ul>
-    <li>角速度占用峰值 <b>0.82 vmax</b>（右肩 pitch 148.5 °/s vs 180），13 关节全部 ≤0.82，<b>没有关节逼近 vmax</b>。</li>
-    <li>角度全程在机械限位内，最接近限位的是肩 pitch（峰值 134°，限 150°）与肘（122°，限 135°）。</li>
-    <li>转台参与：<code>total_yaw</code> 最大 145°，分配后腰 30° + 台 115°，在 8.4–10.8 s 完成一次 145° 转身，满足 AC-1「转台至少参与 1 次转身」。</li>
-  </ul>
+  <h2>1 构型：手办挂在骨盆滑台上，腿只摆姿势</h2>
+  <div class="two">
+    <div>
+      <p>载荷路径是 <b>手办 320 g → 4 片骨盆夹持件 → 滑台 → 背立柱 → 立筒 → 平台盘 → 转台盘 → 轴承 → 底板 → 桌面</b>，<b>不经过腿</b>。这是"腿能驱动"与"不掰坏手办"能同时成立的前提：髋/膝/踝只承受腿自身质量（约 120 g 随腿运动）。</p>
+      <table>
+        <tr><th style="width:22%">层</th><th>件</th><th style="width:26%">作用</th></tr>
+        <tr><td>固定件</td><td>底板 280×280×8、配重 510 g、交叉滚子 Ø120、常闭抱闸 4 N·m、急停</td><td>承倾覆、断电锁死</td></tr>
+        <tr><td>旋转体</td><td>转台盘 Ø200、电控舱 240×180×78、立筒、平台盘 Ø236、背立柱、滑台、背架</td><td>随台自转；2,572 g</td></tr>
+        <tr><td>贴身层</td><td>25 件适配件、4 片骨盆夹持、肩 pod、髋后下舱</td><td>夹住手办、挂执行器</td></tr>
+      </table>
+      <div class="note in"><b>D-01 电控舱在旋转侧</b>：若在定子侧，7 条分区总线全部跨转台；现在跨转台的只有底座那一条 2 节点总线（填充率 14.6%），体侧 24 关节一条线都不跨。</div>
+    </div>
+    <div class="fig">
+      <img src="assets/img/mech/fig1-layout.png" alt="25 槽位布局">
+      <div class="cap">图 1　25 槽位布局（正视/侧视/俯视，含 400×400 桌面线）。来源：<code>mech/docs/mech/figs/fig1-layout.png</code>，L2。</div>
+    </div>
+  </div>
 </section>
 
 <section>
-  <h2>2 运动包络与整机高度</h2>
+  <h2>2 四档裁剪：只改帧里有几个槽位，不改任何已有槽位</h2>
+  <table>
+    <tr><th style="width:17%">档</th><th style="width:26%">槽位</th><th class="n" style="width:11%">总质量</th><th class="n" style="width:12%">水平包络</th><th class="n" style="width:11%">整机高</th><th class="n" style="width:12%">最小安全余量</th></tr>
+    <tr><td><b>13（T1）</b></td><td>1,2,5–14,25</td><td class="n">3,290 g</td><td class="n">371.1</td><td class="n">405.0</td><td class="n">1.36×</td></tr>
+    <tr><td>15（+腰 2）</td><td>+3,4</td><td class="n">3,404 g</td><td class="n">371.1</td><td class="n">405.0</td><td class="n">1.34×</td></tr>
+    <tr><td><b>19（T3）</b></td><td>+15,18,20,23（髋 pitch 2 + 膝 2）</td><td class="n">3,622 g</td><td class="n">371.1</td><td class="n">404.9</td><td class="n">1.34×</td></tr>
+    <tr><td><b>25（T2）</b></td><td>全 25 槽</td><td class="n">3,732 g†</td><td class="n">371.1</td><td class="n">404.9</td><td class="n">1.34×</td></tr>
+  </table>
+  <div class="cap">† 为"手办+执行器+适配件+结构"的合计口径；BOM 全表 3,900 g 含线束余量等（<code>mass-budget.csv</code>）。四档在 home 位姿最小间隙均 ≥4.0（<code>masks.csv</code>）。<b>标注勘误：</b>机械报告原表把第三档写作"21"，但其槽位列表（13+腰 2+髋 pitch 2+膝 2）实为 <b>19</b>；需求/控制的 T3 也是 19，本页统一取 19（见 <a href="05-decisions-next.html">05</a> §7 第 4 条）。</div>
+  <p><b>缺装只降级、不重标定</b>的三条结构保障：① 12 个缺装槽位（25−13）装同外形/同质量（±2 g）/同接口的 PETG 替身件（机械报告原写 11 件，按 25−13 复算为 12，件表需勘误）；② 每槽位同一套 FD-M1 1.2 法兰 + 4 pin，装与不装都占同一孔位；③ 零位/上下限/力矩上限按槽位号存（MOD-2），固件按实装 mask 选预生成的碰撞表。验证：四档 home 间隙差 ≤0.1 mm。</p>
+  <div class="grid">
+    <div class="fig"><img src="assets/img/mech/fig6-masks.png" alt="四档质量/包络/余量"><div class="cap">图 2　四档质量 / 包络 / 余量。来源 <code>fig6-masks.png</code>，L2。</div></div>
+    <div class="fig"><img src="assets/img/mech/fig7-bus.png" alt="七分区走线"><div class="cap">图 3　七分区总线填充率 + 跨转台仅 2 节点。来源 <code>fig7-bus.png</code>，L2。</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>3 机械限位：结构卡住控制的地方（本轮新增的回写）</h2>
+  <table>
+    <tr><th style="width:18%">关节</th><th style="width:20%">控制软限位</th><th style="width:26%">结构机械限位</th><th>卡住的原因</th></tr>
+    <tr><td><b>肩 abduct</b></td><td>0…45°</td><td><b>6…30°</b></td><td>&lt;6° 上臂贴髋模块舱；&gt;30° 上臂进肩 pod</td></tr>
+    <tr><td><b>肩 pitch</b></td><td>−20…150°</td><td><b>−20…148°，且随 abduct 耦合</b>：≤12°→148 / ≤20°→100 / ≤30°→80</td><td>高抬 + 外展时肩 pod 与上臂 twist/肘/腕同域</td></tr>
+    <tr><td><b>腰 pitch</b></td><td>−18…28°</td><td><b>−14…26°</b></td><td>后仰 &gt;14° 手办背部压背架；前屈 &gt;26° 腹部压腰环</td></tr>
+    <tr><td><b>踝 pitch</b></td><td>−25…35°</td><td><b>−15…35°</b></td><td>&lt;−15° 踝舵机压平台盘（X02 实测 −3.8 mm）</td></tr>
+    <tr><td>髋 pitch</td><td>−20…90°</td><td>−25…100°</td><td>后摆 &gt;25° 小腿进背架</td></tr>
+    <tr><td>肩 pitch（垂臂）</td><td>—</td><td>肘 ≤40°（pitch&lt;25° 时，编排偏好）</td><td>垂臂大肘弯会让前臂贴髋模块舱；后置舱后已非硬冲突</td></tr>
+  </table>
+  <div class="note"><b>这张表是"结构返回给控制"的正式输入</b>，必须写入 <code>limits.csv</code> 的 <code>mech_lo/hi</code> 字段，并在编排层做基线偏移（W-5）。否则"机械限位先于软限位"不成立，舞蹈会在播放时被硬拽。</div>
+  <div class="two">
+    <div>
+      <h3>肩 pod 的定量依据（D-13）</h3>
+      <table>
+        <tr><th>布局</th><th class="n">home 间隙</th><th class="n">pitch 90 / abduct 6</th><th class="n">pitch 90 / abduct 20</th></tr>
+        <tr><td>原方案（abduct 前挂 26）</td><td class="n">3.99</td><td class="n">0.9</td><td class="n">−2.8</td></tr>
+        <tr><td><b>肩 pod（pitch |x|=76）</b></td><td class="n">4.0</td><td class="n">9.0</td><td class="n">9.0</td></tr>
+      </table>
+      <div class="cap">代价：水平宽度 168 mm（仍 &lt;236 台面），质量 +12 g。回写结论：高抬只在 abduct ≤12° 可用；张开双臂（≥20°）时 pitch 限 100°。</div>
+    </div>
+    <div class="fig"><img src="assets/img/mech/fig9-tradeoff.png" alt="肩 pod 取舍"><div class="cap">图 4　肩 pod 方案取舍：宽度 vs 可达域。来源 <code>fig9-tradeoff.png</code>，L2。</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>4 力矩：瓶颈不是舵机，是"我们敢用多大力"</h2>
+  <table>
+    <tr><th style="width:10%">槽位</th><th style="width:24%">关节</th><th class="n">需求 N·m</th><th class="n">安全上限 N·m</th><th class="n">余量</th><th>说明</th></tr>
+    <tr><td class="n"><b>4</b></td><td><b>torso.pitch 腰 pitch</b></td><td class="n"><b>0.142</b></td><td class="n">0.180</td><td class="n"><b>1.27×</b></td><td>全表瓶颈</td></tr>
+    <tr><td class="n">6/11</td><td>shoulder.abduct</td><td class="n">0.112</td><td class="n">0.150</td><td class="n">1.34×</td><td>pod 外移后力臂变长（REQ 估 0.090）</td></tr>
+    <tr><td class="n">3</td><td>torso.yaw</td><td class="n">0.100</td><td class="n">0.180</td><td class="n">1.80×</td><td>—</td></tr>
+    <tr><td class="n">15/20</td><td>hip.pitch</td><td class="n">0.098</td><td class="n">0.180</td><td class="n">1.83×</td><td>H-15 的另一个瓶颈</td></tr>
+    <tr><td class="n">5/10</td><td>shoulder.pitch</td><td class="n">0.080</td><td class="n">0.180</td><td class="n">2.25×</td><td>—</td></tr>
+    <tr><td class="n">1/2</td><td>head.yaw / pitch</td><td class="n">0.060 / 0.062</td><td class="n">0.150</td><td class="n">2.42–2.49×</td><td>—</td></tr>
+    <tr><td class="n">其余</td><td>13 轴</td><td class="n">≤0.098</td><td class="n">0.150</td><td class="n">≥1.63×</td><td>—</td></tr>
+  </table>
+  <p>力矩模型用重力 + 惯性 + 摩擦、雅可比转置算出。腰 pitch 由 REQ 的 0.152 降到 <b>0.142</b>（肩 pod 把肩舵机外移，腰以上质心略降），余量从 1.18× 提到 1.27×——这是"结构改型反过来放宽控制"的唯一一处。力矩上限按<b>槽位</b>下发（S8），不按舵机型号：腰 pitch / 肩 pitch / 髋 pitch 走 0.18，其余 0.15。</p>
+  <div class="fig"><img src="assets/img/mech/fig3-torque.png" alt="24 轴力矩与余量"><div class="cap">图 5　24 轴力矩 vs 安全上限 + 余量。来源 <code>fig3-torque.png</code>，L2（模型质量比 BOM 重 4.0%，余量是保守值）。</div></div>
+  <div class="note bad"><b>未闭合 Gate：</b>0.18 上限能否兑现取决于手办关节实测摩擦 ≥0.048 N·m（3× = 0.144）。当前仍是 L4 假设，R3 必须逐关节实测（H-15）。若只有 0.030，上限 0.090 &lt; 需求 0.129，下肢不能上，走三级降级链（T2→T3→T1）。</div>
+</section>
+
+<section>
+  <h2>5 干涉与包络：100 帧舞蹈无硬违规</h2>
   <div class="two">
     <div>
       <table>
-        <tr><th style="width:44%">项</th><th class="n">仿真</th><th class="n">判据</th><th>判定</th></tr>
-        <tr><td>旋转体最大半径</td><td class="n">152.5 mm</td><td class="n">≤190</td><td><span class="ok">余量 37.5</span></td></tr>
-        <tr><td>扫掠直径</td><td class="n">305 mm</td><td class="n">≤400</td><td><span class="ok">余量 95</span></td></tr>
-        <tr><td>整机最高点（结构）</td><td class="n">408 mm</td><td class="n">≤450</td><td><span class="ok">余量 42</span></td></tr>
-        <tr><td>手办抬臂最高</td><td class="n">425 mm</td><td class="n">≤450</td><td><span class="ok">余量 25</span></td></tr>
-        <tr><td>整机质量</td><td class="n">3.108 kg</td><td class="n">≤3.20</td><td><span class="ok">达标</span></td></tr>
-        <tr><td>旋转体质量</td><td class="n">1.708 kg</td><td class="n">≤1.70（旧）</td><td><span class="warn">Δ-16 改为 2.02</span></td></tr>
+        <tr><th>姿态</th><th class="n">最小间隙</th><th>件对</th><th class="n">违规</th></tr>
+        <tr><td>P01 静止站立</td><td class="n">4.00</td><td>头 pitch 舵机 / 头部</td><td class="n">0</td></tr>
+        <tr><td>P04 鞠躬</td><td class="n">3.58</td><td>髋模块舱 / 手</td><td class="n">0</td></tr>
+        <tr><td>P05 回头看</td><td class="n">3.89</td><td>背架 / 肩 abduct 舵机</td><td class="n">0</td></tr>
+        <tr><td>P07 屈膝下沉</td><td class="n">3.18</td><td>腕舵机 / 膝舵机</td><td class="n">0</td></tr>
+        <tr><td><b>舞蹈 30 s（100 帧）</b></td><td class="n"><b>3.01</b></td><td>肩 pod 支架 / 肩 abduct 舵机（t=7.2 s）</td><td class="n">0</td></tr>
+        <tr><td>X01 单腿后抬（风险）</td><td class="n">2.49</td><td>平台盘 / 踝舵机</td><td class="n">1（被踝限位先挡）</td></tr>
       </table>
-      <div class="note in"><b>口径提醒：</b>整机高由<b>结构件（立柱顶 408）</b>决定，不是手办；文件 R-PERF-03 的 410 mm 只在 230 mm 手办时成立。本仿真取 200 mm 名义手办、整机同为 408，说明立柱留了约 20 mm 浪费，可下压到 395 换取更平的镜头视角。<br>旋转体 1.708 kg 已达上限，是因为文件未计 12 只舵机的 0.32 kg——按同口径应为 <b>≤2.02 kg</b>。</div>
+      <div class="cap">判据 C2：≥3 mm 通过；1–3 贴线；&lt;3 不计合格。X01–X03 是故意越界的风险姿态，用来验证限位确实挡住。</div>
+      <p><b>舞蹈 100 帧的处理构成</b>：直通 68%、局部修复 12%（肩 pitch ±10…40° / abduct +8…14°）、幅度缩放 20%（×0.68–0.96）。限幅后 3.01 mm，无硬违规。</p>
     </div>
-    <div class="fig">
-      <img src="assets/img/mech-07-envelope.png" alt="包络与扫掠">
-      <div class="cap">图 1-A　包络（<code>plots/07-envelope.png</code>）。口径：13 关节全行程 + 20 s 舞蹈采样；证据等级 L2。</div>
-    </div>
+    <div class="fig"><img src="assets/img/mech/fig2-clearance.png" alt="11 姿态最小间隙"><div class="cap">图 6　11 个姿态最小间隙与 3 mm 判据线。来源 <code>fig2-clearance-poses.png</code>，L2。</div></div>
   </div>
-  <div class="fig">
-    <img src="assets/img/mech-02-joint-trajectory.png" alt="13 关节轨迹与速度占用">
-    <div class="cap">图 1-B　13 关节角度/角速度轨迹（<code>plots/02-joint-trajectory.png</code>）。右肩 pitch 148.5 °/s 为全程峰值，占 vmax 的 82%；转台在 8.4–10.8 s 完成 145° 转身。</div>
+  <div class="two" style="margin-top:12px">
+    <div class="fig"><img src="assets/img/mech/fig4-envelope.png" alt="包络"><div class="cap">图 7　包络随姿态变化：水平 371.1（底板 R30 决定），高 401.7–408.4。来源 <code>fig4-envelope.png</code>，L2。</div></div>
+    <div>
+      <h3>包络与高度的三个口径</h3>
+      <table>
+        <tr><th>项</th><th class="n">判据</th><th class="n">实测</th><th>主导件</th></tr>
+        <tr><td>桌面占用</td><td class="n">≤400</td><td class="n">371.1</td><td>底板四角 R30</td></tr>
+        <tr><td>含运动包络</td><td class="n">≤420</td><td class="n">371.1</td><td>同上（踢腿足端半径 108 &lt; 175）</td></tr>
+        <tr><td>整机高</td><td class="n">≤450</td><td class="n">408.4</td><td>X02 踮脚；P01 404.9</td></tr>
+      </table>
+      <div class="note in">REQ 的 350×350 / 高 415 是早期估算，本轮以机械复算为准（见总览 §6）。四档高度差 ≤0.1 mm，说明空位替身件保持外廓有效。</div>
+    </div>
   </div>
 </section>
 
 <section>
-  <h2>3 扭矩预算：肩 pitch 是唯一贴线关节</h2>
-  <div class="fig">
-    <img src="assets/img/mech-04-torque-budget.png" alt="逐关节扭矩预算">
-    <div class="cap">图 1-C　逐关节扭矩预算（<code>plots/04-torque-budget.png</code>）。11/13 达标；肩 pitch L/R 为 1.37× / 1.34×，低于 1.5× 判据。</div>
-  </div>
-  <div class="fig">
-    <img src="assets/img/mech-03-torque-curves.png" alt="扭矩曲线">
-    <div class="cap">图 1-D　20 s 舞蹈扭矩曲线（<code>plots/03-torque-curves.png</code>）。动力学峰值只占需求的一小部分，肩/肘的"需求"主要由手办关节摩擦（A-06）决定。</div>
-  </div>
-  <h3>与文件扭矩表的差异（不改结论，但改 BOM 判断）</h3>
-  <table>
-    <tr><th style="width:16%">关节</th><th style="width:28%">文件 REQ §4.1</th><th style="width:26%">本仿真</th><th>差异原因与处置</th></tr>
-    <tr><td>肩 pitch/roll</td><td>0.130–0.156（余量 1.0–1.15×）</td><td>0.110–0.112（1.34–1.37×）</td><td>文件按"整机质量×臂长"保守估；本模型按 Dempster 分段 + 实际配件质量。<b>结论不变：肩仍是唯一贴线关节</b></td></tr>
-    <tr><td>肘</td><td>0.092</td><td>0.091</td><td>一致，主要由关节摩擦决定</td></tr>
-    <tr><td>腕</td><td>0.052</td><td>0.041</td><td>本模型摩擦取 0.04 N·m</td></tr>
-    <tr><td>头</td><td>0.092</td><td>0.060</td><td>文件含更大安全系数；头部 21 g 的重力矩仅 0.001</td></tr>
-    <tr><td>腰 yaw/pitch</td><td>0.29–0.66（SCS15，2.3–5×）</td><td>0.104–0.152（9.9–14.5×）</td><td><b>文件口径无法复现</b>：0.29 N·m 需 1.2 kg 挂在 24 mm 力臂上。建议"待 R3 实测裁决"，并预置 SCS0009 降规选项（−¥112）</td></tr>
-    <tr><td>转台</td><td>0.34 + 0.24 = 0.58，×1.5 → 0.87（3.4×）</td><td>0.161（18.6×）</td><td><b>文件把"静不平衡"当成了绕 z 的扭矩</b>，见 §5</td></tr>
-  </table>
-  <div class="note"><b>为什么不能现在降腰的规格：</b>腰的需求 0.104–0.152 N·m 里有 0.10 N·m 是<b>手办关节摩擦</b>（A-06，L4 估计）。摩擦占肩/肘需求的 70–90%，是全部结论里最不确定的一项。降规到 SCS0009（0.15 N·m）在模型上"刚好贴线"，但一旦实测摩擦偏高就无余量——留到 R3。</div>
-</section>
-
-<section>
-  <h2>4 干涉：原设计 30% 帧穿透，四处改型后归零</h2>
-  <div class="fig">
-    <img src="assets/img/mech-06-interference.png" alt="干涉分布">
-    <div class="cap">图 1-E　20 s 舞蹈 401 个位形的最小间隙分布（<code>plots/06-interference.png</code>）。v1 有 119 个位形穿透；v2 改型后 0 个。</div>
-  </div>
-  <table>
-    <tr><th style="width:22%">版本</th><th class="n">穿透帧占比</th><th class="n">贴线帧占比</th><th class="n">全程最小间隙</th><th>最紧部件对</th></tr>
-    <tr><td>v1 原始</td><td class="n">30%</td><td class="n">70%</td><td class="n">−12.5 mm</td><td><code>fig_fo_L ↔ ex_waist_br</code></td></tr>
-    <tr><td><b>v2 改型（M1–M4）</b></td><td class="n">0%</td><td class="n">17%</td><td class="n"><b>+3.6 mm</b></td><td><code>ex_sh_R ↔ ex_el_R</code></td></tr>
-  </table>
-  <h3>三个高风险姿态与对应改型</h3>
-  <table>
-    <tr><th style="width:26%">风险姿态 / 现象</th><th style="width:26%">成因</th><th style="width:22%">改型</th><th>量化收益</th></tr>
-    <tr><td>转身时前臂/肘舵机扫入腰托（−12.5 mm，t=9.5 s）</td><td>腰托固定在框架上随台转，腰 yaw 又额外转 30°，一侧肩关节后移 11.8 mm；腰托前端与肘同高</td><td><b>M2</b> 腰托下移 60 mm + 前伸缩短 15 mm；腰 yaw 软限位 ±30 → ±25°</td><td>消除全程最深穿透</td></tr>
-    <tr><td>抬臂时肘舵机撞肩舵机（−7.3 mm，P5；−1.4 mm，P4）</td><td>肩 pitch 与 roll 两只 SCS0009 沿 x 轴串联＝45 mm 悬臂，压在手臂上摆的回转空间里</td><td><b>M3</b> 肩部堆叠 45 → 30 mm（roll 改沿 −y 侧挂 + 叉形支架），肩舵机中心 +36.5 → +42 mm</td><td>−7.3 → +3.6 mm；肩部总占用 164 → 149 mm</td></tr>
-    <tr><td>双臂交叉/内收：上臂穿入躯干（−0.1…−0.4 mm，P2/P3）</td><td>基线间隙只有 3.4 mm（躯干 r15 + 上臂 r5.2 = 20.2，肩关节半宽 23.6），任何内收都穿体</td><td><b>M1</b> 肩关节外移 6 mm；<b>M4</b> 肩 roll 负向软限位 −6°</td><td>间隙 3.4 → 9.4 mm；关闭 39° 不可用行程</td></tr>
-  </table>
-  <div class="two" style="margin-top:10px">
-    <div class="fig">
-      <img src="assets/img/mech-09-shoulder-roll.png" alt="肩 roll 边界">
-      <div class="cap">图 1-F　肩 roll 边界（<code>plots/09-shoulder-roll.png</code>）。标称 ±45°，但负向（内收）只有 −5° 可用；−45° 时上臂穿入躯干 20.2 mm。</div>
-    </div>
-    <div class="fig">
-      <img src="assets/img/mech-01-poses.png" alt="5 个典型姿态">
-      <div class="cap">图 1-G　5 个典型姿态（<code>plots/01-poses.png</code>）。P1 中性站姿的最小间隙就只有 3.4 mm——这是几何问题，不是姿态问题。</div>
-    </div>
-  </div>
-  <div class="note bad"><b>必须写进 <code>.rig.json</code> 的硬约束：</b>肩 roll 下发范围是 <b>−6…+45°（左）/ −45…+6°（右）</b>，不是 ±45°。这意味着固件 <code>adapter_profile_t</code> 的 <code>int16_t adj_range[13]</code>（单值对称）必须改成 <code>adj_lo[13] / adj_hi[13]</code> 两个字段——一条对固件与协议的改动要求（Δ-14）。</div>
-</section>
-
-<section>
-  <h2>5 适配区间：文件的 190 下界是算术错误，实际 192–232</h2>
+  <h2>6 悬吊与配平：为什么"能摆姿势"必须与"能站住"切开</h2>
   <div class="two">
     <div>
+      <p>让手办站着承重需要：上半身 218 g × 髋高 123 mm ÷ 2 髋 ≈ <b>0.131 N·m</b>（静立，占 0.15 上限 87%）；单脚支撑 ≈ <b>0.262 N·m</b>，超限 1.75×。这不是余量问题，是物理不允许。因此 v3 的腿是"骨盆夹持件承重 + 腿悬空摆动"：</p>
       <table>
-        <tr><th style="width:16%">身高 mm</th><th class="n">上臂段</th><th class="n">前臂段</th><th class="n">肩高</th><th>判定 / 原因</th></tr>
-        <tr><td>185–187</td><td class="n">34.4–34.8</td><td class="n">27.0–27.3</td><td class="n">151–153</td><td><span class="no">装不下</span> 上臂 &lt;35 且前臂 &lt;28</td></tr>
-        <tr><td>188–191</td><td class="n">35.0–35.5</td><td class="n">27.4–27.9</td><td class="n">154–156</td><td><span class="no">装不下</span> 前臂段 &lt;28 mm</td></tr>
-        <tr><td><b>192–232</b></td><td class="n">35.7–43.2</td><td class="n">28.0–33.9</td><td class="n">157–190</td><td><span class="ok">可装</span> 全部判据满足</td></tr>
-        <tr><td>233–245</td><td class="n">43.3–45.6</td><td class="n">34.0–35.8</td><td class="n">191–200</td><td><span class="no">装不下</span> 肩高 &gt; 横梁行程上限 190</td></tr>
+        <tr><th>约束</th><th>实现</th><th class="n">实测</th></tr>
+        <tr><td>腿不承重</td><td>骨盆夹持件承全部自重（96 N，5× 静载）</td><td class="n">应力 0.374 MPa</td></tr>
+        <tr><td>悬吊驱动</td><td>恒力弹簧 ×2 + 滑台；立柱只承受水平偏置</td><td class="n">弹簧 19.7 N 抵消 19.1 N</td></tr>
+        <tr><td>双脚不离台</td><td>FK 按"最低脚底反解骨盆高度"</td><td class="n">足底最低 z=0.000</td></tr>
+        <tr><td>hip ≈ knee/2</td><td>滑台 + 髋配平</td><td class="n">膝 0→120°，骨盆 100.0→56.5</td></tr>
+        <tr><td>ankle = knee − hip</td><td>踝找平伺服</td><td class="n">足底俯仰恒 0.00°</td></tr>
+        <tr><td>滑台行程</td><td>设计 45</td><td class="n">43.5（膝 110°）</td></tr>
       </table>
-      <p class="cap">1 mm 步长扫描 185–245 mm；判据：上臂 ≥35 mm（R-FIG-04）、前臂 ≥28 mm（R-FIG-05）、肩高 ≤190 mm（横梁行程 A-10）。</p>
+      <p>结构证明：25 槽满配的重心落在足底支撑多边形<b>外 9.04 mm</b>，任何"让手办站着承重"的方案都必然翻倒。所以 D-02 的滑台 + 恒力弹簧不是选配，是唯一解。</p>
     </div>
-    <div class="fig">
-      <img src="assets/img/mech-08-fitcheck.png" alt="适配区间扫描">
-      <div class="cap">图 1-H　适配区间扫描（<code>plots/08-fitcheck.png</code>）。绿＝可装，红＝不可装；拐点在 192 与 232。</div>
+    <div class="grid" style="grid-template-columns:1fr">
+      <div class="fig"><img src="assets/img/mech/fig5-carriage.png" alt="滑台行程"><div class="cap">图 8　骨盆滑台行程与足底俯仰。来源 <code>fig5-carriage.png</code>，L2。</div></div>
+      <div class="fig"><img src="assets/img/mech/fig8-stability.png" alt="稳定性"><div class="cap">图 9　足底支撑多边形与重心。来源 <code>fig8-stability.png</code>，L2。</div></div>
     </div>
-  </div>
-  <ul>
-    <li><b>下限不是 190，是 192。</b>文件 §3.2 自己算出 <code>0.146×190 = 27.7 &lt; 28</code>，却把结论取成 H≥190——这是把 191.8 向下取整到 190 的算术错误。按文件自己的判据，<b>190–191.8 mm 装不下</b>。</li>
-    <li><b>上限 230 偏保守 2 mm。</b>肩横梁行程 190 mm 支持到 232；若滑槽加长 5 mm 可扩到 237。</li>
-    <li><b>覆盖率比文件的 60–70% 更低。</b>190–191 段被排除后，1/10 素体分布下沿（190–195）本就有相当比例。建议 R-FIG-02 改成 <b>192–232 mm</b>，包装写 192。</li>
-    <li><b>头宽是与身高弱相关的独立变量。</b>按 0.072H 推，230 mm 手办头宽 ≈33 mm 已超 R-FIG-06 的 26 mm——说明"按身高线性推头宽"不成立，必须独立实测（列入打样清单第 2 项）。</li>
-  </ul>
-</section>
-
-<section>
-  <h2>6 转台倾覆与常闭抱闸：固定配重无解，只能靠抱闸</h2>
-  <p>文件 R-TUR-06 的推理是「静不平衡 0.24 N·m → 保持时舵机持续出力」。<b>对竖直轴这不成立</b>：重力与 z 轴平行，偏心质量对竖直轴产生的力矩矢量是<b>水平的</b>（倾覆矩），yaw 舵机不需要输出任何绕 z 的扭矩去平衡它。判据仍然有效，但它约束的是<b>轴承倾覆与盘面跳动</b>。</p>
-  <table>
-    <tr><th style="width:32%">量</th><th class="n">值</th><th>说明</th></tr>
-    <tr><td>旋转体质量</td><td class="n">1.708 kg</td><td>文件 1.70，但未计 12 只舵机 0.32 kg（同口径应约 2.0 kg）</td></tr>
-    <tr><td>质心偏心</td><td class="n">62.1 mm（y=−62）</td><td>立柱 0.60 kg @−85 + 电控舱 0.45 kg @−122.5</td></tr>
-    <tr><td><b>静不平衡（倾覆矩）</b></td><td class="n"><b>1.04 N·m</b></td><td>判据 0.25 → <b>超 4.2×</b>；由轴承承担，不加载 yaw 舵机</td></tr>
-    <tr><td>绕 z 转动惯量</td><td class="n">0.0123 kg·m²</td><td>文件估 0.017（保守 38%）</td></tr>
-    <tr><td>yaw 动态扭矩峰值</td><td class="n">0.061 N·m</td><td>STS3215 余量 18.6×</td></tr>
-    <tr><td>舞蹈中偏心变化</td><td class="n">35–62 mm</td><td>对应倾覆矩 0.59–1.04 N·m，挥手/抬臂时手臂前摆抵消一部分</td></tr>
-  </table>
-  <div class="note bad"><b>为什么"加配重"被否决：</b>把质心从 −62 拉回 −15 需在 y=+140 加 <b>0.39 kg</b> → 旋转体 2.10 kg（+23%）、扫掠半径 165 mm（仍 &lt;190）、<b>整机 3.50 kg 超 R-PERF-05 的 3.2 kg</b>。而且配重只在平均位形上成立，固定块无法把全程压到 0.25。</div>
-  <h3>M5 方案：常闭电磁抱闸 + 电控舱分体 + 轴承按倾覆选型</h3>
-  <table>
-    <tr><th style="width:30%">措施</th><th>内容</th><th style="width:22%">收益 / 代价</th></tr>
-    <tr><td>① 常闭电磁抱闸</td><td>失电锁死，正好同时满足 Δ-10「断电 0.5 s 内停住、滑行 ≤15°」</td><td>+¥60–90；由选件转必配（O-06）</td></tr>
-    <tr><td>② 电控舱分体</td><td>由"贴立柱背面"改为两侧挂在立柱左右，质心 y 由 −122 → −70</td><td>倾覆矩 1.04 → 0.68 N·m（仍超 0.25，但轴承可承担）</td></tr>
-    <tr><td>③ 轴承选型</td><td>交叉滚子/薄壁轴承按倾覆 <b>1.5 N·m</b> 选型，而不是按 0.25</td><td>+¥25；盘面跳动 ≤0.2 mm 需复验</td></tr>
-    <tr class="total"><td>BOM 影响</td><td>抱闸 +¥60–90、轴承 +¥25</td><td>¥1,588 → <b>¥1,673–1,703</b>（报告取 ¥1,680）</td></tr>
-  </table>
-  <div class="note"><b>成本裁决：</b>抱闸方案使主机 BOM 突破<b>目标上限 ¥1,600</b>（余量本就只剩 0.8%），但仍在<b>硬上限 ¥1,800</b> 内。这是本方案唯一"为了物理可行而必须接受的成本上升"，需在定价时按 B 档上沿（BOM×2.0–2.2）处理。</div>
-  <div class="fig">
-    <img src="assets/img/mech-05-com-support.png" alt="重心与支撑">
-    <div class="cap">图 1-I　重心与支撑多边形（<code>plots/05-com-support.png</code>）。重心 (0, −34.1, 173.9)，距最近支撑边 105.9 mm，倾覆角 28.8–32.9°（判据 ≥20°，余量 8.8°）。<b>稳定性不是本方案的约束</b>。</div>
   </div>
 </section>
 
 <section>
-  <h2>7 机械动画：20 s / 100 BPM / 13 DOF</h2>
-  <div class="frame"><iframe src="demos/mech-dance.html" style="height:760px" title="机械舞蹈动画" loading="lazy"></iframe></div>
-  <p class="cap">交互版（<code>demos/mech-dance.html</code>，自包含、无外部依赖）：可拖拽旋转视角、拖时间轴、实时显示逐关节扭矩与偏心。下方为同一条轨迹的 25 fps 视频（<code>demos/mech-dance.mp4</code>，1280×640），便于直接嵌进汇报。</p>
-  <video controls preload="metadata" style="width:100%;border:1px solid var(--line);background:#000" src="demos/mech-dance.mp4"></video>
-  <p class="cap">口径：名义手办 1/10、200 mm / 260 g；PCHIP 插值 + turn 分配器；25 fps。动画中的扭矩/偏心读数与 §3/§6 表格同源（<code>data/dance-traj.csv</code>）。</p>
+  <h2>7 底座：只做自转，常闭抱闸是标配</h2>
+  <table>
+    <tr><th style="width:24%">项</th><th>值</th><th style="width:24%">判据</th></tr>
+    <tr><td>行程</td><td>±150°，机械限位 + 软限位 3°</td><td>R-BASE-01</td></tr>
+    <tr><td>旋转体转动惯量 Iz</td><td>0.00748 kg·m²</td><td>按实装质量逐件累加</td></tr>
+    <tr><td>惯性扭矩</td><td>0.062 N·m（α≈79.2 rpm/s）</td><td>≪ 3.0 N·m 舵机</td></tr>
+    <tr><td>静倾覆</td><td>3.6 N·m（由交叉滚子承担，不加载 yaw）</td><td>额定 5.0 → <b>1.39×</b></td></tr>
+    <tr><td>抱闸</td><td>常闭 4 N·m，失电锁</td><td>C 级保持的载体</td></tr>
+    <tr><td>足部互锁</td><td>任一脚触地禁自转；踝电流 &gt;120 mA / 200 ms 停台</td><td>S7 双判据</td></tr>
+  </table>
+  <div class="note bad"><b>未闭合 Gate · 转台静不平衡：</b>旋转体 2,572 g、CoM (0.6, −18.0) mm，静态不平衡力矩 ≈ 0.45 N·m（L2 重算：m·g·e = 2.572×9.81×0.018）。抱闸 4 N·m 有 8.8× 余量、轴承 1.39×，数值上成立；但偏心量来自 CAD 累加，<b>没有实物称重与配平记录</b>。R4 整机称重后复算，并做断电 8 h 漂移。</div>
+</section>
+
+<section id="dance">
+  <h2>8 舞蹈底稿按新限位重算：42.2% 帧越界，怎么裁</h2>
+  <p>用机械侧回写的 4 条限位重跑 <code>dance_30s.json</code>（3,000 帧 / 25 轨），逐帧判定每个关节是否越界。结果如下（统计按 100 Hz 全帧；驱动演示按 50 Hz 抽样）：</p>
+  <table>
+    <tr><th style="width:26%">关节</th><th class="n" style="width:16%">越界帧</th><th class="n" style="width:10%">占比</th><th>分布 / 说明</th></tr>
+    <tr><td>肩 abduct（槽 6/11）</td><td class="n">757 / 轴</td><td class="n">25.2%</td><td>&lt;6° 455 帧、&gt;30° 302 帧；单帧最大削 4.0°</td></tr>
+    <tr><td>肩 pitch（槽 5/10）</td><td class="n">782 / 733</td><td class="n">26.1%</td><td>耦合上限被"张开双臂 + 高举"同时打穿，最大削 <b>55.1°</b>（t=18.7 s）</td></tr>
+    <tr><td>腰 pitch（槽 4）</td><td class="n">0</td><td class="n">0.0%</td><td>底稿最大 12.4°，落在 −14…26 内</td></tr>
+    <tr><td>踝（槽 19/24）</td><td class="n">0</td><td class="n">0.0%</td><td>底稿最小 2.4°，远高于 −15°</td></tr>
+    <tr class="total"><td>任一关节越界</td><td class="n">1,266 帧</td><td class="n">42.2%</td><td>其中 20% 帧需幅度缩放到 ×0.68–0.96</td></tr>
+  </table>
+  <div class="two">
+    <div>
+      <h3>裁剪的三级顺序（必须按序，不能跳）</h3>
+      <ul>
+        <li><b>① 硬限幅</b>：越界关节直接钳到机械限位（abduct 6…30°、腰 pitch −14…26°、踝 ≥−15°、髋 pitch −25…100°）。这一步只保证"不撞"，不保证动作好看。</li>
+        <li><b>② 耦合收紧</b>：肩 pitch 先按已钳的外展角取上限（≤12°→148 / ≤20°→100 / ≤30°→80），再钳位。顺序不能反——先钳 pitch 会把外展的越界量掩盖掉。</li>
+        <li><b>③ 编排修正</b>：单帧削角 &gt;15° 的段回编排层做幅度缩放或局部修复（改肩 pitch ±10…40° / abduct +8…14°），不在播放时硬拽。舞蹈 100 帧抽样：直通 68%、局部修复 12%、缩放 20%。</li>
+      </ul>
+      <p><b>为什么不选"限幅就播"</b>：肩 pitch 单帧削 55.1° 会让手臂瞬间"断掉"，观众看到的是跳变而不是舞。因此 ③ 不是优化项，是交付质量的一部分；削角 &gt;15° 的段必须在动作文件里改，而不是在固件里藏。</p>
+    </div>
+    <div class="grid" style="grid-template-columns:1fr">
+      <div class="card"><b>编排基线偏移（W-5）</b>肩 abduct 全局 +6°。底稿的"侧展 0–4°"在机械上等于贴髋模块舱，加 6° 后既避开又保留"手贴身"的观感。偏移只改基线，不改动作幅度。</div>
+      <div class="card"><b>知情项</b>高抬与张开双臂在机械上互斥（O-1）。编排要么选"高举贴身"，要么选"张开平举"，不能同时做满。这是肩 pod 宽 168 mm 的直接后果，不是参数没调好。</div>
+    </div>
+  </div>
+  <div class="demo"><iframe src="demos/dance-v3.html" title="25 槽位舞蹈 · 新限位裁剪演示"></iframe></div>
+  <div class="cap">演示：<a href="demos/dance-v3.html">demos/dance-v3.html</a>。红色虚线 = 原始底稿，实线 = 裁剪后；时间轴红段 = 越界帧；右侧统计与上表同源。</div>
+  <div class="two" style="margin-top:12px">
+    <div class="demo"><video controls muted loop playsinline poster="assets/img/mech/pose-home.png" src="assets/img/mech/dance.mp4"></video><div class="cap">30 s 机械动画（900 帧 @30 fps，HUD 显示间隙/包络/高度/自转）。来源 <code>mech-dance.mp4</code>，L2。</div></div>
+    <div class="grid" style="grid-template-columns:1fr 1fr">
+      <div class="fig" style="margin:0"><img src="assets/img/mech/pose-home.png" alt="home"><div class="cap">home</div></div>
+      <div class="fig" style="margin:0"><img src="assets/img/mech/pose-p02.png" alt="P02"><div class="cap">P02 举手</div></div>
+      <div class="fig" style="margin:0"><img src="assets/img/mech/pose-p06.png" alt="P06"><div class="cap">P06 转身</div></div>
+      <div class="fig" style="margin:0"><img src="assets/img/mech/pose-p07.png" alt="P07"><div class="cap">P07 屈膝</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="writeback">
+  <h2>9 回写控制的 5 条（必须进 limits.csv 与编排层）</h2>
+  <table>
+    <tr><th style="width:8%">编号</th><th style="width:26%">回写项</th><th>数值</th><th style="width:20%">依据</th></tr>
+    <tr><td><b>W-1</b></td><td>肩 abduct 机械限位</td><td>6…30°（不是 0…45°）</td><td>§3</td></tr>
+    <tr><td><b>W-2</b></td><td>肩 pitch 耦合上限</td><td>abduct ≤12→148；≤20→100；≤30→80</td><td>§3 肩 pod</td></tr>
+    <tr><td><b>W-3</b></td><td>垂臂时肘 ≤40°</td><td>防前臂压髋舱（pitch&lt;25° 时）</td><td>§3</td></tr>
+    <tr><td><b>W-4</b></td><td>踝机械下限 −15°</td><td>防踝舵机压平台</td><td>X02</td></tr>
+    <tr><td><b>W-5</b></td><td>编排基线偏移</td><td>肩 abduct 全局 +6°、pitch 上限按 W-2</td><td>舞蹈 25.2% 超限</td></tr>
+  </table>
+  <div class="note in"><b>与控制的接口：</b>结构只给"能到哪"，不给"怎么编排"。控制侧在 <code>limits.csv</code> 里取三重限位交集（清单 range × 0.94 ∩ mech_lo/hi ∩ 碰撞表），播放前做一次全帧可播性检查；削角 &gt;15° 的段必须回编排，不允许固件静默裁剪。</div>
+  <div class="fig"><img src="assets/img/mech/fig1-layout.png" alt="布局复览"><div class="cap">复览：25 槽位布局与 400×400 桌面线。</div></div>
 </section>
 
 <footer>
-  01 机械 · SIM-M v1.0 ｜ 复现：<code>cd sim/mech &amp;&amp; python3 -m sim.run_all .</code>（约 100 s）｜ 全部数字来自 <code>sim/mech/data/*.csv</code> 与 <code>summary.json</code>，证据等级 L2（仿真）<br>
-  未覆盖：不做有限元（立柱刚度用解析梁 + 3× 安全系数）、不做疲劳（500 h / 10 万次属 R5）、H-07 手办可承受力矩仍需 R3 实物闭合。
+  <div>来源：<code>r3/mech/docs/mech/report.md</code>（MECH-R3 2.0，两轮自评审 + 第三轮一致性）、<code>sim/mech/out/*.csv|summary.json</code>、<code>interfaces.md</code>、<code>assembly.md</code>、<code>bom.csv</code>。</div>
+  <div>复算：<code>cd sim/mech &amp;&amp; python3 fdm_run.py</code>（约 20 s，重算全部 CSV 与 summary.json）。</div>
 </footer>
 </div>
 </body>

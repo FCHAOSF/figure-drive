@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FigureDrive v3 · 25 槽位全身舞蹈（新限位裁剪版）</title>
+<style>
+:root{--ink:#151a1e;--mut:#5d6a73;--line:#dfe5ea;--acc:#0b5c8a;--ok:#1c6b3c;--warn:#8a5a00;--bad:#a12622}
+*{box-sizing:border-box}
+body{margin:0;background:#eceff2;color:var(--ink);font:13.5px/1.6 "Noto Sans CJK SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+header{padding:14px 20px 10px;border-bottom:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+header h1{font-size:17px;margin:0}
+header .sub{font-size:12px;color:var(--mut);margin-left:auto}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--line);background:#f8fafb}
+button{font:inherit;font-size:12.5px;padding:5px 11px;border:1px solid #b9c6cf;background:#fff;border-radius:4px;cursor:pointer}
+button:hover{background:#eef4f8}
+button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+button.primary{background:#0b5c8a;color:#fff;border-color:#0b5c8a}
+.seg{display:inline-flex;border:1px solid #b9c6cf;border-radius:4px;overflow:hidden}
+.seg button{border:0;border-radius:0;border-right:1px solid #dfe5ea}
+.seg button:last-child{border-right:0}
+label.chk{font-size:12px;color:#37424a;display:inline-flex;align-items:center;gap:4px}
+main{display:grid;grid-template-columns:1fr 320px;gap:0}
+.stage{position:relative;background:#fbfcfd;border-right:1px solid var(--line)}
+#cv{display:block;width:100%;height:500px}
+.hud{position:absolute;left:14px;top:12px;font-size:12px;color:#37424a;background:rgba(255,255,255,.86);border:1px solid var(--line);padding:6px 9px;border-radius:4px;pointer-events:none}
+.hud b{font-size:14px}
+.legend{position:absolute;right:12px;top:12px;font-size:11px;color:#5d6a73;background:rgba(255,255,255,.86);border:1px solid var(--line);padding:5px 8px;border-radius:4px;line-height:1.7}
+.legend i{display:inline-block;width:9px;height:9px;margin-right:4px;border-radius:2px}
+.tl{grid-column:1/2;border-top:1px solid var(--line);background:#fff;padding:6px 10px 8px}
+#tl{display:block;width:100%;height:52px;cursor:crosshair}
+.tlcap{font-size:11px;color:var(--mut);display:flex;gap:14px;flex-wrap:wrap;margin-top:2px}
+.tlcap span::before{content:"";display:inline-block;width:10px;height:8px;margin-right:4px;vertical-align:-1px}
+.tlcap .b::before{background:#e8a5a0}
+.tlcap .k::before{background:#0b5c8a}
+.panel{padding:12px 14px;overflow:auto;max-height:500px}
+.panel h3{font-size:12px;margin:0 0 6px;color:#2c3a42;letter-spacing:.04em;text-transform:uppercase}
+.card{border:1px solid var(--line);background:#fcfdfe;padding:8px 10px;margin-bottom:10px;font-size:12.5px}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.kpi div{border:1px solid var(--line);padding:5px 7px;background:#fff}
+.kpi b{display:block;font-size:15px;font-variant-numeric:tabular-nums}
+.kpi span{font-size:10.5px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:11.8px}
+td,th{border-bottom:1px solid var(--line);padding:2px 3px;text-align:left}
+th{background:#f2f6f9;font-size:10.8px;color:#54626b}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.bad{color:var(--bad);font-weight:700}
+.ok{color:var(--ok)}
+.muted{color:#93a1aa}
+.cliplist{font-size:11.5px;color:var(--bad);line-height:1.65;min-height:30px}
+footer{padding:8px 20px;font-size:11px;color:#7a8892;background:#f8fafb;border-top:1px solid var(--line)}
+@media (max-width:900px){main{grid-template-columns:1fr}.panel{max-height:none;border-top:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>25 槽位全身舞蹈 · 机械新限位裁剪版</h1>
+  <div class="sub">底稿：control/data/dance_30s.json（112 BPM · 30 s · 25 轨 · 100 Hz）　限位：mech report §5.3（W-1…W-4）</div>
+</header>
+
+<div class="bar">
+  <span style="font-size:12px;color:#5d6a73">选中手办档位</span>
+  <div class="seg" id="tiers">
+    <button data-tier="13">T1 · 13 DOF</button>
+    <button data-tier="19">T3 · 19 DOF</button>
+    <button data-tier="25" class="on">T2 · 25 DOF</button>
+  </div>
+  <button id="play" class="primary">▶ 播放</button>
+  <button id="reset">■ 回到 0 s</button>
+  <label class="chk"><input type="checkbox" id="ghost" checked> 叠显原始底稿（红）</label>
+  <label class="chk"><input type="checkbox" id="loop" checked> 循环</label>
+  <span id="tierNote" style="font-size:11.5px;color:#5d6a73"></span>
+</div>
+
+<main>
+  <div class="stage">
+    <canvas id="cv"></canvas>
+    <div class="hud" id="hud"></div>
+    <div class="legend">
+      <div><i style="background:#4b6491"></i>躯干 / 腰</div>
+      <div><i style="background:#5f88bd"></i>双臂</div>
+      <div><i style="background:#b57f6b"></i>双腿</div>
+      <div><i style="background:#e0b53a"></i>头</div>
+      <div><i style="background:#a12622"></i>被裁剪量</div>
+    </div>
+  </div>
+  <div class="tl">
+    <canvas id="tl"></canvas>
+    <div class="tlcap"><span class="b">超限帧（原始底稿越过机械限位）</span><span class="k">拍点 112 BPM</span><span>点击/拖动时间轴跳转</span></div>
+  </div>
+  <aside class="panel">
+    <h3>运动覆盖（全部可动关节）</h3>
+    <div class="card" id="coverage"></div>
+
+    <h3>裁剪统计（100 Hz 全 3,000 帧）</h3>
+    <div class="card" id="stats"></div>
+
+    <h3>本帧裁剪明细</h3>
+    <div class="card cliplist" id="clipnow">—</div>
+
+    <h3>关节角 / 限位</h3>
+    <div class="card" style="padding:4px 6px"><table id="jtab"></table></div>
+
+    <div class="card" style="background:#fff8e6;border-color:#d99a1a;color:#4a3a1a">
+      <b>裁剪方式（三级，与 mech §6.3 同序）</b><br>
+      ① <b>硬限幅</b>：越界关节直接钳到机械限位（肩外展 6…30°、腰 pitch −14…26°、踝 ≥−15°）。<br>
+      ② <b>耦合收紧</b>：肩 pitch 先按外展角取上限（≤12°→148 / ≤20°→100 / ≤30°→80），再钳位。<br>
+      ③ <b>编排修正</b>：单帧削角 &gt;15° 的段回编排层做幅度缩放（×0.68–0.96）或局部修复，不在播放时硬拽。<br>
+      本页只演示①②，③的数字见机械页 §6.3。
+    </div>
+  </aside>
+</main>
+<footer>数据同源：<code>control/data/dance_30s.json</code> → 本页按 50 Hz 抽样显示，统计仍按 100 Hz 全帧；限位来自 <code>mech/docs/mech/report.md</code> §5.3。肩 twist（O 级）原底稿恒 0，本页叠加 ±8° 小幅转腕，用于验证“全部可动关节都在动”。</footer>
+</div>
+<script src="dance-v3-data.js"></script>
+<script>
+'use strict';
+const D = window.DV3, META = D.meta, ORDER = D.order, LIM = D.lim, TR = D.tracks;
+const D2R = Math.PI / 180;
+const F = {torso_h_mm:60,neck_h_mm:18,head_r_mm:14,shoulder_offset_mm:24,shoulder_drop_mm:4,
+  upper_arm_mm:39,fore_arm_mm:31,hand_len_mm:6,hip_offset_x_mm:13,hip_z_mm:-6,thigh_mm:45,
+  shank_mm:42,ankle_h_mm:7,foot_len_mm:16,foot_w_mm:15,heel_back_mm:6,
+  platform_r_mm:118,column_y_mm:-66,column_r_mm:13,pelvis_to_platform_mm:100};
+
+/* ---- 矩阵 ---- */
+const I3=[1,0,0,0,1,0,0,0,1];
+const rx=a=>{a*=D2R;const c=Math.cos(a),s=Math.sin(a);return[1,0,0,0,c,-s,0,s,c];};
+const ry=a=>{a*=D2R;const c=Math.cos(a),s=Math.sin(a);return[c,0,s,0,1,0,-s,0,c];};
+const rz=a=>{a*=D2R;const c=Math.cos(a),s=Math.sin(a);return[c,-s,0,s,c,0,0,0,1];};
+function mm(a,b){const o=new Array(9);for(let i=0;i<3;i++)for(let j=0;j<3;j++)
+  o[i*3+j]=a[i*3]*b[j]+a[i*3+1]*b[3+j]+a[i*3+2]*b[6+j];return o;}
+const mv=(m,v)=>[m[0]*v[0]+m[1]*v[1]+m[2]*v[2],m[3]*v[0]+m[4]*v[1]+m[5]*v[2],m[6]*v[0]+m[7]*v[1]+m[8]*v[2]];
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]];
+const clamp=(x,lo,hi)=>x<lo?lo:(x>hi?hi:x);
+
+/* ---- 档位（槽位号永久固定，未装槽位锁定 home） ---- */
+const TIER = {
+  13:[1,2,5,6,7,8,9,10,11,12,13,14,25],
+  19:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,18,20,23,25],
+  25:Array.from({length:25},(_,i)=>i+1)
+};
+const SLOT = {}; ORDER.forEach((k,i)=>SLOT[k]=i+1);
+const HOME = {head_yaw:0,head_pitch:0,waist_yaw:0,waist_pitch:0,
+  sh_L_pitch:0,sh_L_roll:4,sh_L_yaw:0,elbow_L:8,wrist_L:0,
+  sh_R_pitch:0,sh_R_roll:-4,sh_R_yaw:0,elbow_R:8,wrist_R:0,
+  hip_L_pitch:0,hip_L_roll:0,hip_L_yaw:0,knee_L:4,ankle_L:4,
+  hip_R_pitch:0,hip_R_roll:0,hip_R_yaw:0,knee_R:4,ankle_R:4,base_yaw:0};
+let tier = 25, onSet = new Set(TIER[25]);
+
+/* ---- 采样与裁剪 ---- */
+function rawAt(t){ // t 秒 → 原始角度
+  const f = Math.min(META.frames-1, Math.max(0, t*META.fps));
+  const i0 = Math.floor(f), i1 = Math.min(META.frames-1, i0+1), a = f-i0;
+  const q = {};
+  ORDER.forEach(k=>{ const v = TR[k]; q[k] = v[i0]*(1-a) + v[i1]*a; });
+  return q;
+}
+const capPitch = ab => Math.abs(ab)<=12?148:(Math.abs(ab)<=20?100:80);
+function clipQ(q){
+  const out = {}, why = {};
+  for(const k of ORDER){ out[k] = q[k]; }
+  // 未装槽位：锁定 home（不参与裁剪）
+  for(const k of ORDER){ if(!onSet.has(SLOT[k])) out[k] = HOME[k]; }
+  for(const s of ['L','R']){
+    const k='sh_'+s+'_roll', lo=LIM[k][0], hi=LIM[k][1];
+    const v = clamp(q[k], lo, hi);
+    if(Math.abs(v-q[k])>1e-6){ out[k]=v; why[k]='外展 '+q[k].toFixed(1)+'→'+v.toFixed(1); }
+    else out[k]=q[k];
+  }
+  for(const s of ['L','R']){
+    const k='sh_'+s+'_pitch', cap=capPitch(out['sh_'+s+'_roll']);
+    const v = clamp(q[k], -20, cap);
+    if(Math.abs(v-q[k])>1e-6){ out[k]=v; why[k]='前抬 '+q[k].toFixed(1)+'→'+v.toFixed(1)+'（外展上限 '+cap+'°）'; }
+    else out[k]=q[k];
+  }
+  for(const k of ORDER){
+    if(k==='sh_L_roll'||k==='sh_R_roll'||k==='sh_L_pitch'||k==='sh_R_pitch') continue;
+    if(!onSet.has(SLOT[k])) continue;
+    const v = clamp(q[k], LIM[k][0], LIM[k][1]);
+    if(Math.abs(v-q[k])>1e-6){ out[k]=v; why[k]=q[k].toFixed(1)+'→'+v.toFixed(1); }
+  }
+  return {q:out, why};
+}
+
+/* ---- FK ---- */
+function fk(p){
+  const g = n => (p[n]!==undefined?p[n]:(HOME[n]||0));
+  const k = {};
+  const Rw = mm(rz(g('waist_yaw')), rx(-g('waist_pitch')));
+  const neck = mv(Rw,[0,0,F.torso_h_mm]);
+  const Rh = mm(mm(Rw,rz(g('head_yaw'))), rx(-g('head_pitch')));
+  const head_c = add(neck, mv(Rh,[0,0,F.neck_h_mm]));
+  k.pelvis=[0,0,0]; k.neck=neck; k.head_c=head_c;
+  k.head_top = add(head_c, mv(Rh,[0,0,F.head_r_mm]));
+  [['L',-1],['R',1]].forEach(([s,sg])=>{
+    const pre='sh_'+s;
+    const S = add(neck, mv(Rw,[sg*F.shoulder_offset_mm,0,-F.shoulder_drop_mm]));
+    const Rsh = mm(mm(mm(Rw,rz(g(pre+'_yaw'))),rx(g(pre+'_pitch'))),ry(g(pre+'_roll')));
+    const E = add(S, mv(Rsh,[0,0,-F.upper_arm_mm]));
+    const Rf = mm(Rsh, rx(g('elbow_'+s)));
+    const W = add(E, mv(Rf,[0,0,-F.fore_arm_mm]));
+    const Rh2 = mm(Rf, rx(g('wrist_'+s)));
+    const H = add(W, mv(Rh2,[0,0,-F.hand_len_mm]));
+    k['S_'+s]=S; k['E_'+s]=E; k['W_'+s]=W; k['H_'+s]=H;
+    const hip=[sg*F.hip_offset_x_mm,0,F.hip_z_mm];
+    const Rleg = mm(mm(rz(g('hip_'+s+'_yaw')),rx(g('hip_'+s+'_pitch'))),ry(g('hip_'+s+'_roll')));
+    const K = add(hip, mv(Rleg,[0,0,-F.thigh_mm]));
+    const Rshin = mm(Rleg, rx(-g('knee_'+s)));
+    const A = add(K, mv(Rshin,[0,0,-F.shank_mm]));
+    const Rf2 = mm(Rshin, rx(g('ankle_'+s)));
+    const toe = add(A, mv(Rf2,[0,F.foot_len_mm,-F.ankle_h_mm]));
+    const heel = add(A, mv(Rf2,[0,-F.heel_back_mm,-F.ankle_h_mm]));
+    k['HIP_'+s]=hip; k['K_'+s]=K; k['A_'+s]=A; k['TOE_'+s]=toe; k['HEEL_'+s]=heel;
+  });
+  // 整机随底座自转（脚随台转）
+  const Rb = rz(g('base_yaw'));
+  Object.keys(k).forEach(key=>{ if(Array.isArray(k[key]) && typeof k[key][0]==='number') k[key]=mv(Rb,k[key]); });
+  return k;
+}
+
+/* ---- 相机 / 画布 ---- */
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+const tlc = document.getElementById('tl'), tctx = tlc.getContext('2d');
+let W=0,H=0,SCALE=1,CX=0,CY=0;
+const cam = {az:-38*D2R, el:14*D2R, zoom:1.0};
+function resize(){
+  const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio||1;
+  W = r.width; H = r.height;
+  cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+  SCALE = Math.min(W/430, H/470) * cam.zoom;
+  CX = W*0.5; CY = H*0.60;
+  const tr = tlc.getBoundingClientRect();
+  tlc.width = tr.width*dpr; tlc.height = 52*dpr; tctx.setTransform(dpr,0,0,dpr,0,0);
+  drawTimeline();
+}
+function prj(p){
+  const ca=Math.cos(cam.az), sa=Math.sin(cam.az);
+  const u = p[0]*ca + p[1]*sa;
+  const v = -p[0]*sa + p[1]*ca;
+  const ce=Math.cos(cam.el), se=Math.sin(cam.el);
+  const y = p[2]*ce - v*se;
+  return [CX + u*SCALE, CY - y*SCALE, v];
+}
+function seg(a,b,color,w,dash){
+  const A=prj(a), B=prj(b);
+  ctx.save(); if(dash) ctx.setLineDash(dash);
+  ctx.strokeStyle=color; ctx.lineWidth=w; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(A[0],A[1]); ctx.lineTo(B[0],B[1]); ctx.stroke(); ctx.restore();
+  return (A[2]+B[2])/2;
+}
+function circleAt(p,r,fill,stroke){
+  const P=prj(p); ctx.beginPath(); ctx.arc(P[0],P[1],r*SCALE,0,Math.PI*2);
+  if(fill){ctx.fillStyle=fill;ctx.fill();} if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke();}
+}
+function platform(){
+  const z=-F.pelvis_to_platform_mm;
+  ctx.save();
+  const pts=[]; for(let i=0;i<=64;i++){const a=i/64*Math.PI*2; pts.push(prj([Math.cos(a)*F.platform_r_mm, Math.sin(a)*F.platform_r_mm, z]));}
+  ctx.beginPath(); pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));
+  ctx.closePath(); ctx.fillStyle='#eef2f5'; ctx.fill(); ctx.strokeStyle='#8894a3'; ctx.lineWidth=1.4; ctx.stroke();
+  // 台面边缘
+  ctx.beginPath(); pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]-7):ctx.moveTo(p[0],p[1]-7));
+  ctx.strokeStyle='#c3ccd3'; ctx.lineWidth=1; ctx.stroke();
+  // 背后立柱
+  const c0=prj([0,F.column_y_mm,z]), c1=prj([0,F.column_y_mm,20]);
+  ctx.strokeStyle='#aeb8bf'; ctx.lineWidth=6; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(c0[0],c0[1]); ctx.lineTo(c1[0],c1[1]); ctx.stroke();
+  ctx.restore();
+}
+
+/* ---- 绘制一帧 ---- */
+let tNow = 0, playing = false, last = 0, showGhost = true, looping = true;
+function drawPose(){
+  const raw = rawAt(tNow);
+  const c = clipQ(raw);
+  const kRaw = fk(raw), kNow = fk(c.q);
+  ctx.clearRect(0,0,W,H);
+  platform();
+  if(showGhost){
+    drawSkeleton(kRaw, 'rgba(161,38,34,.28)', 2.2, [4,3]);
+  }
+  drawSkeleton(kNow, null, 0);
+  drawClipMarks(raw, c.q);
+  // HUD
+  const nc = Object.keys(c.why).length;
+  document.getElementById('hud').innerHTML =
+    '<b>'+tNow.toFixed(2)+' s</b>　帧 '+(tNow*META.fps|0)+'/'+META.frames+
+    '　|　裁剪关节 <b class="'+(nc?'bad':'ok')+'">'+nc+'</b>　|　档位 '+tier+' DOF';
+  document.getElementById('clipnow').innerHTML = nc
+    ? Object.keys(c.why).map(k=>'<div><b>'+k+'</b>（槽 '+SLOT[k]+'）'+c.why[k]+'</div>').join('')
+    : '<span class="ok">本帧无越界，原始底稿可直接播放。</span>';
+  updateJTab(raw, c.q, c.why);
+}
+function drawSkeleton(k, color, wMul, dash){
+  const coat = color || null;
+  const GREY = '#c6ced4';
+  const col = g => {
+    if(coat) return coat;
+    if(g==='torso') return onSet.has(3) ? '#4b6491' : GREY;
+    if(g==='head') return onSet.has(1) ? '#e0b53a' : GREY;
+    if(g==='armL') return onSet.has(5) ? '#5f88bd' : GREY;
+    if(g==='armR') return onSet.has(10) ? '#5f88bd' : GREY;
+    if(g==='legL') return onSet.has(15) ? '#b57f6b' : GREY;
+    if(g==='legR') return onSet.has(20) ? '#b57f6b' : GREY;
+    return '#5f88bd';
+  };
+  const w = (x)=> (coat? wMul : x);
+  const items=[];
+  const push=(a,b,g,ww,cc)=>items.push({a,b,c:cc||col(g),w:w(ww||5),d:dash});
+  // 躯干
+  push(k.pelvis,k.neck,'torso',7);
+  // 头
+  const hp=prj(k.head_c);
+  // 手臂
+  ['L','R'].forEach(s=>{
+    const base = s==='L'?5:10;
+    push(k['S_'+s],k['E_'+s],'arm'+s,5);
+    push(k['E_'+s],k['W_'+s],'arm'+s,4.4,onSet.has(base+3)?null:GREY);
+    push(k['W_'+s],k['H_'+s],'arm'+s,3.6,onSet.has(base+4)?null:GREY);
+  });
+  // 腿
+  ['L','R'].forEach(s=>{
+    const base = s==='L'?15:20;
+    push(k['HIP_'+s],k['K_'+s],'leg'+s,6.4);
+    push(k['K_'+s],k['A_'+s],'leg'+s,5.2,onSet.has(base+3)?null:GREY);
+    push(k['HEEL_'+s],k['TOE_'+s],'leg'+s,3.6,onSet.has(base+4)?null:GREY);
+    push(k['A_'+s],k['TOE_'+s],'leg'+s,3.2,onSet.has(base+4)?null:GREY);
+  });
+  items.sort((a,b)=>prj(b.a)[2]+prj(b.b)[2]-(prj(a.a)[2]+prj(a.b)[2]));
+  items.forEach(it=>seg(it.a,it.b,it.c,it.w,it.d));
+  // 头球
+  ctx.save();
+  ctx.beginPath(); ctx.arc(hp[0],hp[1],F.head_r_mm*SCALE,0,Math.PI*2);
+  ctx.fillStyle = coat || (onSet.has(1)?'#e8c765':GREY); ctx.fill();
+  ctx.strokeStyle = coat || (onSet.has(1)?'#b8901f':'#aab4bb'); ctx.lineWidth=1; ctx.stroke(); ctx.restore();
+  // 手 / 脚端点
+  if(!coat){
+    ['L','R'].forEach(s=>{
+      let P=prj(k['H_'+s]); ctx.fillStyle='#3d5a80'; ctx.beginPath(); ctx.arc(P[0],P[1],3,0,7); ctx.fill();
+      P=prj(k['TOE_'+s]); ctx.fillStyle='#8d5b4c'; ctx.beginPath(); ctx.arc(P[0],P[1],3,0,7); ctx.fill();
+    });
+    ctx.fillStyle='#2b3a55'; const P=prj(k.pelvis); ctx.beginPath(); ctx.arc(P[0],P[1],3.4,0,7); ctx.fill();
+  }
+}
+function drawClipMarks(raw, clipped){
+  const hit = [];
+  for(const s of ['L','R']){
+    const k='sh_'+s+'_roll';
+    if(Math.abs(raw[k]-clipped[k])>0.8) hit.push({k, a:raw[k], b:clipped[k]});
+    const p='sh_'+s+'_pitch';
+    if(Math.abs(raw[p]-clipped[p])>0.8) hit.push({k:p, a:raw[p], b:clipped[p]});
+  }
+  if(!hit.length) return;
+  // 在肩关节处画红圈，半径按削角比例
+  ['L','R'].forEach(s=>{
+    const S = fk(clipped)['S_'+s], P = prj(S);
+    const amt = Math.max(...hit.filter(h=>h.k.indexOf('_'+s)>0).map(h=>Math.abs(h.a-h.b)), 0);
+    if(amt<0.8) return;
+    ctx.save(); ctx.strokeStyle='#a12622'; ctx.lineWidth=1.6;
+    ctx.beginPath(); ctx.arc(P[0],P[1], 5+Math.min(16, amt*0.35), 0, 7); ctx.stroke(); ctx.restore();
+  });
+}
+
+/* ---- 时间轴 ---- */
+function drawTimeline(){
+  const w = tlc.getBoundingClientRect().width, h = 52;
+  tctx.clearRect(0,0,w,h);
+  tctx.fillStyle='#f4f7f9'; tctx.fillRect(0,0,w,h);
+  const dur = META.duration_s, x = t=> t/dur*w;
+  // 超限帧（100 Hz 索引 → 秒）
+  tctx.fillStyle='#e8a5a0';
+  META.bad_idx.forEach(i=>{ const xx=x(i/META.stat_frames*dur); tctx.fillRect(xx,10,Math.max(1.2,w/META.stat_frames*1.1),26); });
+  // 拍点
+  tctx.strokeStyle='#0b5c8a'; tctx.lineWidth=1;
+  D.beats.forEach(b=>{ if(b>dur)return; tctx.beginPath(); tctx.moveTo(x(b),6); tctx.lineTo(x(b),40); tctx.stroke(); });
+  // 刻度
+  tctx.fillStyle='#7a8892'; tctx.font='10px sans-serif';
+  for(let s=0;s<=dur;s+=5){ tctx.fillText(s+'s', x(s)+2, 50); tctx.fillStyle='#cfd8de'; tctx.fillRect(x(s),4,1,34); tctx.fillStyle='#7a8892'; }
+  // 播放头
+  tctx.strokeStyle='#151a1e'; tctx.lineWidth=1.6;
+  tctx.beginPath(); tctx.moveTo(x(tNow),2); tctx.lineTo(x(tNow),44); tctx.stroke();
+}
+tlc.addEventListener('pointerdown', e=>{
+  const seek = ev=>{
+    const r = tlc.getBoundingClientRect();
+    tNow = Math.max(0, Math.min(META.duration_s, (ev.clientX-r.left)/r.width*META.duration_s));
+    drawTimeline(); drawPose();
+  };
+  seek(e);
+  const move = ev=>seek(ev);
+  const up = ()=>{ window.removeEventListener('pointermove',move); window.removeEventListener('pointerup',up); };
+  window.addEventListener('pointermove',move); window.addEventListener('pointerup',up);
+});
+
+/* ---- 面板 ---- */
+function buildCoverage(){
+  const inTier = ORDER.filter(k=>onSet.has(SLOT[k]));
+  const figAll = inTier.filter(k=>k!=='base_yaw');
+  const figAct = figAll.filter(k=>(META.rng[k]||0)>1);
+  const baseAct = inTier.includes('base_yaw') && (META.rng.base_yaw||0)>1 ? 1 : 0;
+  const minK = figAct.slice().sort((a,b)=>(META.rng[a]-META.rng[b]))[0];
+  document.getElementById('coverage').innerHTML =
+    '<div style="font-size:15px;font-weight:700;margin-bottom:2px">'+
+      figAct.length+'/'+figAll.length+' 手办关节在动'+(baseAct?'　+ 底座自转 1/1':'')+'</div>'+
+    '<div style="font-size:12.5px;color:#0b5c8a;margin-bottom:3px">合计 '+(figAct.length+baseAct)+'/'+inTier.length+' 轴 · 档位 '+tier+' DOF</div>'+
+    '<div style="color:#5d6a73;font-size:11.5px">头（yaw/pitch）· 腰（yaw/pitch）· 双臂（肩 3 轴 + 肘 + 腕）×2 · 双腿（髋 3 轴 + 膝 + 踝）×2 · 底座自转；自由度按 rig_FD-R3-FULL.json（25 执行器）。</div>'+
+    (minK?'<div style="margin-top:5px;font-size:11px;color:#5d6a73">活动量最小：'+minK+' '+(META.rng[minK]||0)+'°（>1° 即判“在动”）</div>':'');
+}
+function buildStats(){
+  const v = META.viol, f = META.stat_frames;
+  const pct = x => (100*x/f).toFixed(1)+'%';
+  const rows = [
+    ['肩 abduct（槽 6/11）', (v.sh_L_roll||0)+' 帧 / 轴', Math.max(v.sh_L_roll||0,v.sh_R_roll||0), '限位 6…30°'],
+    ['肩 pitch（槽 5/10）', (v.sh_L_pitch||0)+' / '+(v.sh_R_pitch||0)+' 帧', Math.max(v.sh_L_pitch||0,v.sh_R_pitch||0), '随 abduct 收紧'],
+    ['腰 pitch（槽 4）', (v.waist_pitch||0)+' 帧', v.waist_pitch||0, '限位 −14…26°'],
+    ['踝（槽 19/24）', (v.ankle_L||0)+' 帧', v.ankle_L||0, '限位 ≥−15°'],
+    ['任一关节越界', META.frames_any+' 帧', META.frames_any, '最大削角 '+META.maxclip+'°']
+  ];
+  document.getElementById('stats').innerHTML =
+    '<table><tr><th>关节</th><th class="n">越界帧</th><th class="n">占比</th><th>限位</th></tr>'+
+    rows.map(r=>'<tr><td>'+r[0]+'</td><td class="n'+(r[2]?' bad':' ok')+'">'+r[1]+'</td><td class="n">'+pct(r[2])+'</td><td class="muted">'+r[3]+'</td></tr>').join('')+
+    '</table><div style="margin-top:5px;font-size:11px;color:#5d6a73">统计按 100 Hz 原始底稿 3,000 帧；播放显示为 50 Hz 抽样。最大削角出现在 '+META.maxclip_joint+'（'+META.maxclip+'°）。</div>';
+}
+function updateJTab(raw, clipped, why){
+  const rows = ORDER.map(k=>{
+    const s = SLOT[k], on = onSet.has(s);
+    let lim = LIM[k]? LIM[k][0]+'…'+LIM[k][1] : '—';
+    if(k==='sh_L_pitch'||k==='sh_R_pitch') lim = '−20…'+capPitch(clipped[k.replace('pitch','roll')])+'（耦合）';
+    const v = on ? clipped[k] : HOME[k];
+    const bad = why[k] ? ' bad' : '';
+    return '<tr class="'+(on?'':'muted')+'"><td class="n">'+s+'</td><td>'+k+'</td><td class="n'+bad+'">'+v.toFixed(1)+'</td><td class="muted">'+lim+'</td></tr>';
+  }).join('');
+  document.getElementById('jtab').innerHTML =
+    '<tr><th class="n">槽</th><th>关节</th><th class="n">当前°</th><th>限位°</th></tr>'+rows;
+}
+
+/* ---- 交互 ---- */
+document.getElementById('tiers').addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  document.querySelectorAll('#tiers button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); tier = +b.dataset.tier; onSet = new Set(TIER[tier]);
+  document.getElementById('tierNote').textContent = tier===25
+    ? '满配：24 手办关节 + 底座自转'
+    : (tier===19 ? 'T3：18 手办关节 + 底座（髋 pitch/膝各 2，无踝与髋侧展）' : 'T1：12 上肢关节（含头）+ 底座');
+  buildCoverage(); drawPose(); drawTimeline();
+});
+document.getElementById('play').addEventListener('click', e=>{
+  playing = !playing; e.target.textContent = playing?'❚❚ 暂停':'▶ 播放';
+  if(playing){ last = performance.now(); requestAnimationFrame(tick); }
+});
+document.getElementById('reset').addEventListener('click', ()=>{ tNow=0; drawPose(); drawTimeline(); });
+document.getElementById('ghost').addEventListener('change', e=>{ showGhost=e.target.checked; drawPose(); });
+document.getElementById('loop').addEventListener('change', e=>{ looping=e.target.checked; });
+function tick(ts){
+  if(!playing) return;
+  const dt = Math.min(0.05, (ts-last)/1000); last = ts;
+  tNow += dt;
+  if(tNow > META.duration_s){ if(looping) tNow = 0; else { tNow = META.duration_s; playing=false; document.getElementById('play').textContent='▶ 播放'; } }
+  drawPose(); drawTimeline();
+  if(playing) requestAnimationFrame(tick);
+}
+window.addEventListener('resize', ()=>{ resize(); drawPose(); });
+const hm = /t=([\d.]+)/.exec(location.hash);
+if(hm) tNow = Math.max(0, Math.min(META.duration_s, parseFloat(hm[1])));
+const ht = /tier=(13|19|25)/.exec(location.hash);
+if(ht){ tier = +ht[1]; onSet = new Set(TIER[tier]);
+  document.querySelectorAll('#tiers button').forEach(x=>x.classList.toggle('on', +x.dataset.tier===tier)); }
+resize(); buildCoverage(); buildStats(); drawPose(); drawTimeline();
+</script>
+</body>
+</html>
