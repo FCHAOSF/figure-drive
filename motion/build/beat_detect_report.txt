@@ -1,0 +1,4 @@
+bpm=112.0 conf=1.007
+beats=112 bars=28 offset=0.0
+grid_std=2.28ms
+truth: bpm 112.0 vs 112 (err 0.0), beat err median 0.1ms / max 0.2ms, downbeat shift 0, PASS

@@ -1,0 +1,41 @@
+{
+  "id": "p04_nod_beat",
+  "name": "逐拍点头",
+  "name_en": "Beat Nod",
+  "category": "groove",
+  "figures": [
+    "fig_1_12",
+    "fig_1_10",
+    "fig_generic"
+  ],
+  "bars": 1,
+  "beats_per_bar": 4,
+  "energy": 0.45,
+  "figure_pose": "stand",
+  "intent": "俯仰轴吃满鼓点：每拍一次前倾回弹，强弱按 1-0.5-0.8-0.5 的节奏型，yaw 只做 5° 的慢漂移。",
+  "audition_note": "这是俯仰轴的验收动作：听回弹是否有『跟进』，看 30ms 攻击段有没有丢步。",
+  "channels": [
+    {
+      "axis": "yaw",
+      "type": "sine",
+      "amp_deg": 5,
+      "period_beats": 4,
+      "phase_beats": -0.5,
+      "offset_deg": 0
+    },
+    {
+      "axis": "pitch",
+      "type": "pulse",
+      "amp_deg": 7,
+      "attack_beats": 0.38,
+      "decay_beats": 0.28,
+      "pattern": [
+        1.0,
+        0.5,
+        0.8,
+        0.5
+      ],
+      "offset_deg": 0
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "p02_sway_1bar",
+  "name": "单小节侧摆",
+  "name_en": "One-bar Sway",
+  "category": "groove",
+  "figures": ["fig_1_12", "fig_1_10", "fig_generic"],
+  "bars": 1,
+  "beats_per_bar": 4,
+  "energy": 0.35,
+  "figure_pose": "stand",
+  "intent": "一拍去、一拍回，最小可用的律动单元。yaw 主导，pitch 反相 1 拍制造『身体跟手』的错觉。",
+  "audition_note": "关键看回摆到零位时是否有停顿感：pitch 反相幅度过大就会像在点头而不是摆。",
+  "channels": [
+    { "axis": "yaw", "type": "sine", "amp_deg": 12, "period_beats": 4, "phase_beats": 0, "offset_deg": 0 },
+    { "axis": "pitch", "type": "sine", "amp_deg": 2.0, "period_beats": 4, "phase_beats": -1, "offset_deg": 0 }
+  ]
+}

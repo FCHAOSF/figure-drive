@@ -1,0 +1,17 @@
+{
+  "id": "p12_shimmy",
+  "name": "快速碎摆",
+  "name_en": "Shimmy",
+  "category": "groove",
+  "figures": ["fig_1_12", "fig_1_10"],
+  "bars": 1,
+  "beats_per_bar": 4,
+  "energy": 0.7,
+  "figure_pose": "dance_b",
+  "intent": "2 拍一个来回的高频碎摆，是本套方案里速度裕度最紧的一条，用来探 05 的真实上限。",
+  "audition_note": "120BPM 下速度到 88°/s、加速度到 1000°/s²；加速度超限会被 safety 自动降幅，听到闷响就是撞限位了。",
+  "channels": [
+    { "axis": "yaw", "type": "sine", "amp_deg": 14, "period_beats": 2, "phase_beats": 0, "offset_deg": 0 },
+    { "axis": "pitch", "type": "sine", "amp_deg": 3, "period_beats": 2, "phase_beats": -0.5, "offset_deg": 0 }
+  ]
+}

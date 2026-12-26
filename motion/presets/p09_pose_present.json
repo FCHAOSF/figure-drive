@@ -1,0 +1,70 @@
+{
+  "id": "p09_pose_present",
+  "name": "侧身亮相",
+  "name_en": "Present Pose",
+  "category": "pose",
+  "figures": [
+    "fig_1_12",
+    "fig_1_10"
+  ],
+  "bars": 2,
+  "beats_per_bar": 4,
+  "energy": 0.5,
+  "figure_pose": "point",
+  "intent": "把 3/4 侧面转给评审：1 拍内转到 -28°，停 6 拍做静态展示，最后 1 拍回正。",
+  "audition_note": "定格期间要靠 p09 的 0.6° 微呼吸避免『死机感』，这是刻意的非零值。",
+  "channels": [
+    {
+      "axis": "yaw",
+      "type": "keyframes",
+      "keys": [
+        {
+          "b": 0,
+          "v": 0,
+          "ease": "inOutCubic"
+        },
+        {
+          "b": 1,
+          "v": -28,
+          "ease": "inOutCubic"
+        },
+        {
+          "b": 7,
+          "v": -26.4,
+          "ease": "inOutCubic"
+        },
+        {
+          "b": 8,
+          "v": 0,
+          "ease": "linear"
+        }
+      ]
+    },
+    {
+      "axis": "pitch",
+      "type": "keyframes",
+      "keys": [
+        {
+          "b": 0,
+          "v": 0,
+          "ease": "inOutCubic"
+        },
+        {
+          "b": 1,
+          "v": 6,
+          "ease": "inOutCubic"
+        },
+        {
+          "b": 7,
+          "v": 5.4,
+          "ease": "inOutCubic"
+        },
+        {
+          "b": 8,
+          "v": 0,
+          "ease": "linear"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "$schema_note": "手办差异全部收敛到本文件：质量/重心/脚底接触面/摩擦/允许角度/幅度增益。动作库本身不含任何尺寸常量。",
+  "version": "05.1",
+  "default_profile": "fig_1_12",
+  "stability_model": {
+    "device_tipover": "整机绕底座前沿翻倒：tan(pitch_max) = (half_base_depth * safety) / com_height_total",
+    "figure_slide": "手办在托板上滑移：tan(pitch_max) = mu_static * safety",
+    "gravity_torque": "俯仰轴静态重力矩 tau = m*g*com_height*sin(pitch)，用于选舵机",
+    "inertia_torque": "tau_dyn = I*alpha，I ≈ m*(com_height/2)^2，用于校核加减速",
+    "safety": 0.6
+  },
+  "profiles": [
+    {
+      "id": "fig_1_12",
+      "label": "1/12 手办",
+      "scale": "1/12",
+      "height_mm": 150,
+      "mass_g": 130,
+      "com_height_mm": 78,
+      "footprint_mm": [70, 55],
+      "mu_static": 0.55,
+      "limits": { "yaw_deg": 75, "pitch_deg": 20 },
+      "gain": { "yaw": 1.0, "pitch": 1.0 },
+      "gain_note": "基准手办，增益 1.0；1/12 重心低可吃满俯仰限位",
+      "pose_scale": 1.0
+    },
+    {
+      "id": "fig_1_10",
+      "label": "1/10 手办",
+      "scale": "1/10",
+      "height_mm": 200,
+      "mass_g": 260,
+      "com_height_mm": 105,
+      "footprint_mm": [85, 68],
+      "mu_static": 0.55,
+      "limits": { "yaw_deg": 75, "pitch_deg": 15 },
+      "gain": { "yaw": 0.9, "pitch": 0.78 },
+      "gain_note": "重心高 35%、质量 ×2：俯仰幅度压到 0.78 抑制根部位移，水平旋转只减 10%（转动惯量影响小）",
+      "pose_scale": 1.33
+    },
+    {
+      "id": "fig_generic",
+      "label": "通用占位",
+      "scale": "unknown",
+      "height_mm": 170,
+      "mass_g": 190,
+      "com_height_mm": 90,
+      "footprint_mm": [78, 60],
+      "mu_static": 0.5,
+      "limits": { "yaw_deg": 75, "pitch_deg": 16 },
+      "gain": { "yaw": 0.95, "pitch": 0.88 },
+      "gain_note": "未登记手办的保守缺省，用于新样品上机前试跑",
+      "pose_scale": 1.13
+    }
+  ],
+  "rig_static": {
+    "base_footprint_mm": [140, 110],
+    "base_mass_g": 320,
+    "cradle_depth_mm": 90,
+    "cradle_mass_g": 60,
+    "cradle_offset_mm": 38,
+    "note": "底座配重 320g，使整机重心低于 90mm，配合 safety 0.6 得到 15-20° 俯仰包络"
+  }
+}

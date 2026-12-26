@@ -1,0 +1,14 @@
+{
+  "$schema_note": "手办本体姿态（不被 05 版驱动，靠人手摆好）。演示用它画出不同静止姿势，说明『同一套两轴动作可以换姿势复用』。角度单位 deg。",
+  "version": "05.1",
+  "default": "stand",
+  "poses": [
+    { "id": "stand", "label": "自然站立", "spine_bend": 0, "spine_twist": 0, "head_pitch": 0, "head_roll": 0, "l_shoulder": [0, 8], "r_shoulder": [0, 8], "l_elbow": 10, "r_elbow": 10, "l_hip": 2, "r_hip": -2, "l_knee": 3, "r_knee": 3 },
+    { "id": "arms_up", "label": "举双手", "spine_bend": -4, "spine_twist": 0, "head_pitch": -6, "head_roll": 0, "l_shoulder": [-150, 22], "r_shoulder": [-150, 22], "l_elbow": 24, "r_elbow": 24, "l_hip": 1, "r_hip": -1, "l_knee": 4, "r_knee": 4 },
+    { "id": "point", "label": "指向前方", "spine_bend": 2, "spine_twist": -12, "head_pitch": 2, "head_roll": -6, "l_shoulder": [-88, 18], "r_shoulder": [6, 6], "l_elbow": 4, "r_elbow": 16, "l_hip": 4, "r_hip": -6, "l_knee": 6, "r_knee": 2 },
+    { "id": "bow", "label": "鞠躬", "spine_bend": 26, "spine_twist": 0, "head_pitch": 12, "head_roll": 0, "l_shoulder": [24, 6], "r_shoulder": [24, 6], "l_elbow": 30, "r_elbow": 30, "l_hip": 2, "r_hip": -2, "l_knee": 8, "r_knee": 8 },
+    { "id": "dance_a", "label": "律动手位", "spine_bend": 0, "spine_twist": 10, "head_pitch": -2, "head_roll": 5, "l_shoulder": [-60, 40], "r_shoulder": [-30, 12], "l_elbow": 70, "r_elbow": 20, "l_hip": 3, "r_hip": -4, "l_knee": 9, "r_knee": 5 },
+    { "id": "dance_b", "label": "反向律动", "spine_bend": 0, "spine_twist": -10, "head_pitch": 2, "head_roll": -5, "l_shoulder": [-30, 12], "r_shoulder": [-60, 40], "l_elbow": 20, "r_elbow": 70, "l_hip": -4, "r_hip": 3, "l_knee": 5, "r_knee": 9 },
+    { "id": "lean", "label": "后仰亮相", "spine_bend": -12, "spine_twist": 6, "head_pitch": -10, "head_roll": 0, "l_shoulder": [-120, 30], "r_shoulder": [10, 20], "l_elbow": 15, "r_elbow": 40, "l_hip": -2, "r_hip": 2, "l_knee": 2, "r_knee": 4 }
+  ]
+}

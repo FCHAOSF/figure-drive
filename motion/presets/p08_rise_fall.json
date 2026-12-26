@@ -1,0 +1,17 @@
+{
+  "id": "p08_rise_fall",
+  "name": "起落波浪",
+  "name_en": "Rise and Fall",
+  "category": "groove",
+  "figures": ["fig_1_12", "fig_1_10", "fig_generic"],
+  "bars": 4,
+  "beats_per_bar": 4,
+  "energy": 0.45,
+  "figure_pose": "lean",
+  "intent": "4 小节一轮的慢起慢落：pitch 16 拍一个周期（0.28Hz），yaw 8 拍叠在上面，像被气浪托起。",
+  "audition_note": "这是唯一会让手办持续后仰的动作，重点看脚部是否离板。",
+  "channels": [
+    { "axis": "yaw", "type": "sine", "amp_deg": 10, "period_beats": 8, "phase_beats": 2, "offset_deg": 0 },
+    { "axis": "pitch", "type": "sine", "amp_deg": 7, "period_beats": 16, "phase_beats": 0, "offset_deg": -1.0 }
+  ]
+}

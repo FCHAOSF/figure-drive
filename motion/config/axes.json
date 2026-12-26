@@ -1,0 +1,93 @@
+{
+  "$schema_note": "05 版两轴机架的权威轴定义。单位/坐标系/限位/限速/伺服换算均以本文件为准，固件与本目录所有工具都读它。",
+  "version": "05.1",
+  "frame": {
+    "name": "rig05",
+    "units": {
+      "angle": "deg",
+      "length": "mm",
+      "time": "s",
+      "mass": "g"
+    },
+    "axes_orientation": "右手系，Z 轴向上，+X 为正面（面向评审者）",
+    "origin": "底座中心与桌面交点为原点",
+    "rotation_sign": {
+      "yaw": "绕 +Z，俯视逆时针为正（手办右肩向评审者左侧转）",
+      "pitch": "绕随 yaw 旋转的水平轴，正值 = 前倾（顶部倒向 +X / 评委方向）"
+    },
+    "mount": "手办双脚立于托板中心，托板绕俯仰轴转动"
+  },
+  "axes": [
+    {
+      "id": "yaw",
+      "index": 0,
+      "label": "水平旋转",
+      "unit": "deg",
+      "range_deg": [
+        -75.0,
+        75.0
+      ],
+      "limit_reason": "线束缠绕 + 俯仰支架包络；±75° 内无需滑环",
+      "rate_limit_basis": "200°/s = MG90S 600°/s 经 2:1 降速后 300°/s 的 67%；2600°/s² 使 r=100mm 处切向加速度 4.5m/s² 低于 μ·g=5.4m/s²，手办不打滑",
+      "max_vel_deg_s": 200.0,
+      "max_acc_deg_s2": 2600.0,
+      "backlash_deg": 0.8,
+      "home_deg": 0.0,
+      "servo": {
+        "model": "MG90S",
+        "rated_torque_kgcm": 1.8,
+        "stall_torque_kgcm": 2.2,
+        "speed_deg_s": 600.0,
+        "mech_ratio": 2.0,
+        "ratio_note": "同步带 2:1 降速，关节 1° = 舵机 2°，输出扭矩 ×2",
+        "pulse_us": [
+          500,
+          2500
+        ],
+        "angle_per_us": 0.09,
+        "invert": false,
+        "trim_deg": 0.0
+      }
+    },
+    {
+      "id": "pitch",
+      "index": 1,
+      "label": "俯仰",
+      "unit": "deg",
+      "range_deg": [
+        -15.0,
+        30.0
+      ],
+      "limit_reason": "机构包络 [-15, +30]；实际可用角度按手办重心由 figure_profiles.json 进一步收窄",
+      "rate_limit_basis": "220°/s = MG996R 350°/s 带载能力的 63%；2800°/s² 接近 1/10 手办在 h=105mm 处的滑移极限 2945°/s²，既不打滑也不显飘",
+      "max_vel_deg_s": 220.0,
+      "max_acc_deg_s2": 2800.0,
+      "backlash_deg": 0.6,
+      "home_deg": 0.0,
+      "servo": {
+        "model": "MG996R",
+        "rated_torque_kgcm": 8.5,
+        "stall_torque_kgcm": 9.4,
+        "speed_deg_s": 350.0,
+        "mech_ratio": 1.0,
+        "ratio_note": "直驱；1/10 手办静态重力矩已超 MG90S 额定，故选 MG996R 级",
+        "pulse_us": [
+          500,
+          2500
+        ],
+        "angle_per_us": 0.09,
+        "invert": true,
+        "trim_deg": 0.0
+      }
+    }
+  ],
+  "control_loop": {
+    "firmware_rate_hz": 50,
+    "table_rate_per_beat": 16,
+    "interp": "linear",
+    "on_beat_align": "固件以 beatmap 的 beats[0] 作为 t=0，按 bpm 推算 beat 序号，不累积漂移",
+    "soft_limit_margin_deg": 1.5,
+    "design_bpm_max": 128,
+    "design_bpm_note": "动作表与 BPM 解耦，但限速/限加速度是按 BPM 校核的：表在 128BPM 下仍不超限，才算可用。96-128 是 05 的设计工作区间。"
+  }
+}

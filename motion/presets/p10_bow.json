@@ -1,0 +1,73 @@
+{
+  "id": "p10_bow",
+  "name": "鞠躬谢幕",
+  "name_en": "Curtain Bow",
+  "category": "pose",
+  "figures": [
+    "fig_1_12",
+    "fig_1_10"
+  ],
+  "bars": 2,
+  "beats_per_bar": 4,
+  "energy": 0.6,
+  "figure_pose": "bow",
+  "intent": "1.5 拍前倾到 +24°，停 3.5 拍，再用 2 拍缓慢起身。俯仰轴的最大行程动作。",
+  "audition_note": "24° 只在 1/12 上成立；1/10 会被 profile 限位自动收窄到 15°，观感会变成『点头』，属预期。",
+  "channels": [
+    {
+      "axis": "pitch",
+      "type": "keyframes",
+      "keys": [
+        {
+          "b": 0,
+          "v": 0,
+          "ease": "inOutSine"
+        },
+        {
+          "b": 1.5,
+          "v": 24,
+          "ease": "inOutSine"
+        },
+        {
+          "b": 5.0,
+          "v": 23.0,
+          "ease": "inOutSine"
+        },
+        {
+          "b": 7.0,
+          "v": 0,
+          "ease": "inOutSine"
+        },
+        {
+          "b": 8,
+          "v": 0,
+          "ease": "linear"
+        }
+      ]
+    },
+    {
+      "axis": "yaw",
+      "type": "keyframes",
+      "keys": [
+        {
+          "b": 0,
+          "v": 0,
+          "ease": "inOutSine"
+        },
+        {
+          "b": 8,
+          "v": 0,
+          "ease": "linear"
+        }
+      ]
+    }
+  ],
+  "figure_overrides": {
+    "fig_1_10": {
+      "gain": {
+        "pitch": 0.62
+      },
+      "note": "重手办大幅度前倾时重心越出托板前沿，必须压"
+    }
+  }
+}

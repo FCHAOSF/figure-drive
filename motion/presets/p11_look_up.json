@@ -1,0 +1,25 @@
+{
+  "id": "p11_look_up",
+  "name": "仰望",
+  "name_en": "Look Up",
+  "category": "pose",
+  "figures": ["fig_1_12", "fig_1_10", "fig_generic"],
+  "bars": 2,
+  "beats_per_bar": 4,
+  "energy": 0.25,
+  "figure_pose": "lean",
+  "intent": "慢速后仰 -12° 并保持，配 6° 的慢摆，给『抬头看天花板』的叙事留白。",
+  "audition_note": "负向俯仰最容易暴露舵机虚位：看回到零位时是否有 1° 级别的回差。",
+  "channels": [
+    {
+      "axis": "pitch", "type": "keyframes",
+      "keys": [
+        { "b": 0, "v": 0, "ease": "inOutSine" },
+        { "b": 2, "v": -12, "ease": "inOutSine" },
+        { "b": 6, "v": -11.2, "ease": "inOutSine" },
+        { "b": 8, "v": 0, "ease": "linear" }
+      ]
+    },
+    { "axis": "yaw", "type": "sine", "amp_deg": 6, "period_beats": 8, "phase_beats": 0, "offset_deg": 0 }
+  ]
+}

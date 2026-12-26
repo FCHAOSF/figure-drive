@@ -1,0 +1,17 @@
+{
+  "id": "p01_idle_breath",
+  "name": "呼吸待机",
+  "name_en": "Idle Breath",
+  "category": "idle",
+  "figures": ["fig_1_12", "fig_1_10", "fig_generic"],
+  "bars": 2,
+  "beats_per_bar": 4,
+  "energy": 0.12,
+  "figure_pose": "stand",
+  "intent": "展台无人操作时的底噪动作。两拍一小呼吸，观众注意不到在动，但画面不呆。",
+  "audition_note": "看底座是否完全无咔哒声；这条是齿轮间隙的听诊器。",
+  "channels": [
+    { "axis": "yaw", "type": "sine", "amp_deg": 2.5, "period_beats": 8, "phase_beats": 0, "offset_deg": 0 },
+    { "axis": "pitch", "type": "sine", "amp_deg": 1.2, "period_beats": 8, "phase_beats": -2, "offset_deg": 0.4 }
+  ]
+}

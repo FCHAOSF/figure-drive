@@ -1,0 +1,83 @@
+{
+  "id": "p15_settle",
+  "name": "收势回正",
+  "name_en": "Settle",
+  "category": "transition",
+  "figures": [
+    "fig_1_12",
+    "fig_1_10",
+    "fig_generic"
+  ],
+  "bars": 2,
+  "beats_per_bar": 4,
+  "energy": 0.2,
+  "figure_pose": "stand",
+  "intent": "欠阻尼收敛：24 → -11 → 5 → -2.5 → 0，每段用 outCubic，模仿真实系统的余振后归零。",
+  "audition_note": "这条用来测回差与重复精度：连续跑 10 次，看最终零位是否漂移。",
+  "channels": [
+    {
+      "axis": "yaw",
+      "type": "keyframes",
+      "keys": [
+        {
+          "b": 0,
+          "v": 24,
+          "ease": "inOutSine"
+        },
+        {
+          "b": 2,
+          "v": -11,
+          "ease": "inOutSine"
+        },
+        {
+          "b": 4,
+          "v": 5,
+          "ease": "inOutSine"
+        },
+        {
+          "b": 6,
+          "v": -2.5,
+          "ease": "inOutSine"
+        },
+        {
+          "b": 8,
+          "v": 0,
+          "ease": "linear"
+        }
+      ]
+    },
+    {
+      "axis": "pitch",
+      "type": "keyframes",
+      "keys": [
+        {
+          "b": 0,
+          "v": 8,
+          "ease": "inOutSine"
+        },
+        {
+          "b": 2,
+          "v": -3.5,
+          "ease": "inOutSine"
+        },
+        {
+          "b": 4,
+          "v": 1.6,
+          "ease": "inOutSine"
+        },
+        {
+          "b": 6,
+          "v": -0.8,
+          "ease": "inOutSine"
+        },
+        {
+          "b": 8,
+          "v": 0,
+          "ease": "linear"
+        }
+      ]
+    }
+  ],
+  "loop": false,
+  "loop_note": "一次性收势：从上一动作的 24° 起步，必须以 0° 结束，不能循环播放"
+}

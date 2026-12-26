@@ -1,0 +1,40 @@
+{
+  "$schema_note": "曲目级编排：以『小节』为单位把预设动作排成一段 60 秒的展示，与 BPM 解耦（换速不改谱）。1 小节 = 4 拍。",
+  "id": "showcase_28bars",
+  "title": "FigureDrive 05 打样评审选段",
+  "audio": "../audio/track_showcase.wav",
+  "bpm_expected": 112,
+  "meter": 4,
+  "beats_per_bar": 4,
+  "bars_total": 28,
+  "duration_s_expected": 60.0,
+  "sections": [
+    { "id": "intro", "label": "前奏", "bars": [1, 4], "energy": 0.2, "desc": "稀疏鼓点，动作几乎不动，让评审先看清机构" },
+    { "id": "verse", "label": "主歌", "bars": [5, 12], "energy": 0.55, "desc": "建立左右摆与点头的基本语汇" },
+    { "id": "build", "label": "推进", "bars": [13, 16], "energy": 0.75, "desc": "碎摆与步进，速度裕度最紧的一段" },
+    { "id": "chorus", "label": "副歌", "bars": [17, 22], "energy": 1.0, "desc": "重击 + 大回环，两轴同时到最大幅度" },
+    { "id": "outro", "label": "收势", "bars": [23, 28], "energy": 0.45, "desc": "鞠躬、亮相、欠阻尼归零" }
+  ],
+  "cues": [
+    { "start_bar": 1,  "end_bar": 2,  "motion": "p01_idle_breath",  "note": "进入前先预置零位" },
+    { "start_bar": 3,  "end_bar": 4,  "motion": "p02_sway_1bar",    "note": "1 小节循环 2 次" },
+    { "start_bar": 5,  "end_bar": 6,  "motion": "p03_sway_2bar" },
+    { "start_bar": 7,  "end_bar": 8,  "motion": "p04_nod_beat" },
+    { "start_bar": 9,  "end_bar": 10, "motion": "p05_bounce_2bar" },
+    { "start_bar": 11, "end_bar": 12, "motion": "p06_figure8" },
+    { "start_bar": 13, "end_bar": 14, "motion": "p07_twist_step" },
+    { "start_bar": 15, "end_bar": 16, "motion": "p12_shimmy",       "note": "1 小节循环 2 次，探速度上限" },
+    { "start_bar": 17, "end_bar": 18, "motion": "p13_peak_hit" },
+    { "start_bar": 19, "end_bar": 22, "motion": "p14_windmill",     "fallback": "p06_figure8", "fallback_when": "figure_not_in_list" },
+    { "start_bar": 23, "end_bar": 24, "motion": "p10_bow" },
+    { "start_bar": 25, "end_bar": 26, "motion": "p09_pose_present" },
+    { "start_bar": 27, "end_bar": 28, "motion": "p15_settle",       "note": "必须以 0° 结束，便于下一轮不带记忆重播" }
+  ],
+  "audition_only": ["p08_rise_fall", "p11_look_up"],
+  "audition_note": "p08/p11 不进选段，太慢会拉低节奏密度；演示里可手动点选试看",
+  "review_focus": [
+    "第 13-16 小节：加速度是否触到 safety 降幅（HUD 会显示 gain 变化）",
+    "第 19-22 小节：1/10 上机时 p14 被替换成 p06，观感应明显变小",
+    "第 27-28 小节：归零是否干净，重复播放 10 次看零位漂移"
+  ]
+}

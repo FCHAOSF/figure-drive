@@ -1,0 +1,83 @@
+{
+  "id": "p07_twist_step",
+  "name": "扭腰踏步",
+  "name_en": "Twist Step",
+  "category": "groove",
+  "figures": [
+    "fig_1_12",
+    "fig_1_10"
+  ],
+  "bars": 2,
+  "beats_per_bar": 4,
+  "energy": 0.55,
+  "figure_pose": "dance_a",
+  "intent": "关键帧式的步进：每拍在 -22/-8/+18/-4 四个位置之间用 inOutSine 走位，做『一格一格』的机器人感。",
+  "audition_note": "步进之间的停顿是故意留的；如果看成一团模糊摆动，是 ease 被改成了 linear。",
+  "channels": [
+    {
+      "axis": "yaw",
+      "type": "keyframes",
+      "keys": [
+        {
+          "b": 0,
+          "v": -22,
+          "ease": "inOutSine"
+        },
+        {
+          "b": 1,
+          "v": -8,
+          "ease": "inOutSine"
+        },
+        {
+          "b": 2,
+          "v": 18,
+          "ease": "inOutSine"
+        },
+        {
+          "b": 3,
+          "v": -4,
+          "ease": "inOutSine"
+        },
+        {
+          "b": 4,
+          "v": -22,
+          "ease": "inOutSine"
+        },
+        {
+          "b": 5,
+          "v": -8,
+          "ease": "inOutSine"
+        },
+        {
+          "b": 6,
+          "v": 18,
+          "ease": "inOutSine"
+        },
+        {
+          "b": 7,
+          "v": -4,
+          "ease": "inOutSine"
+        },
+        {
+          "b": 8,
+          "v": -22,
+          "ease": "inOutSine"
+        }
+      ]
+    },
+    {
+      "axis": "pitch",
+      "type": "pulse",
+      "amp_deg": 2.4,
+      "attack_beats": 0.14,
+      "decay_beats": 0.35,
+      "pattern": [
+        0.7,
+        0.4,
+        0.7,
+        0.4
+      ],
+      "offset_deg": 0
+    }
+  ]
+}

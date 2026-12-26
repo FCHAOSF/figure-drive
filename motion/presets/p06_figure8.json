@@ -1,0 +1,17 @@
+{
+  "id": "p06_figure8",
+  "name": "横 8 字",
+  "name_en": "Figure Eight",
+  "category": "groove",
+  "figures": ["fig_1_12", "fig_1_10"],
+  "bars": 2,
+  "beats_per_bar": 4,
+  "energy": 0.55,
+  "figure_pose": "dance_b",
+  "intent": "两轴正弦成 1:2 频率 + 90° 相位差，末端轨迹是横放的 8 字。两轴协同最好看的一条。",
+  "audition_note": "若 8 字变成斜椭圆，说明两轴增益不匹配；1/10 的 yaw 0.9 / pitch 0.78 就是为此配的。",
+  "channels": [
+    { "axis": "yaw", "type": "sine", "amp_deg": 16, "period_beats": 8, "phase_beats": 0, "offset_deg": 0 },
+    { "axis": "pitch", "type": "sine", "amp_deg": 6, "period_beats": 4, "phase_beats": -2, "offset_deg": 0 }
+  ]
+}

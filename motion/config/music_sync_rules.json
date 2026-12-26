@@ -1,0 +1,92 @@
+{
+  "$schema_note": "节拍到两轴动作的映射规则。规则本身不含曲目信息，只定义『节拍结构 -> 两轴语义』的换算，曲目编排见 choreography/。",
+  "version": "05.1",
+  "beat_grid": {
+    "meter": 4,
+    "beats_per_bar": 4,
+    "unit": "beat",
+    "downbeat_index": 0,
+    "backbeat_beats": [1, 3],
+    "note": "所有预设的关键帧时间以『拍』为单位，与 BPM 解耦；BPM 只影响回放速度，改变风格不改动作形状"
+  },
+  "role_split": {
+    "yaw": {
+      "musical_role": "乐句轴 / 旋律与和声的左右游走",
+      "period_unit": "bar",
+      "allowed_periods_bars": [1, 2, 4, 8],
+      "response_to_onset": 0.15,
+      "response_note": "只吃 15% 的冲击能量，避免高频抖动；水平旋转惯量小但齿轮间隙 0.8° 会放大抖动观感"
+    },
+    "pitch": {
+      "musical_role": "脉冲轴 / 鼓点冲击与重心起伏",
+      "period_unit": "beat",
+      "allowed_periods_beats": [0.5, 1, 2, 4],
+      "response_to_onset": 1.0,
+      "response_note": "全量响应 onset；俯仰是唯一能表达『打击』的轴"
+    }
+  },
+  "onset_envelope": {
+    "attack_s": 0.04,
+    "release_s": 0.18,
+    "smoothing": "one_pole",
+    "signal": "spectral_flux_low_band",
+    "low_band_hz": [40, 250],
+    "note": "低频频带 flux 对应底鼓，是 pitch 轴的主驱动量；高频 flux 只用于给 yaw 加轻微 accent"
+  },
+  "accent_rules": [
+    {
+      "id": "downbeat_lift",
+      "when": "beat_in_bar == 0",
+      "target": "pitch",
+      "op": "add_offset_deg",
+      "value_deg": 3.0,
+      "attack_beats": 0.12,
+      "release_beats": 1.4,
+      "note": "每小节第一拍俯仰多压 3°，做出『踏下去』的落点"
+    },
+    {
+      "id": "backbeat_pop",
+      "when": "beat_in_bar in [1,3]",
+      "target": "pitch",
+      "op": "add_offset_deg",
+      "value_deg": -1.2,
+      "attack_beats": 0.1,
+      "release_beats": 0.7,
+      "note": "二四拍反打，与底鼓形成对立，制造摇摆感"
+    },
+    {
+      "id": "bar_breath",
+      "when": "every_bar",
+      "target": "yaw",
+      "op": "add_offset_deg",
+      "value_deg": 0.8,
+      "attack_beats": 0.3,
+      "release_beats": 3.2,
+      "note": "小节级的呼吸偏移，让 yaw 不停在同一绝对角度"
+    }
+  ],
+  "energy_scaling": {
+    "reference_bpm": 112,
+    "rules": [
+      { "when": "bpm < 96", "gain_vel": 0.85, "gain_amp": 1.1, "note": "慢曲靠幅度撑场面" },
+      { "when": "96 <= bpm <= 124", "gain_vel": 1.0, "gain_amp": 1.0 },
+      { "when": "bpm > 124", "gain_amp": 0.8, "gain_vel": 1.15, "note": "快曲先削幅度再提速，防超限速" }
+    ]
+  },
+  "safety_rules": {
+    "policy": "整段等比缩放（global_gain），不做逐点裁剪",
+    "reason": "逐点裁剪会改变轨迹形状并引入加速度尖峰，等比缩放只损失幅度、保留节奏与形状",
+    "checks": ["角度 <= profile.limits", "|vel| <= axis.max_vel", "|acc| <= axis.max_acc"],
+    "max_iterations": 3
+  },
+  "figure_adaptation": {
+    "yaw": "gain.yaw 直接乘幅度（转动惯量 ∝ r^2，且 r 很小，故 1/10 只压 10%）",
+    "pitch": "gain.pitch 乘幅度（重心高 -> 倾角对根部线速度放大），同时用 profile.limits.pitch 硬限",
+    "timing": "时间轴不随尺寸变化，节奏是共用语言"
+  },
+  "transition": {
+    "crossfade_beats": 0.5,
+    "curve": "smootherstep",
+    "note": "预设之间切换用 0.5 拍交叉淡入淡出，避免位置突跳；固件需支持双表混合"
+  }
+}

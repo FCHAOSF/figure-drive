@@ -1,0 +1,17 @@
+{
+  "id": "p14_windmill",
+  "name": "大回环",
+  "name_en": "Windmill",
+  "category": "groove",
+  "figures": ["fig_1_12"],
+  "bars": 4,
+  "beats_per_bar": 4,
+  "energy": 0.7,
+  "figure_pose": "dance_a",
+  "intent": "16 拍一个整圆：yaw 35° 与 pitch 9° 同频、相位差 1/4 周期，末端画出一个锥面圆。",
+  "audition_note": "只在 1/12 上开放。1/10 的 pitch 限位会把这个圆压成扁椭圆，视觉上不再是圆，故本预设不登记 1/10。",
+  "channels": [
+    { "axis": "yaw", "type": "sine", "amp_deg": 35, "period_beats": 16, "phase_beats": 0, "offset_deg": 0 },
+    { "axis": "pitch", "type": "sine", "amp_deg": 9, "period_beats": 16, "phase_beats": -4, "offset_deg": -1.5 }
+  ]
+}

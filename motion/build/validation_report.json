@@ -1,0 +1,2244 @@
+{
+ "bpm": 112.0,
+ "warnings": [],
+ "items": [
+  {
+   "key": "p01_idle_breath@fig_1_12",
+   "category": "idle",
+   "bars": 2,
+   "yaw": {
+    "max_vel_deg_s": 3.7,
+    "vel_limit": 200.0,
+    "max_acc_deg_s2": 5.4,
+    "acc_limit": 2600.0,
+    "vel_margin": 54.57,
+    "acc_margin": 483.86,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 2463.6,
+    "min": -2.5,
+    "max": 2.5,
+    "limit": [
+     -75,
+     75
+    ]
+   },
+   "pitch": {
+    "max_vel_deg_s": 1.8,
+    "vel_limit": 220.0,
+    "max_acc_deg_s2": 2.6,
+    "acc_limit": 2800.0,
+    "vel_margin": 125.05,
+    "acc_margin": 1085.59,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 3690.2,
+    "min": -0.8,
+    "max": 1.6,
+    "limit": [
+     -15.0,
+     20
+    ]
+   },
+   "fit_gain": {
+    "yaw": 1.0,
+    "pitch": 1.0
+   },
+   "angles": {
+    "yaw": {
+     "min": -2.5,
+     "max": 2.5,
+     "limit": [
+      -75,
+      75
+     ]
+    },
+    "pitch": {
+     "min": -0.8,
+     "max": 1.6,
+     "limit": [
+      -15.0,
+      20
+     ]
+    }
+   },
+   "torque_pitch_margin": 44.31,
+   "torque_pitch_ok": true
+  },
+  {
+   "key": "p01_idle_breath@fig_1_10",
+   "category": "idle",
+   "bars": 2,
+   "yaw": {
+    "max_vel_deg_s": 3.3,
+    "vel_limit": 200.0,
+    "max_acc_deg_s2": 4.8,
+    "acc_limit": 2600.0,
+    "vel_margin": 60.63,
+    "acc_margin": 537.62,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 2596.9,
+    "min": -2.25,
+    "max": 2.25,
+    "limit": [
+     -75,
+     75
+    ]
+   },
+   "pitch": {
+    "max_vel_deg_s": 1.4,
+    "vel_limit": 220.0,
+    "max_acc_deg_s2": 2.0,
+    "acc_limit": 2800.0,
+    "vel_margin": 160.32,
+    "acc_margin": 1391.78,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 4178.3,
+    "min": -0.624,
+    "max": 1.248,
+    "limit": [
+     -15,
+     15
+    ]
+   },
+   "fit_gain": {
+    "yaw": 1.0,
+    "pitch": 1.0
+   },
+   "angles": {
+    "yaw": {
+     "min": -2.25,
+     "max": 2.25,
+     "limit": [
+      -75,
+      75
+     ]
+    },
+    "pitch": {
+     "min": -0.624,
+     "max": 1.248,
+     "limit": [
+      -15,
+      15
+     ]
+    }
+   },
+   "torque_pitch_margin": 33.91,
+   "torque_pitch_ok": true
+  },
+  {
+   "key": "p01_idle_breath@fig_generic",
+   "category": "idle",
+   "bars": 2,
+   "yaw": {
+    "max_vel_deg_s": 3.5,
+    "vel_limit": 200.0,
+    "max_acc_deg_s2": 5.1,
+    "acc_limit": 2600.0,
+    "vel_margin": 57.44,
+    "acc_margin": 509.33,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 2527.6,
+    "min": -2.375,
+    "max": 2.375,
+    "limit": [
+     -75,
+     75
+    ]
+   },
+   "pitch": {
+    "max_vel_deg_s": 1.5,
+    "vel_limit": 220.0,
+    "max_acc_deg_s2": 2.3,
+    "acc_limit": 2800.0,
+    "vel_margin": 142.1,
+    "acc_margin": 1233.62,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 3933.8,
+    "min": -0.704,
+    "max": 1.408,
+    "limit": [
+     -15.0,
+     16
+    ]
+   },
+   "fit_gain": {
+    "yaw": 1.0,
+    "pitch": 1.0
+   },
+   "angles": {
+    "yaw": {
+     "min": -2.375,
+     "max": 2.375,
+     "limit": [
+      -75,
+      75
+     ]
+    },
+    "pitch": {
+     "min": -0.704,
+     "max": 1.408,
+     "limit": [
+      -15.0,
+      16
+     ]
+    }
+   },
+   "torque_pitch_margin": 39.44,
+   "torque_pitch_ok": true
+  },
+  {
+   "key": "p02_sway_1bar@fig_1_12",
+   "category": "groove",
+   "bars": 1,
+   "yaw": {
+    "max_vel_deg_s": 35.2,
+    "vel_limit": 200.0,
+    "max_acc_deg_s2": 103.2,
+    "acc_limit": 2600.0,
+    "vel_margin": 5.68,
+    "acc_margin": 25.2,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 562.3,
+    "min": -12.0,
+    "max": 12.0,
+    "limit": [
+     -75,
+     75
+    ]
+   },
+   "pitch": {
+    "max_vel_deg_s": 5.9,
+    "vel_limit": 220.0,
+    "max_acc_deg_s2": 17.2,
+    "acc_limit": 2800.0,
+    "vel_margin": 37.52,
+    "acc_margin": 162.84,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 1429.2,
+    "min": -2.0,
+    "max": 2.0,
+    "limit": [
+     -15.0,
+     20
+    ]
+   },
+   "fit_gain": {
+    "yaw": 1.0,
+    "pitch": 1.0
+   },
+   "angles": {
+    "yaw": {
+     "min": -12.0,
+     "max": 12.0,
+     "limit": [
+      -75,
+      75
+     ]
+    },
+    "pitch": {
+     "min": -2.0,
+     "max": 2.0,
+     "limit": [
+      -15.0,
+      20
+     ]
+    }
+   },
+   "torque_pitch_margin": 42.73,
+   "torque_pitch_ok": true
+  },
+  {
+   "key": "p02_sway_1bar@fig_1_10",
+   "category": "groove",
+   "bars": 1,
+   "yaw": {
+    "max_vel_deg_s": 31.7,
+    "vel_limit": 200.0,
+    "max_acc_deg_s2": 92.9,
+    "acc_limit": 2600.0,
+    "vel_margin": 6.32,
+    "acc_margin": 28.0,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 592.7,
+    "min": -10.8,
+    "max": 10.8,
+    "limit": [
+     -75,
+     75
+    ]
+   },
+   "pitch": {
+    "max_vel_deg_s": 4.6,
+    "vel_limit": 220.0,
+    "max_acc_deg_s2": 13.4,
+    "acc_limit": 2800.0,
+    "vel_margin": 48.1,
+    "acc_margin": 208.77,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 1618.3,
+    "min": -1.56,
+    "max": 1.56,
+    "limit": [
+     -15,
+     15
+    ]
+   },
+   "fit_gain": {
+    "yaw": 1.0,
+    "pitch": 1.0
+   },
+   "angles": {
+    "yaw": {
+     "min": -10.8,
+     "max": 10.8,
+     "limit": [
+      -75,
+      75
+     ]
+    },
+    "pitch": {
+     "min": -1.56,
+     "max": 1.56,
+     "limit": [
+      -15,
+      15
+     ]
+    }
+   },
+   "torque_pitch_margin": 32.01,
+   "torque_pitch_ok": true
+  },
+  {
+   "key": "p02_sway_1bar@fig_generic",
+   "category": "groove",
+   "bars": 1,
+   "yaw": {
+    "max_vel_deg_s": 33.4,
+    "vel_limit": 200.0,
+    "max_acc_deg_s2": 98.0,
+    "acc_limit": 2600.0,
+    "vel_margin": 5.98,
+    "acc_margin": 26.53,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 576.9,
+    "min": -11.4,
+    "max": 11.4,
+    "limit": [
+     -75,
+     75
+    ]
+   },
+   "pitch": {
+    "max_vel_deg_s": 5.2,
+    "vel_limit": 220.0,
+    "max_acc_deg_s2": 15.1,
+    "acc_limit": 2800.0,
+    "vel_margin": 42.63,
+    "acc_margin": 185.05,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 1523.6,
+    "min": -1.76,
+    "max": 1.76,
+    "limit": [
+     -15.0,
+     16
+    ]
+   },
+   "fit_gain": {
+    "yaw": 1.0,
+    "pitch": 1.0
+   },
+   "angles": {
+    "yaw": {
+     "min": -11.4,
+     "max": 11.4,
+     "limit": [
+      -75,
+      75
+     ]
+    },
+    "pitch": {
+     "min": -1.76,
+     "max": 1.76,
+     "limit": [
+      -15.0,
+      16
+     ]
+    }
+   },
+   "torque_pitch_margin": 37.61,
+   "torque_pitch_ok": true
+  },
+  {
+   "key": "p03_sway_2bar@fig_1_12",
+   "category": "groove",
+   "bars": 2,
+   "yaw": {
+    "max_vel_deg_s": 29.3,
+    "vel_limit": 200.0,
+    "max_acc_deg_s2": 43.0,
+    "acc_limit": 2600.0,
+    "vel_margin": 6.82,
+    "acc_margin": 60.48,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 763.9,
+    "min": -20.0,
+    "max": 20.0,
+    "limit": [
+     -75,
+     75
+    ]
+   },
+   "pitch": {
+    "max_vel_deg_s": 46.1,
+    "vel_limit": 220.0,
+    "max_acc_deg_s2": 1780.3,
+    "acc_limit": 2800.0,
+    "vel_margin": 4.77,
+    "acc_margin": 1.57,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 140.5,
+    "pulse_attack_beats": 0.12,
+    "suggested_attack_beats": 0.115,
+    "attack_feasible": true,
+    "min": -0.985,
+    "max": 1.882,
+    "limit": [
+     -15.0,
+     20
+    ]
+   },
+   "fit_gain": {
+    "yaw": 1.0,
+    "pitch": 1.0
+   },
+   "angles": {
+    "yaw": {
+     "min": -20.0,
+     "max": 20.0,
+     "limit": [
+      -75,
+      75
+     ]
+    },
+    "pitch": {
+     "min": -0.985,
+     "max": 1.882,
+     "limit": [
+      -15.0,
+      20
+     ]
+    }
+   },
+   "torque_pitch_margin": 43.19,
+   "torque_pitch_ok": true
+  },
+  {
+   "key": "p03_sway_2bar@fig_1_10",
+   "category": "groove",
+   "bars": 2,
+   "yaw": {
+    "max_vel_deg_s": 26.4,
+    "vel_limit": 200.0,
+    "max_acc_deg_s2": 38.7,
+    "acc_limit": 2600.0,
+    "vel_margin": 7.58,
+    "acc_margin": 67.2,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 848.8,
+    "min": -18.0,
+    "max": 18.0,
+    "limit": [
+     -75,
+     75
+    ]
+   },
+   "pitch": {
+    "max_vel_deg_s": 36.0,
+    "vel_limit": 220.0,
+    "max_acc_deg_s2": 1388.7,
+    "acc_limit": 2800.0,
+    "vel_margin": 6.11,
+    "acc_margin": 2.02,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 159.0,
+    "pulse_attack_beats": 0.12,
+    "suggested_attack_beats": 0.099,
+    "attack_feasible": true,
+    "min": -0.768,
+    "max": 1.468,
+    "limit": [
+     -15,
+     15
+    ]
+   },
+   "fit_gain": {
+    "yaw": 1.0,
+    "pitch": 1.0
+   },
+   "angles": {
+    "yaw": {
+     "min": -18.0,
+     "max": 18.0,
+     "limit": [
+      -75,
+      75
+     ]
+    },
+    "pitch": {
+     "min": -0.768,
+     "max": 1.468,
+     "limit": [
+      -15,
+      15
+     ]
+    }
+   },
+   "torque_pitch_margin": 32.55,
+   "torque_pitch_ok": true
+  },
+  {
+   "key": "p04_nod_beat@fig_1_12",
+   "category": "groove",
+   "bars": 1,
+   "yaw": {
+    "max_vel_deg_s": 14.7,
+    "vel_limit": 200.0,
+    "max_acc_deg_s2": 43.0,
+    "acc_limit": 2600.0,
+    "vel_margin": 13.64,
+    "acc_margin": 60.48,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 871.0,
+    "min": -5.0,
+    "max": 5.0,
+    "limit": [
+     -75,
+     75
+    ]
+   },
+   "pitch": {
+    "max_vel_deg_s": 83.4,
+    "vel_limit": 220.0,
+    "max_acc_deg_s2": 2118.7,
+    "acc_limit": 2800.0,
+    "vel_margin": 2.64,
+    "acc_margin": 1.32,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 128.8,
+    "pulse_attack_beats": 0.38,
+    "suggested_attack_beats": 0.376,
+    "attack_feasible": true,
+    "min": 0.0,
+    "max": 7.0,
+    "limit": [
+     -15.0,
+     20
+    ]
+   },
+   "fit_gain": {
+    "yaw": 1.0,
+    "pitch": 1.0
+   },
+   "angles": {
+    "yaw": {
+     "min": -5.0,
+     "max": 5.0,
+     "limit": [
+      -75,
+      75
+     ]
+    },
+    "pitch": {
+     "min": 0.0,
+     "max": 7.0,
+     "limit": [
+      -15.0,
+      20
+     ]
+    }
+   },
+   "torque_pitch_margin": 29.61,
+   "torque_pitch_ok": true
+  },
+  {
+   "key": "p04_nod_beat@fig_1_10",
+   "category": "groove",
+   "bars": 1,
+   "yaw": {
+    "max_vel_deg_s": 13.2,
+    "vel_limit": 200.0,
+    "max_acc_deg_s2": 38.7,
+    "acc_limit": 2600.0,
+    "vel_margin": 15.16,
+    "acc_margin": 67.2,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 918.2,
+    "min": -4.5,
+    "max": 4.5,
+    "limit": [
+     -75,
+     75
+    ]
+   },
+   "pitch": {
+    "max_vel_deg_s": 65.1,
+    "vel_limit": 220.0,
+    "max_acc_deg_s2": 1652.6,
+    "acc_limit": 2800.0,
+    "vel_margin": 3.38,
+    "acc_margin": 1.69,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 145.8,
+    "pulse_attack_beats": 0.38,
+    "suggested_attack_beats": 0.242,
+    "attack_feasible": true,
+    "min": 0.0,
+    "max": 5.46,
+    "limit": [
+     -15,
+     15
+    ]
+   },
+   "fit_gain": {
+    "yaw": 1.0,
+    "pitch": 1.0
+   },
+   "angles": {
+    "yaw": {
+     "min": -4.5,
+     "max": 4.5,
+     "limit": [
+      -75,
+      75
+     ]
+    },
+    "pitch": {
+     "min": 0.0,
+     "max": 5.46,
+     "limit": [
+      -15,
+      15
+     ]
+    }
+   },
+   "torque_pitch_margin": 18.85,
+   "torque_pitch_ok": true
+  },
+  {
+   "key": "p04_nod_beat@fig_generic",
+   "category": "groove",
+   "bars": 1,
+   "yaw": {
+    "max_vel_deg_s": 13.9,
+    "vel_limit": 200.0,
+    "max_acc_deg_s2": 40.8,
+    "acc_limit": 2600.0,
+    "vel_margin": 14.36,
+    "acc_margin": 63.67,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 893.7,
+    "min": -4.75,
+    "max": 4.75,
+    "limit": [
+     -75,
+     75
+    ]
+   },
+   "pitch": {
+    "max_vel_deg_s": 73.4,
+    "vel_limit": 220.0,
+    "max_acc_deg_s2": 1864.5,
+    "acc_limit": 2800.0,
+    "vel_margin": 3.0,
+    "acc_margin": 1.5,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 137.3,
+    "pulse_attack_beats": 0.38,
+    "suggested_attack_beats": 0.29,
+    "attack_feasible": true,
+    "min": 0.0,
+    "max": 6.16,
+    "limit": [
+     -15.0,
+     16
+    ]
+   },
+   "fit_gain": {
+    "yaw": 1.0,
+    "pitch": 1.0
+   },
+   "angles": {
+    "yaw": {
+     "min": -4.75,
+     "max": 4.75,
+     "limit": [
+      -75,
+      75
+     ]
+    },
+    "pitch": {
+     "min": 0.0,
+     "max": 6.16,
+     "limit": [
+      -15.0,
+      16
+     ]
+    }
+   },
+   "torque_pitch_margin": 23.81,
+   "torque_pitch_ok": true
+  },
+  {
+   "key": "p05_bounce_2bar@fig_1_12",
+   "category": "groove",
+   "bars": 2,
+   "yaw": {
+    "max_vel_deg_s": 11.7,
+    "vel_limit": 200.0,
+    "max_acc_deg_s2": 17.2,
+    "acc_limit": 2600.0,
+    "vel_margin": 17.05,
+    "acc_margin": 151.21,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 1377.2,
+    "min": -8.0,
+    "max": 8.0,
+    "limit": [
+     -75,
+     75
+    ]
+   },
+   "pitch": {
+    "max_vel_deg_s": 94.5,
+    "vel_limit": 220.0,
+    "max_acc_deg_s2": 2115.6,
+    "acc_limit": 2800.0,
+    "vel_margin": 2.33,
+    "acc_margin": 1.32,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 128.8,
+    "pulse_attack_beats": 0.42,
+    "suggested_attack_beats": 0.413,
+    "attack_feasible": true,
+    "min": -4.95,
+    "max": 9.0,
+    "limit": [
+     -15.0,
+     20
+    ]
+   },
+   "fit_gain": {
+    "yaw": 1.0,
+    "pitch": 1.0
+   },
+   "angles": {
+    "yaw": {
+     "min": -8.0,
+     "max": 8.0,
+     "limit": [
+      -75,
+      75
+     ]
+    },
+    "pitch": {
+     "min": -4.95,
+     "max": 9.0,
+     "limit": [
+      -15.0,
+      20
+     ]
+    }
+   },
+   "torque_pitch_margin": 26.39,
+   "torque_pitch_ok": true
+  },
+  {
+   "key": "p05_bounce_2bar@fig_1_10",
+   "category": "groove",
+   "bars": 2,
+   "yaw": {
+    "max_vel_deg_s": 10.6,
+    "vel_limit": 200.0,
+    "max_acc_deg_s2": 15.5,
+    "acc_limit": 2600.0,
+    "vel_margin": 18.95,
+    "acc_margin": 168.01,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 1451.7,
+    "min": -7.2,
+    "max": 7.2,
+    "limit": [
+     -75,
+     75
+    ]
+   },
+   "pitch": {
+    "max_vel_deg_s": 53.1,
+    "vel_limit": 220.0,
+    "max_acc_deg_s2": 1188.1,
+    "acc_limit": 2800.0,
+    "vel_margin": 4.15,
+    "acc_margin": 2.36,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 171.9,
+    "pulse_attack_beats": 0.42,
+    "suggested_attack_beats": 0.188,
+    "attack_feasible": true,
+    "min": -2.78,
+    "max": 5.054,
+    "limit": [
+     -15,
+     15
+    ]
+   },
+   "fit_gain": {
+    "yaw": 1.0,
+    "pitch": 1.0
+   },
+   "angles": {
+    "yaw": {
+     "min": -7.2,
+     "max": 7.2,
+     "limit": [
+      -75,
+      75
+     ]
+    },
+    "pitch": {
+     "min": -2.78,
+     "max": 5.054,
+     "limit": [
+      -15,
+      15
+     ]
+    }
+   },
+   "torque_pitch_margin": 19.69,
+   "torque_pitch_ok": true
+  },
+  {
+   "key": "p06_figure8@fig_1_12",
+   "category": "groove",
+   "bars": 2,
+   "yaw": {
+    "max_vel_deg_s": 23.5,
+    "vel_limit": 200.0,
+    "max_acc_deg_s2": 34.4,
+    "acc_limit": 2600.0,
+    "vel_margin": 8.53,
+    "acc_margin": 75.6,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 954.9,
+    "min": -16.0,
+    "max": 16.0,
+    "limit": [
+     -75,
+     75
+    ]
+   },
+   "pitch": {
+    "max_vel_deg_s": 17.6,
+    "vel_limit": 220.0,
+    "max_acc_deg_s2": 51.6,
+    "acc_limit": 2800.0,
+    "vel_margin": 12.51,
+    "acc_margin": 54.28,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 825.2,
+    "min": -6.0,
+    "max": 6.0,
+    "limit": [
+     -15.0,
+     20
+    ]
+   },
+   "fit_gain": {
+    "yaw": 1.0,
+    "pitch": 1.0
+   },
+   "angles": {
+    "yaw": {
+     "min": -16.0,
+     "max": 16.0,
+     "limit": [
+      -75,
+      75
+     ]
+    },
+    "pitch": {
+     "min": -6.0,
+     "max": 6.0,
+     "limit": [
+      -15.0,
+      20
+     ]
+    }
+   },
+   "torque_pitch_margin": 31.54,
+   "torque_pitch_ok": true
+  },
+  {
+   "key": "p06_figure8@fig_1_10",
+   "category": "groove",
+   "bars": 2,
+   "yaw": {
+    "max_vel_deg_s": 21.1,
+    "vel_limit": 200.0,
+    "max_acc_deg_s2": 31.0,
+    "acc_limit": 2600.0,
+    "vel_margin": 9.47,
+    "acc_margin": 84.0,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 1026.5,
+    "min": -14.4,
+    "max": 14.4,
+    "limit": [
+     -75,
+     75
+    ]
+   },
+   "pitch": {
+    "max_vel_deg_s": 13.7,
+    "vel_limit": 220.0,
+    "max_acc_deg_s2": 40.2,
+    "acc_limit": 2800.0,
+    "vel_margin": 16.03,
+    "acc_margin": 69.59,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 934.3,
+    "min": -4.68,
+    "max": 4.68,
+    "limit": [
+     -15,
+     15
+    ]
+   },
+   "fit_gain": {
+    "yaw": 1.0,
+    "pitch": 1.0
+   },
+   "angles": {
+    "yaw": {
+     "min": -14.4,
+     "max": 14.4,
+     "limit": [
+      -75,
+      75
+     ]
+    },
+    "pitch": {
+     "min": -4.68,
+     "max": 4.68,
+     "limit": [
+      -15,
+      15
+     ]
+    }
+   },
+   "torque_pitch_margin": 20.53,
+   "torque_pitch_ok": true
+  },
+  {
+   "key": "p07_twist_step@fig_1_12",
+   "category": "groove",
+   "bars": 2,
+   "yaw": {
+    "max_vel_deg_s": 76.2,
+    "vel_limit": 200.0,
+    "max_acc_deg_s2": 446.9,
+    "acc_limit": 2600.0,
+    "vel_margin": 2.62,
+    "acc_margin": 5.82,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 270.1,
+    "min": -22.0,
+    "max": 18.0,
+    "limit": [
+     -75,
+     75
+    ]
+   },
+   "pitch": {
+    "max_vel_deg_s": 26.2,
+    "vel_limit": 220.0,
+    "max_acc_deg_s2": 937.9,
+    "acc_limit": 2800.0,
+    "vel_margin": 8.39,
+    "acc_margin": 2.99,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 193.5,
+    "pulse_attack_beats": 0.14,
+    "suggested_attack_beats": 0.103,
+    "attack_feasible": true,
+    "min": 0.0,
+    "max": 1.68,
+    "limit": [
+     -15.0,
+     20
+    ]
+   },
+   "fit_gain": {
+    "yaw": 1.0,
+    "pitch": 1.0
+   },
+   "angles": {
+    "yaw": {
+     "min": -22.0,
+     "max": 18.0,
+     "limit": [
+      -75,
+      75
+     ]
+    },
+    "pitch": {
+     "min": 0.0,
+     "max": 1.68,
+     "limit": [
+      -15.0,
+      20
+     ]
+    }
+   },
+   "torque_pitch_margin": 43.99,
+   "torque_pitch_ok": true
+  },
+  {
+   "key": "p07_twist_step@fig_1_10",
+   "category": "groove",
+   "bars": 2,
+   "yaw": {
+    "max_vel_deg_s": 68.6,
+    "vel_limit": 200.0,
+    "max_acc_deg_s2": 402.2,
+    "acc_limit": 2600.0,
+    "vel_margin": 2.91,
+    "acc_margin": 6.46,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 284.8,
+    "min": -19.8,
+    "max": 16.2,
+    "limit": [
+     -75,
+     75
+    ]
+   },
+   "pitch": {
+    "max_vel_deg_s": 20.4,
+    "vel_limit": 220.0,
+    "max_acc_deg_s2": 731.6,
+    "acc_limit": 2800.0,
+    "vel_margin": 10.76,
+    "acc_margin": 3.83,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 219.1,
+    "pulse_attack_beats": 0.14,
+    "suggested_attack_beats": 0.088,
+    "attack_feasible": true,
+    "min": 0.0,
+    "max": 1.31,
+    "limit": [
+     -15,
+     15
+    ]
+   },
+   "fit_gain": {
+    "yaw": 1.0,
+    "pitch": 1.0
+   },
+   "angles": {
+    "yaw": {
+     "min": -19.8,
+     "max": 16.2,
+     "limit": [
+      -75,
+      75
+     ]
+    },
+    "pitch": {
+     "min": 0.0,
+     "max": 1.31,
+     "limit": [
+      -15,
+      15
+     ]
+    }
+   },
+   "torque_pitch_margin": 33.51,
+   "torque_pitch_ok": true
+  },
+  {
+   "key": "p08_rise_fall@fig_1_12",
+   "category": "groove",
+   "bars": 4,
+   "yaw": {
+    "max_vel_deg_s": 14.7,
+    "vel_limit": 200.0,
+    "max_acc_deg_s2": 21.5,
+    "acc_limit": 2600.0,
+    "vel_margin": 13.64,
+    "acc_margin": 120.97,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 1231.8,
+    "min": -10.0,
+    "max": 10.0,
+    "limit": [
+     -75,
+     75
+    ]
+   },
+   "pitch": {
+    "max_vel_deg_s": 5.1,
+    "vel_limit": 220.0,
+    "max_acc_deg_s2": 3.8,
+    "acc_limit": 2800.0,
+    "vel_margin": 42.87,
+    "acc_margin": 744.4,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 3055.8,
+    "min": -8.0,
+    "max": 6.0,
+    "limit": [
+     -15.0,
+     20
+    ]
+   },
+   "fit_gain": {
+    "yaw": 1.0,
+    "pitch": 1.0
+   },
+   "angles": {
+    "yaw": {
+     "min": -10.0,
+     "max": 10.0,
+     "limit": [
+      -75,
+      75
+     ]
+    },
+    "pitch": {
+     "min": -8.0,
+     "max": 6.0,
+     "limit": [
+      -15.0,
+      20
+     ]
+    }
+   },
+   "torque_pitch_margin": 27.9,
+   "torque_pitch_ok": true
+  },
+  {
+   "key": "p08_rise_fall@fig_1_10",
+   "category": "groove",
+   "bars": 4,
+   "yaw": {
+    "max_vel_deg_s": 13.2,
+    "vel_limit": 200.0,
+    "max_acc_deg_s2": 19.3,
+    "acc_limit": 2600.0,
+    "vel_margin": 15.16,
+    "acc_margin": 134.41,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 1298.5,
+    "min": -9.0,
+    "max": 9.0,
+    "limit": [
+     -75,
+     75
+    ]
+   },
+   "pitch": {
+    "max_vel_deg_s": 4.0,
+    "vel_limit": 220.0,
+    "max_acc_deg_s2": 2.9,
+    "acc_limit": 2800.0,
+    "vel_margin": 54.97,
+    "acc_margin": 954.36,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 3460.0,
+    "min": -6.24,
+    "max": 4.68,
+    "limit": [
+     -15,
+     15
+    ]
+   },
+   "fit_gain": {
+    "yaw": 1.0,
+    "pitch": 1.0
+   },
+   "angles": {
+    "yaw": {
+     "min": -9.0,
+     "max": 9.0,
+     "limit": [
+      -75,
+      75
+     ]
+    },
+    "pitch": {
+     "min": -6.24,
+     "max": 4.68,
+     "limit": [
+      -15,
+      15
+     ]
+    }
+   },
+   "torque_pitch_margin": 17.42,
+   "torque_pitch_ok": true
+  },
+  {
+   "key": "p08_rise_fall@fig_generic",
+   "category": "groove",
+   "bars": 4,
+   "yaw": {
+    "max_vel_deg_s": 13.9,
+    "vel_limit": 200.0,
+    "max_acc_deg_s2": 20.4,
+    "acc_limit": 2600.0,
+    "vel_margin": 14.36,
+    "acc_margin": 127.33,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 1263.8,
+    "min": -9.5,
+    "max": 9.5,
+    "limit": [
+     -75,
+     75
+    ]
+   },
+   "pitch": {
+    "max_vel_deg_s": 4.5,
+    "vel_limit": 220.0,
+    "max_acc_deg_s2": 3.3,
+    "acc_limit": 2800.0,
+    "vel_margin": 48.72,
+    "acc_margin": 845.91,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 3257.5,
+    "min": -7.04,
+    "max": 5.28,
+    "limit": [
+     -15.0,
+     16
+    ]
+   },
+   "fit_gain": {
+    "yaw": 1.0,
+    "pitch": 1.0
+   },
+   "angles": {
+    "yaw": {
+     "min": -9.5,
+     "max": 9.5,
+     "limit": [
+      -75,
+      75
+     ]
+    },
+    "pitch": {
+     "min": -7.04,
+     "max": 5.28,
+     "limit": [
+      -15.0,
+      16
+     ]
+    }
+   },
+   "torque_pitch_margin": 22.19,
+   "torque_pitch_ok": true
+  },
+  {
+   "key": "p09_pose_present@fig_1_12",
+   "category": "pose",
+   "bars": 2,
+   "yaw": {
+    "max_vel_deg_s": 155.6,
+    "vel_limit": 200.0,
+    "max_acc_deg_s2": 1152.5,
+    "acc_limit": 2600.0,
+    "vel_margin": 1.29,
+    "acc_margin": 2.26,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 144.0,
+    "min": -28.0,
+    "max": 0.0,
+    "limit": [
+     -75,
+     75
+    ]
+   },
+   "pitch": {
+    "max_vel_deg_s": 33.3,
+    "vel_limit": 220.0,
+    "max_acc_deg_s2": 247.0,
+    "acc_limit": 2800.0,
+    "vel_margin": 6.6,
+    "acc_margin": 11.34,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 377.1,
+    "min": 0.0,
+    "max": 6.0,
+    "limit": [
+     -15.0,
+     20
+    ]
+   },
+   "fit_gain": {
+    "yaw": 1.0,
+    "pitch": 1.0
+   },
+   "angles": {
+    "yaw": {
+     "min": -28.0,
+     "max": 0.0,
+     "limit": [
+      -75,
+      75
+     ]
+    },
+    "pitch": {
+     "min": 0.0,
+     "max": 6.0,
+     "limit": [
+      -15.0,
+      20
+     ]
+    }
+   },
+   "torque_pitch_margin": 31.54,
+   "torque_pitch_ok": true
+  },
+  {
+   "key": "p09_pose_present@fig_1_10",
+   "category": "pose",
+   "bars": 2,
+   "yaw": {
+    "max_vel_deg_s": 140.0,
+    "vel_limit": 200.0,
+    "max_acc_deg_s2": 1037.2,
+    "acc_limit": 2600.0,
+    "vel_margin": 1.43,
+    "acc_margin": 2.51,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 160.0,
+    "min": -25.2,
+    "max": 0.0,
+    "limit": [
+     -75,
+     75
+    ]
+   },
+   "pitch": {
+    "max_vel_deg_s": 26.0,
+    "vel_limit": 220.0,
+    "max_acc_deg_s2": 192.6,
+    "acc_limit": 2800.0,
+    "vel_margin": 8.46,
+    "acc_margin": 14.54,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 427.0,
+    "min": 0.0,
+    "max": 4.68,
+    "limit": [
+     -15,
+     15
+    ]
+   },
+   "fit_gain": {
+    "yaw": 1.0,
+    "pitch": 1.0
+   },
+   "angles": {
+    "yaw": {
+     "min": -25.2,
+     "max": 0.0,
+     "limit": [
+      -75,
+      75
+     ]
+    },
+    "pitch": {
+     "min": 0.0,
+     "max": 4.68,
+     "limit": [
+      -15,
+      15
+     ]
+    }
+   },
+   "torque_pitch_margin": 20.53,
+   "torque_pitch_ok": true
+  },
+  {
+   "key": "p10_bow@fig_1_12",
+   "category": "pose",
+   "bars": 2,
+   "yaw": {
+    "max_vel_deg_s": 0.0,
+    "vel_limit": 200.0,
+    "max_acc_deg_s2": 0.0,
+    "acc_limit": 2600.0,
+    "vel_margin": 200000000.0,
+    "acc_margin": 2600000000.0,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 5710901.9,
+    "min": 0.0,
+    "max": 0.0,
+    "limit": [
+     -75,
+     75
+    ]
+   },
+   "pitch": {
+    "max_vel_deg_s": 39.1,
+    "vel_limit": 220.0,
+    "max_acc_deg_s2": 152.8,
+    "acc_limit": 2800.0,
+    "vel_margin": 5.63,
+    "acc_margin": 18.32,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 479.4,
+    "min": 0.0,
+    "max": 20.0,
+    "limit": [
+     -15.0,
+     20
+    ]
+   },
+   "fit_gain": {
+    "pitch": 0.8333,
+    "yaw": 1.0
+   },
+   "angles": {
+    "pitch": {
+     "min": 0.0,
+     "max": 20.0,
+     "limit": [
+      -15.0,
+      20
+     ]
+    },
+    "yaw": {
+     "min": 0.0,
+     "max": 0.0,
+     "limit": [
+      -75,
+      75
+     ]
+    }
+   },
+   "torque_pitch_margin": 16.66,
+   "torque_pitch_ok": true
+  },
+  {
+   "key": "p10_bow@fig_1_10",
+   "category": "pose",
+   "bars": 2,
+   "yaw": {
+    "max_vel_deg_s": 0.0,
+    "vel_limit": 200.0,
+    "max_acc_deg_s2": 0.0,
+    "acc_limit": 2600.0,
+    "vel_margin": 200000000.0,
+    "acc_margin": 2600000000.0,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 5710901.9,
+    "min": 0.0,
+    "max": 0.0,
+    "limit": [
+     -75,
+     75
+    ]
+   },
+   "pitch": {
+    "max_vel_deg_s": 22.7,
+    "vel_limit": 220.0,
+    "max_acc_deg_s2": 88.7,
+    "acc_limit": 2800.0,
+    "vel_margin": 9.7,
+    "acc_margin": 31.57,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 629.3,
+    "min": 0.0,
+    "max": 11.606,
+    "limit": [
+     -15,
+     15
+    ]
+   },
+   "fit_gain": {
+    "pitch": 1.0,
+    "yaw": 1.0
+   },
+   "angles": {
+    "pitch": {
+     "min": 0.0,
+     "max": 11.606,
+     "limit": [
+      -15,
+      15
+     ]
+    },
+    "yaw": {
+     "min": 0.0,
+     "max": 0.0,
+     "limit": [
+      -75,
+      75
+     ]
+    }
+   },
+   "torque_pitch_margin": 11.48,
+   "torque_pitch_ok": true
+  },
+  {
+   "key": "p11_look_up@fig_1_12",
+   "category": "pose",
+   "bars": 2,
+   "yaw": {
+    "max_vel_deg_s": 8.8,
+    "vel_limit": 200.0,
+    "max_acc_deg_s2": 12.9,
+    "acc_limit": 2600.0,
+    "vel_margin": 22.74,
+    "acc_margin": 201.61,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 1590.3,
+    "min": -6.0,
+    "max": 6.0,
+    "limit": [
+     -75,
+     75
+    ]
+   },
+   "pitch": {
+    "max_vel_deg_s": 17.6,
+    "vel_limit": 220.0,
+    "max_acc_deg_s2": 51.6,
+    "acc_limit": 2800.0,
+    "vel_margin": 12.51,
+    "acc_margin": 54.28,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 825.2,
+    "min": -12.0,
+    "max": 0.0,
+    "limit": [
+     -15.0,
+     20
+    ]
+   },
+   "fit_gain": {
+    "pitch": 1.0,
+    "yaw": 1.0
+   },
+   "angles": {
+    "pitch": {
+     "min": -12.0,
+     "max": 0.0,
+     "limit": [
+      -15.0,
+      20
+     ]
+    },
+    "yaw": {
+     "min": -6.0,
+     "max": 6.0,
+     "limit": [
+      -75,
+      75
+     ]
+    }
+   },
+   "torque_pitch_margin": 22.71,
+   "torque_pitch_ok": true
+  },
+  {
+   "key": "p11_look_up@fig_1_10",
+   "category": "pose",
+   "bars": 2,
+   "yaw": {
+    "max_vel_deg_s": 7.9,
+    "vel_limit": 200.0,
+    "max_acc_deg_s2": 11.6,
+    "acc_limit": 2600.0,
+    "vel_margin": 25.26,
+    "acc_margin": 224.01,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 1676.3,
+    "min": -5.4,
+    "max": 5.4,
+    "limit": [
+     -75,
+     75
+    ]
+   },
+   "pitch": {
+    "max_vel_deg_s": 13.7,
+    "vel_limit": 220.0,
+    "max_acc_deg_s2": 40.2,
+    "acc_limit": 2800.0,
+    "vel_margin": 16.03,
+    "acc_margin": 69.59,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 934.3,
+    "min": -9.36,
+    "max": 0.0,
+    "limit": [
+     -15,
+     15
+    ]
+   },
+   "fit_gain": {
+    "pitch": 1.0,
+    "yaw": 1.0
+   },
+   "angles": {
+    "pitch": {
+     "min": -9.36,
+     "max": 0.0,
+     "limit": [
+      -15,
+      15
+     ]
+    },
+    "yaw": {
+     "min": -5.4,
+     "max": 5.4,
+     "limit": [
+      -75,
+      75
+     ]
+    }
+   },
+   "torque_pitch_margin": 13.38,
+   "torque_pitch_ok": true
+  },
+  {
+   "key": "p11_look_up@fig_generic",
+   "category": "pose",
+   "bars": 2,
+   "yaw": {
+    "max_vel_deg_s": 8.4,
+    "vel_limit": 200.0,
+    "max_acc_deg_s2": 12.3,
+    "acc_limit": 2600.0,
+    "vel_margin": 23.93,
+    "acc_margin": 212.22,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 1631.6,
+    "min": -5.7,
+    "max": 5.7,
+    "limit": [
+     -75,
+     75
+    ]
+   },
+   "pitch": {
+    "max_vel_deg_s": 15.5,
+    "vel_limit": 220.0,
+    "max_acc_deg_s2": 45.4,
+    "acc_limit": 2800.0,
+    "vel_margin": 14.21,
+    "acc_margin": 61.69,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 879.7,
+    "min": -10.56,
+    "max": 0.0,
+    "limit": [
+     -15.0,
+     16
+    ]
+   },
+   "fit_gain": {
+    "pitch": 1.0,
+    "yaw": 1.0
+   },
+   "angles": {
+    "pitch": {
+     "min": -10.56,
+     "max": 0.0,
+     "limit": [
+      -15.0,
+      16
+     ]
+    },
+    "yaw": {
+     "min": -5.7,
+     "max": 5.7,
+     "limit": [
+      -75,
+      75
+     ]
+    }
+   },
+   "torque_pitch_margin": 17.46,
+   "torque_pitch_ok": true
+  },
+  {
+   "key": "p12_shimmy@fig_1_12",
+   "category": "groove",
+   "bars": 1,
+   "yaw": {
+    "max_vel_deg_s": 82.1,
+    "vel_limit": 200.0,
+    "max_acc_deg_s2": 481.4,
+    "acc_limit": 2600.0,
+    "vel_margin": 2.44,
+    "acc_margin": 5.4,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 260.3,
+    "min": -14.0,
+    "max": 14.0,
+    "limit": [
+     -75,
+     75
+    ]
+   },
+   "pitch": {
+    "max_vel_deg_s": 17.6,
+    "vel_limit": 220.0,
+    "max_acc_deg_s2": 103.2,
+    "acc_limit": 2800.0,
+    "vel_margin": 12.51,
+    "acc_margin": 27.14,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 583.5,
+    "min": -3.0,
+    "max": 3.0,
+    "limit": [
+     -15.0,
+     20
+    ]
+   },
+   "fit_gain": {
+    "yaw": 1.0,
+    "pitch": 1.0
+   },
+   "angles": {
+    "yaw": {
+     "min": -14.0,
+     "max": 14.0,
+     "limit": [
+      -75,
+      75
+     ]
+    },
+    "pitch": {
+     "min": -3.0,
+     "max": 3.0,
+     "limit": [
+      -15.0,
+      20
+     ]
+    }
+   },
+   "torque_pitch_margin": 39.25,
+   "torque_pitch_ok": true
+  },
+  {
+   "key": "p12_shimmy@fig_1_10",
+   "category": "groove",
+   "bars": 1,
+   "yaw": {
+    "max_vel_deg_s": 73.9,
+    "vel_limit": 200.0,
+    "max_acc_deg_s2": 433.3,
+    "acc_limit": 2600.0,
+    "vel_margin": 2.71,
+    "acc_margin": 6.0,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 274.4,
+    "min": -12.6,
+    "max": 12.6,
+    "limit": [
+     -75,
+     75
+    ]
+   },
+   "pitch": {
+    "max_vel_deg_s": 13.7,
+    "vel_limit": 220.0,
+    "max_acc_deg_s2": 80.5,
+    "acc_limit": 2800.0,
+    "vel_margin": 16.03,
+    "acc_margin": 34.8,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 660.7,
+    "min": -2.34,
+    "max": 2.34,
+    "limit": [
+     -15,
+     15
+    ]
+   },
+   "fit_gain": {
+    "yaw": 1.0,
+    "pitch": 1.0
+   },
+   "angles": {
+    "yaw": {
+     "min": -12.6,
+     "max": 12.6,
+     "limit": [
+      -75,
+      75
+     ]
+    },
+    "pitch": {
+     "min": -2.34,
+     "max": 2.34,
+     "limit": [
+      -15,
+      15
+     ]
+    }
+   },
+   "torque_pitch_margin": 28.08,
+   "torque_pitch_ok": true
+  },
+  {
+   "key": "p13_peak_hit@fig_1_12",
+   "category": "accent",
+   "bars": 2,
+   "yaw": {
+    "max_vel_deg_s": 32.3,
+    "vel_limit": 200.0,
+    "max_acc_deg_s2": 47.3,
+    "acc_limit": 2600.0,
+    "vel_margin": 6.2,
+    "acc_margin": 54.98,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 694.5,
+    "min": -22.0,
+    "max": 22.0,
+    "limit": [
+     -75,
+     75
+    ]
+   },
+   "pitch": {
+    "max_vel_deg_s": 105.1,
+    "vel_limit": 220.0,
+    "max_acc_deg_s2": 2118.1,
+    "acc_limit": 2800.0,
+    "vel_margin": 2.09,
+    "acc_margin": 1.32,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 128.8,
+    "pulse_attack_beats": 0.27,
+    "suggested_attack_beats": 0.267,
+    "attack_feasible": true,
+    "min": -0.879,
+    "max": 11.008,
+    "limit": [
+     -15.0,
+     20
+    ]
+   },
+   "fit_gain": {
+    "yaw": 1.0,
+    "pitch": 1.0
+   },
+   "angles": {
+    "yaw": {
+     "min": -22.0,
+     "max": 22.0,
+     "limit": [
+      -75,
+      75
+     ]
+    },
+    "pitch": {
+     "min": -0.879,
+     "max": 11.008,
+     "limit": [
+      -15.0,
+      20
+     ]
+    }
+   },
+   "torque_pitch_margin": 23.8,
+   "torque_pitch_ok": true
+  },
+  {
+   "key": "p13_peak_hit@fig_1_10",
+   "category": "accent",
+   "bars": 2,
+   "yaw": {
+    "max_vel_deg_s": 29.0,
+    "vel_limit": 200.0,
+    "max_acc_deg_s2": 42.6,
+    "acc_limit": 2600.0,
+    "vel_margin": 6.89,
+    "acc_margin": 61.09,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 771.7,
+    "min": -19.8,
+    "max": 19.8,
+    "limit": [
+     -75,
+     75
+    ]
+   },
+   "pitch": {
+    "max_vel_deg_s": 57.4,
+    "vel_limit": 220.0,
+    "max_acc_deg_s2": 1156.5,
+    "acc_limit": 2800.0,
+    "vel_margin": 3.84,
+    "acc_margin": 2.42,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 174.3,
+    "pulse_attack_beats": 0.27,
+    "suggested_attack_beats": 0.172,
+    "attack_feasible": true,
+    "min": -0.48,
+    "max": 6.01,
+    "limit": [
+     -15,
+     15
+    ]
+   },
+   "fit_gain": {
+    "yaw": 1.0,
+    "pitch": 1.0
+   },
+   "angles": {
+    "yaw": {
+     "min": -19.8,
+     "max": 19.8,
+     "limit": [
+      -75,
+      75
+     ]
+    },
+    "pitch": {
+     "min": -0.48,
+     "max": 6.01,
+     "limit": [
+      -15,
+      15
+     ]
+    }
+   },
+   "torque_pitch_margin": 17.82,
+   "torque_pitch_ok": true
+  },
+  {
+   "key": "p14_windmill@fig_1_12",
+   "category": "groove",
+   "bars": 4,
+   "yaw": {
+    "max_vel_deg_s": 25.7,
+    "vel_limit": 200.0,
+    "max_acc_deg_s2": 18.8,
+    "acc_limit": 2600.0,
+    "vel_margin": 7.8,
+    "acc_margin": 138.25,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 873.1,
+    "min": -35.0,
+    "max": 35.0,
+    "limit": [
+     -75,
+     75
+    ]
+   },
+   "pitch": {
+    "max_vel_deg_s": 6.6,
+    "vel_limit": 220.0,
+    "max_acc_deg_s2": 4.8,
+    "acc_limit": 2800.0,
+    "vel_margin": 33.35,
+    "acc_margin": 578.98,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 2694.9,
+    "min": -10.5,
+    "max": 7.5,
+    "limit": [
+     -15.0,
+     20
+    ]
+   },
+   "fit_gain": {
+    "yaw": 1.0,
+    "pitch": 1.0
+   },
+   "angles": {
+    "yaw": {
+     "min": -35.0,
+     "max": 35.0,
+     "limit": [
+      -75,
+      75
+     ]
+    },
+    "pitch": {
+     "min": -10.5,
+     "max": 7.5,
+     "limit": [
+      -15.0,
+      20
+     ]
+    }
+   },
+   "torque_pitch_margin": 24.4,
+   "torque_pitch_ok": true
+  },
+  {
+   "key": "p15_settle@fig_1_12",
+   "category": "transition",
+   "bars": 2,
+   "yaw": {
+    "max_vel_deg_s": 51.3,
+    "vel_limit": 200.0,
+    "max_acc_deg_s2": 150.4,
+    "acc_limit": 2600.0,
+    "vel_margin": 3.9,
+    "acc_margin": 17.28,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 436.5,
+    "min": -11.0,
+    "max": 24.0,
+    "limit": [
+     -75,
+     75
+    ]
+   },
+   "pitch": {
+    "max_vel_deg_s": 16.9,
+    "vel_limit": 220.0,
+    "max_acc_deg_s2": 49.4,
+    "acc_limit": 2800.0,
+    "vel_margin": 13.05,
+    "acc_margin": 56.64,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 842.9,
+    "min": -3.5,
+    "max": 8.0,
+    "limit": [
+     -15.0,
+     20
+    ]
+   },
+   "fit_gain": {
+    "yaw": 1.0,
+    "pitch": 1.0
+   },
+   "angles": {
+    "yaw": {
+     "min": -11.0,
+     "max": 24.0,
+     "limit": [
+      -75,
+      75
+     ]
+    },
+    "pitch": {
+     "min": -3.5,
+     "max": 8.0,
+     "limit": [
+      -15.0,
+      20
+     ]
+    }
+   },
+   "torque_pitch_margin": 27.9,
+   "torque_pitch_ok": true
+  },
+  {
+   "key": "p15_settle@fig_1_10",
+   "category": "transition",
+   "bars": 2,
+   "yaw": {
+    "max_vel_deg_s": 46.2,
+    "vel_limit": 200.0,
+    "max_acc_deg_s2": 135.4,
+    "acc_limit": 2600.0,
+    "vel_margin": 4.33,
+    "acc_margin": 19.2,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 485.0,
+    "min": -9.9,
+    "max": 21.6,
+    "limit": [
+     -75,
+     75
+    ]
+   },
+   "pitch": {
+    "max_vel_deg_s": 13.2,
+    "vel_limit": 220.0,
+    "max_acc_deg_s2": 38.6,
+    "acc_limit": 2800.0,
+    "vel_margin": 16.73,
+    "acc_margin": 72.62,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 954.4,
+    "min": -2.73,
+    "max": 6.24,
+    "limit": [
+     -15,
+     15
+    ]
+   },
+   "fit_gain": {
+    "yaw": 1.0,
+    "pitch": 1.0
+   },
+   "angles": {
+    "yaw": {
+     "min": -9.9,
+     "max": 21.6,
+     "limit": [
+      -75,
+      75
+     ]
+    },
+    "pitch": {
+     "min": -2.73,
+     "max": 6.24,
+     "limit": [
+      -15,
+      15
+     ]
+    }
+   },
+   "torque_pitch_margin": 17.42,
+   "torque_pitch_ok": true
+  },
+  {
+   "key": "p15_settle@fig_generic",
+   "category": "transition",
+   "bars": 2,
+   "yaw": {
+    "max_vel_deg_s": 48.7,
+    "vel_limit": 200.0,
+    "max_acc_deg_s2": 142.9,
+    "acc_limit": 2600.0,
+    "vel_margin": 4.1,
+    "acc_margin": 18.19,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 459.5,
+    "min": -10.45,
+    "max": 22.8,
+    "limit": [
+     -75,
+     75
+    ]
+   },
+   "pitch": {
+    "max_vel_deg_s": 14.8,
+    "vel_limit": 220.0,
+    "max_acc_deg_s2": 43.5,
+    "acc_limit": 2800.0,
+    "vel_margin": 14.83,
+    "acc_margin": 64.37,
+    "clipped_fraction": 0.0,
+    "ok": true,
+    "bpm_max": 898.6,
+    "min": -3.08,
+    "max": 7.04,
+    "limit": [
+     -15.0,
+     16
+    ]
+   },
+   "fit_gain": {
+    "yaw": 1.0,
+    "pitch": 1.0
+   },
+   "angles": {
+    "yaw": {
+     "min": -10.45,
+     "max": 22.8,
+     "limit": [
+      -75,
+      75
+     ]
+    },
+    "pitch": {
+     "min": -3.08,
+     "max": 7.04,
+     "limit": [
+      -15.0,
+      16
+     ]
+    }
+   },
+   "torque_pitch_margin": 22.19,
+   "torque_pitch_ok": true
+  }
+ ]
+}

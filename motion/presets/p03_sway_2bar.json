@@ -1,0 +1,40 @@
+{
+  "id": "p03_sway_2bar",
+  "name": "两小节宽摆",
+  "name_en": "Two-bar Wide Sway",
+  "category": "groove",
+  "figures": [
+    "fig_1_12",
+    "fig_1_10"
+  ],
+  "bars": 2,
+  "beats_per_bar": 4,
+  "energy": 0.5,
+  "figure_pose": "stand",
+  "intent": "乐句级的左右游走：8 拍一个完整来回，每拍再叠一个小的俯仰落点。适合主歌。",
+  "audition_note": "看 1/10 上机时两端极限位有没有托板边角干涉。",
+  "channels": [
+    {
+      "axis": "yaw",
+      "type": "sine",
+      "amp_deg": 20,
+      "period_beats": 8,
+      "phase_beats": 0,
+      "offset_deg": 0
+    },
+    {
+      "axis": "pitch",
+      "type": "pulse",
+      "amp_deg": 3.2,
+      "attack_beats": 0.12,
+      "decay_beats": 0.45,
+      "pattern": [
+        0.9,
+        0.5,
+        0.75,
+        0.5
+      ],
+      "offset_deg": -1.0
+    }
+  ]
+}
