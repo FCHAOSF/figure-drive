@@ -1,0 +1,2268 @@
+{
+ "schema": "fd.clips/1.3",
+ "beat_ms": 535.7142857142857,
+ "clips": [
+  {
+   "id": "groove_body",
+   "bars": 2,
+   "energy": "M",
+   "tags": [
+    "waist",
+    "leg"
+   ],
+   "label": "胯部 8 字 + 膝弹动",
+   "feature": {
+    "rms_db": -25.6,
+    "onset_density": 3.7,
+    "low_ratio": 0.235
+   },
+   "tracks": {
+    "waist_yaw": [
+     {
+      "t": 0.0,
+      "v": 0,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 12,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 0,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": -12,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 0,
+      "ease": "smooth"
+     }
+    ],
+    "waist_pitch": [
+     {
+      "t": 0.0,
+      "v": 2,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 8,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 2,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 8,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 2,
+      "ease": "smooth"
+     }
+    ],
+    "hip_L_roll": [
+     {
+      "t": 0.0,
+      "v": 0,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 5,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 0,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 5,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 0,
+      "ease": "smooth"
+     }
+    ],
+    "hip_R_roll": [
+     {
+      "t": 0.0,
+      "v": 0,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 5,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 0,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 5,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 0,
+      "ease": "smooth"
+     }
+    ],
+    "knee_L": [
+     {
+      "t": 0.0,
+      "v": 10,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 20,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 10,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 20,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 10,
+      "ease": "smooth"
+     }
+    ],
+    "knee_R": [
+     {
+      "t": 0.0,
+      "v": 10,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 20,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 10,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 20,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 10,
+      "ease": "smooth"
+     }
+    ],
+    "sh_L_pitch": [
+     {
+      "t": 0.0,
+      "v": 12,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 30,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 12,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 30,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 12,
+      "ease": "smooth"
+     }
+    ],
+    "sh_R_pitch": [
+     {
+      "t": 0.0,
+      "v": 30,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 12,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 30,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 12,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 30,
+      "ease": "smooth"
+     }
+    ],
+    "elbow_L": [
+     {
+      "t": 0.0,
+      "v": 18,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 44,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 18,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 44,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 18,
+      "ease": "smooth"
+     }
+    ],
+    "elbow_R": [
+     {
+      "t": 0.0,
+      "v": 44,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 18,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 44,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 18,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 44,
+      "ease": "smooth"
+     }
+    ],
+    "head_yaw": [
+     {
+      "t": 0.0,
+      "v": 0,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 10,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 0,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": -10,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 0,
+      "ease": "smooth"
+     }
+    ]
+   },
+   "duration_ms": 4285.7,
+   "loopable": true
+  },
+  {
+   "id": "arm_wave",
+   "bars": 2,
+   "energy": "M",
+   "tags": [
+    "arm",
+    "head"
+   ],
+   "label": "双臂波浪 + 点头 + 轻蹲",
+   "feature": {
+    "rms_db": -25.2,
+    "onset_density": 3.7,
+    "low_ratio": 0.22
+   },
+   "tracks": {
+    "sh_L_pitch": [
+     {
+      "t": 0.0,
+      "v": 24,
+      "ease": "smooth"
+     },
+     {
+      "t": 535.7,
+      "v": 68,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 24,
+      "ease": "smooth"
+     },
+     {
+      "t": 1607.1,
+      "v": 68,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 24,
+      "ease": "smooth"
+     },
+     {
+      "t": 2678.6,
+      "v": 68,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 24,
+      "ease": "smooth"
+     },
+     {
+      "t": 3750.0,
+      "v": 68,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 24,
+      "ease": "smooth"
+     }
+    ],
+    "sh_R_pitch": [
+     {
+      "t": 0.0,
+      "v": 68,
+      "ease": "smooth"
+     },
+     {
+      "t": 535.7,
+      "v": 24,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 68,
+      "ease": "smooth"
+     },
+     {
+      "t": 1607.1,
+      "v": 24,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 68,
+      "ease": "smooth"
+     },
+     {
+      "t": 2678.6,
+      "v": 24,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 68,
+      "ease": "smooth"
+     },
+     {
+      "t": 3750.0,
+      "v": 24,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 68,
+      "ease": "smooth"
+     }
+    ],
+    "sh_L_roll": [
+     {
+      "t": 0.0,
+      "v": 8,
+      "ease": "smooth"
+     },
+     {
+      "t": 535.7,
+      "v": 28,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 8,
+      "ease": "smooth"
+     },
+     {
+      "t": 2678.6,
+      "v": 28,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 8,
+      "ease": "smooth"
+     }
+    ],
+    "sh_R_roll": [
+     {
+      "t": 0.0,
+      "v": -8,
+      "ease": "smooth"
+     },
+     {
+      "t": 535.7,
+      "v": -28,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": -8,
+      "ease": "smooth"
+     },
+     {
+      "t": 2678.6,
+      "v": -28,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": -8,
+      "ease": "smooth"
+     }
+    ],
+    "elbow_L": [
+     {
+      "t": 0.0,
+      "v": 58,
+      "ease": "smooth"
+     },
+     {
+      "t": 535.7,
+      "v": 26,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 58,
+      "ease": "smooth"
+     },
+     {
+      "t": 1607.1,
+      "v": 26,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 58,
+      "ease": "smooth"
+     },
+     {
+      "t": 2678.6,
+      "v": 26,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 58,
+      "ease": "smooth"
+     },
+     {
+      "t": 3750.0,
+      "v": 26,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 58,
+      "ease": "smooth"
+     }
+    ],
+    "elbow_R": [
+     {
+      "t": 0.0,
+      "v": 26,
+      "ease": "smooth"
+     },
+     {
+      "t": 535.7,
+      "v": 58,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 26,
+      "ease": "smooth"
+     },
+     {
+      "t": 1607.1,
+      "v": 58,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 26,
+      "ease": "smooth"
+     },
+     {
+      "t": 2678.6,
+      "v": 58,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 26,
+      "ease": "smooth"
+     },
+     {
+      "t": 3750.0,
+      "v": 58,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 26,
+      "ease": "smooth"
+     }
+    ],
+    "wrist_L": [
+     {
+      "t": 0.0,
+      "v": 0,
+      "ease": "smooth"
+     },
+     {
+      "t": 535.7,
+      "v": 28,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 0,
+      "ease": "smooth"
+     },
+     {
+      "t": 1607.1,
+      "v": -28,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 0,
+      "ease": "smooth"
+     },
+     {
+      "t": 2678.6,
+      "v": 28,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 0,
+      "ease": "smooth"
+     },
+     {
+      "t": 3750.0,
+      "v": -28,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 0,
+      "ease": "smooth"
+     }
+    ],
+    "wrist_R": [
+     {
+      "t": 0.0,
+      "v": 0,
+      "ease": "smooth"
+     },
+     {
+      "t": 535.7,
+      "v": -28,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 0,
+      "ease": "smooth"
+     },
+     {
+      "t": 1607.1,
+      "v": 28,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 0,
+      "ease": "smooth"
+     },
+     {
+      "t": 2678.6,
+      "v": -28,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 0,
+      "ease": "smooth"
+     },
+     {
+      "t": 3750.0,
+      "v": 28,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 0,
+      "ease": "smooth"
+     }
+    ],
+    "head_pitch": [
+     {
+      "t": 0.0,
+      "v": 0,
+      "ease": "smooth"
+     },
+     {
+      "t": 535.7,
+      "v": 8,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 0,
+      "ease": "smooth"
+     },
+     {
+      "t": 1607.1,
+      "v": 8,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 0,
+      "ease": "smooth"
+     },
+     {
+      "t": 2678.6,
+      "v": 8,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 0,
+      "ease": "smooth"
+     },
+     {
+      "t": 3750.0,
+      "v": 8,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 0,
+      "ease": "smooth"
+     }
+    ],
+    "knee_L": [
+     {
+      "t": 0.0,
+      "v": 8,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 14,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 8,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 14,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 8,
+      "ease": "smooth"
+     }
+    ],
+    "knee_R": [
+     {
+      "t": 0.0,
+      "v": 8,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 14,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 8,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 14,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 8,
+      "ease": "smooth"
+     }
+    ]
+   },
+   "duration_ms": 4285.7,
+   "loopable": true
+  },
+  {
+   "id": "pump_up",
+   "bars": 2,
+   "energy": "H",
+   "tags": [
+    "arm",
+    "leg"
+   ],
+   "label": "高举 + 起身（膝伸直）",
+   "feature": {
+    "rms_db": -23.4,
+    "onset_density": 3.7,
+    "low_ratio": 0.238
+   },
+   "tracks": {
+    "sh_L_pitch": [
+     {
+      "t": 0.0,
+      "v": 42,
+      "ease": "smooth"
+     },
+     {
+      "t": 535.7,
+      "v": 122,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 74,
+      "ease": "smooth"
+     },
+     {
+      "t": 1607.1,
+      "v": 132,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 42,
+      "ease": "smooth"
+     },
+     {
+      "t": 2678.6,
+      "v": 122,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 74,
+      "ease": "smooth"
+     },
+     {
+      "t": 3750.0,
+      "v": 132,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 42,
+      "ease": "smooth"
+     }
+    ],
+    "sh_R_pitch": [
+     {
+      "t": 0.0,
+      "v": 42,
+      "ease": "smooth"
+     },
+     {
+      "t": 535.7,
+      "v": 122,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 74,
+      "ease": "smooth"
+     },
+     {
+      "t": 1607.1,
+      "v": 132,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 42,
+      "ease": "smooth"
+     },
+     {
+      "t": 2678.6,
+      "v": 122,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 74,
+      "ease": "smooth"
+     },
+     {
+      "t": 3750.0,
+      "v": 132,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 42,
+      "ease": "smooth"
+     }
+    ],
+    "sh_L_roll": [
+     {
+      "t": 0.0,
+      "v": 14,
+      "ease": "smooth"
+     },
+     {
+      "t": 535.7,
+      "v": 34,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 14,
+      "ease": "smooth"
+     },
+     {
+      "t": 2678.6,
+      "v": 34,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 14,
+      "ease": "smooth"
+     }
+    ],
+    "sh_R_roll": [
+     {
+      "t": 0.0,
+      "v": -14,
+      "ease": "smooth"
+     },
+     {
+      "t": 535.7,
+      "v": -34,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": -14,
+      "ease": "smooth"
+     },
+     {
+      "t": 2678.6,
+      "v": -34,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": -14,
+      "ease": "smooth"
+     }
+    ],
+    "elbow_L": [
+     {
+      "t": 0.0,
+      "v": 24,
+      "ease": "smooth"
+     },
+     {
+      "t": 535.7,
+      "v": 8,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 24,
+      "ease": "smooth"
+     },
+     {
+      "t": 2678.6,
+      "v": 8,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 24,
+      "ease": "smooth"
+     }
+    ],
+    "elbow_R": [
+     {
+      "t": 0.0,
+      "v": 24,
+      "ease": "smooth"
+     },
+     {
+      "t": 535.7,
+      "v": 8,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 24,
+      "ease": "smooth"
+     },
+     {
+      "t": 2678.6,
+      "v": 8,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 24,
+      "ease": "smooth"
+     }
+    ],
+    "waist_pitch": [
+     {
+      "t": 0.0,
+      "v": 0,
+      "ease": "smooth"
+     },
+     {
+      "t": 535.7,
+      "v": 6,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 0,
+      "ease": "smooth"
+     },
+     {
+      "t": 2678.6,
+      "v": 6,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 0,
+      "ease": "smooth"
+     }
+    ],
+    "head_pitch": [
+     {
+      "t": 0.0,
+      "v": 0,
+      "ease": "smooth"
+     },
+     {
+      "t": 535.7,
+      "v": -12,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 0,
+      "ease": "smooth"
+     },
+     {
+      "t": 2678.6,
+      "v": -12,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 0,
+      "ease": "smooth"
+     }
+    ],
+    "knee_L": [
+     {
+      "t": 0.0,
+      "v": 16,
+      "ease": "smooth"
+     },
+     {
+      "t": 535.7,
+      "v": 2,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 12,
+      "ease": "smooth"
+     },
+     {
+      "t": 1607.1,
+      "v": 0,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 16,
+      "ease": "smooth"
+     },
+     {
+      "t": 2678.6,
+      "v": 2,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 12,
+      "ease": "smooth"
+     },
+     {
+      "t": 3750.0,
+      "v": 0,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 16,
+      "ease": "smooth"
+     }
+    ],
+    "knee_R": [
+     {
+      "t": 0.0,
+      "v": 16,
+      "ease": "smooth"
+     },
+     {
+      "t": 535.7,
+      "v": 2,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 12,
+      "ease": "smooth"
+     },
+     {
+      "t": 1607.1,
+      "v": 0,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 16,
+      "ease": "smooth"
+     },
+     {
+      "t": 2678.6,
+      "v": 2,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 12,
+      "ease": "smooth"
+     },
+     {
+      "t": 3750.0,
+      "v": 0,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 16,
+      "ease": "smooth"
+     }
+    ]
+   },
+   "duration_ms": 4285.7,
+   "loopable": true
+  },
+  {
+   "id": "sway_soft",
+   "bars": 2,
+   "energy": "L",
+   "tags": [
+    "head",
+    "waist"
+   ],
+   "label": "慢摇（低能量）",
+   "feature": {
+    "rms_db": -29.0,
+    "onset_density": 2.5,
+    "low_ratio": 0.02
+   },
+   "tracks": {
+    "waist_yaw": [
+     {
+      "t": 0.0,
+      "v": -4,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 6,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": -4,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 6,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": -4,
+      "ease": "smooth"
+     }
+    ],
+    "head_pitch": [
+     {
+      "t": 0.0,
+      "v": 4,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 12,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 4,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 12,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 4,
+      "ease": "smooth"
+     }
+    ],
+    "head_yaw": [
+     {
+      "t": 0.0,
+      "v": 8,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": -8,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 8,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": -8,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 8,
+      "ease": "smooth"
+     }
+    ],
+    "elbow_L": [
+     {
+      "t": 0.0,
+      "v": 14,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 26,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 14,
+      "ease": "smooth"
+     }
+    ],
+    "elbow_R": [
+     {
+      "t": 0.0,
+      "v": 26,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 14,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 26,
+      "ease": "smooth"
+     }
+    ],
+    "knee_L": [
+     {
+      "t": 0.0,
+      "v": 8,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 14,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 8,
+      "ease": "smooth"
+     }
+    ],
+    "knee_R": [
+     {
+      "t": 0.0,
+      "v": 8,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 14,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 8,
+      "ease": "smooth"
+     }
+    ]
+   },
+   "duration_ms": 4285.7,
+   "loopable": true
+  },
+  {
+   "id": "accent_sync",
+   "bars": 2,
+   "energy": "M",
+   "tags": [
+    "arm",
+    "pose"
+   ],
+   "label": "定点造型（切分多）",
+   "feature": {
+    "rms_db": -26.1,
+    "onset_density": 3.9,
+    "low_ratio": 0.152
+   },
+   "tracks": {
+    "sh_L_pitch": [
+     {
+      "t": 0.0,
+      "v": 72,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 72,
+      "ease": "smooth"
+     },
+     {
+      "t": 1607.1,
+      "v": 32,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 32,
+      "ease": "smooth"
+     },
+     {
+      "t": 2678.6,
+      "v": 98,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 98,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 72,
+      "ease": "smooth"
+     }
+    ],
+    "sh_R_pitch": [
+     {
+      "t": 0.0,
+      "v": 32,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 32,
+      "ease": "smooth"
+     },
+     {
+      "t": 1607.1,
+      "v": 72,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 72,
+      "ease": "smooth"
+     },
+     {
+      "t": 2678.6,
+      "v": 42,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 42,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 32,
+      "ease": "smooth"
+     }
+    ],
+    "elbow_L": [
+     {
+      "t": 0.0,
+      "v": 72,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 72,
+      "ease": "smooth"
+     },
+     {
+      "t": 1607.1,
+      "v": 22,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 22,
+      "ease": "smooth"
+     },
+     {
+      "t": 2678.6,
+      "v": 62,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 62,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 72,
+      "ease": "smooth"
+     }
+    ],
+    "elbow_R": [
+     {
+      "t": 0.0,
+      "v": 22,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 22,
+      "ease": "smooth"
+     },
+     {
+      "t": 1607.1,
+      "v": 72,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 72,
+      "ease": "smooth"
+     },
+     {
+      "t": 2678.6,
+      "v": 32,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 32,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 22,
+      "ease": "smooth"
+     }
+    ],
+    "head_yaw": [
+     {
+      "t": 0.0,
+      "v": 0,
+      "ease": "smooth"
+     },
+     {
+      "t": 1607.1,
+      "v": -20,
+      "ease": "smooth"
+     },
+     {
+      "t": 2678.6,
+      "v": 20,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 0,
+      "ease": "smooth"
+     }
+    ],
+    "waist_yaw": [
+     {
+      "t": 0.0,
+      "v": 0,
+      "ease": "smooth"
+     },
+     {
+      "t": 1607.1,
+      "v": -9,
+      "ease": "smooth"
+     },
+     {
+      "t": 2678.6,
+      "v": 9,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 0,
+      "ease": "smooth"
+     }
+    ],
+    "knee_L": [
+     {
+      "t": 0.0,
+      "v": 12,
+      "ease": "smooth"
+     },
+     {
+      "t": 1607.1,
+      "v": 24,
+      "ease": "smooth"
+     },
+     {
+      "t": 2678.6,
+      "v": 12,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 12,
+      "ease": "smooth"
+     }
+    ],
+    "knee_R": [
+     {
+      "t": 0.0,
+      "v": 12,
+      "ease": "smooth"
+     },
+     {
+      "t": 1607.1,
+      "v": 24,
+      "ease": "smooth"
+     },
+     {
+      "t": 2678.6,
+      "v": 12,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 12,
+      "ease": "smooth"
+     }
+    ]
+   },
+   "duration_ms": 4285.7,
+   "loopable": true
+  },
+  {
+   "id": "bounce_knee",
+   "bars": 2,
+   "energy": "M",
+   "tags": [
+    "leg",
+    "shoulder"
+   ],
+   "label": "深蹲弹动 + 肩部",
+   "feature": {
+    "rms_db": -26.6,
+    "onset_density": 3.5,
+    "low_ratio": 0.28
+   },
+   "tracks": {
+    "head_pitch": [
+     {
+      "t": 0.0,
+      "v": 0,
+      "ease": "smooth"
+     },
+     {
+      "t": 535.7,
+      "v": 8,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 0,
+      "ease": "smooth"
+     },
+     {
+      "t": 1607.1,
+      "v": 8,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 0,
+      "ease": "smooth"
+     },
+     {
+      "t": 2678.6,
+      "v": 8,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 0,
+      "ease": "smooth"
+     },
+     {
+      "t": 3750.0,
+      "v": 8,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 0,
+      "ease": "smooth"
+     }
+    ],
+    "waist_pitch": [
+     {
+      "t": 0.0,
+      "v": 4,
+      "ease": "smooth"
+     },
+     {
+      "t": 535.7,
+      "v": 10,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 4,
+      "ease": "smooth"
+     },
+     {
+      "t": 1607.1,
+      "v": 10,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 4,
+      "ease": "smooth"
+     },
+     {
+      "t": 2678.6,
+      "v": 10,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 4,
+      "ease": "smooth"
+     },
+     {
+      "t": 3750.0,
+      "v": 10,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 4,
+      "ease": "smooth"
+     }
+    ],
+    "sh_L_roll": [
+     {
+      "t": 0.0,
+      "v": 6,
+      "ease": "smooth"
+     },
+     {
+      "t": 535.7,
+      "v": 20,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 6,
+      "ease": "smooth"
+     },
+     {
+      "t": 1607.1,
+      "v": 20,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 6,
+      "ease": "smooth"
+     },
+     {
+      "t": 2678.6,
+      "v": 20,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 6,
+      "ease": "smooth"
+     },
+     {
+      "t": 3750.0,
+      "v": 20,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 6,
+      "ease": "smooth"
+     }
+    ],
+    "sh_R_roll": [
+     {
+      "t": 0.0,
+      "v": -6,
+      "ease": "smooth"
+     },
+     {
+      "t": 535.7,
+      "v": -20,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": -6,
+      "ease": "smooth"
+     },
+     {
+      "t": 1607.1,
+      "v": -20,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": -6,
+      "ease": "smooth"
+     },
+     {
+      "t": 2678.6,
+      "v": -20,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": -6,
+      "ease": "smooth"
+     },
+     {
+      "t": 3750.0,
+      "v": -20,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": -6,
+      "ease": "smooth"
+     }
+    ],
+    "elbow_L": [
+     {
+      "t": 0.0,
+      "v": 32,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 50,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 32,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 50,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 32,
+      "ease": "smooth"
+     }
+    ],
+    "elbow_R": [
+     {
+      "t": 0.0,
+      "v": 50,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 32,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 50,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 32,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 50,
+      "ease": "smooth"
+     }
+    ],
+    "knee_L": [
+     {
+      "t": 0.0,
+      "v": 16,
+      "ease": "smooth"
+     },
+     {
+      "t": 535.7,
+      "v": 34,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 14,
+      "ease": "smooth"
+     },
+     {
+      "t": 1607.1,
+      "v": 32,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 16,
+      "ease": "smooth"
+     },
+     {
+      "t": 2678.6,
+      "v": 34,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 14,
+      "ease": "smooth"
+     },
+     {
+      "t": 3750.0,
+      "v": 32,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 16,
+      "ease": "smooth"
+     }
+    ],
+    "knee_R": [
+     {
+      "t": 0.0,
+      "v": 16,
+      "ease": "smooth"
+     },
+     {
+      "t": 535.7,
+      "v": 34,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 14,
+      "ease": "smooth"
+     },
+     {
+      "t": 1607.1,
+      "v": 32,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 16,
+      "ease": "smooth"
+     },
+     {
+      "t": 2678.6,
+      "v": 34,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 14,
+      "ease": "smooth"
+     },
+     {
+      "t": 3750.0,
+      "v": 32,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 16,
+      "ease": "smooth"
+     }
+    ]
+   },
+   "duration_ms": 4285.7,
+   "loopable": true
+  },
+  {
+   "id": "sway_step",
+   "bars": 2,
+   "energy": "M",
+   "tags": [
+    "leg",
+    "waist"
+   ],
+   "label": "左右移重心（髋摆 + 抬跟）",
+   "feature": {
+    "rms_db": -25.9,
+    "onset_density": 3.6,
+    "low_ratio": 0.24
+   },
+   "tracks": {
+    "hip_L_roll": [
+     {
+      "t": 0.0,
+      "v": -3,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 7,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": -3,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 7,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": -3,
+      "ease": "smooth"
+     }
+    ],
+    "hip_R_roll": [
+     {
+      "t": 0.0,
+      "v": 7,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": -3,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 7,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": -3,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 7,
+      "ease": "smooth"
+     }
+    ],
+    "hip_R_yaw": [
+     {
+      "t": 0.0,
+      "v": 0,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 4,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 0,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": -4,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 0,
+      "ease": "smooth"
+     }
+    ],
+    "waist_yaw": [
+     {
+      "t": 0.0,
+      "v": 5,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": -6,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 5,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": -6,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 5,
+      "ease": "smooth"
+     }
+    ],
+    "waist_pitch": [
+     {
+      "t": 0.0,
+      "v": 6,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 3,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 6,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 3,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 6,
+      "ease": "smooth"
+     }
+    ],
+    "ankle_L": [
+     {
+      "t": 0.0,
+      "v": 0,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": -4,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 0,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": -4,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 0,
+      "ease": "smooth"
+     }
+    ],
+    "ankle_R": [
+     {
+      "t": 0.0,
+      "v": -4,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 0,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": -4,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 0,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": -4,
+      "ease": "smooth"
+     }
+    ],
+    "knee_L": [
+     {
+      "t": 0.0,
+      "v": 12,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 18,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 12,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 18,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 12,
+      "ease": "smooth"
+     }
+    ],
+    "knee_R": [
+     {
+      "t": 0.0,
+      "v": 18,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 12,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 18,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 12,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 18,
+      "ease": "smooth"
+     }
+    ],
+    "elbow_L": [
+     {
+      "t": 0.0,
+      "v": 30,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 52,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 30,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 52,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 30,
+      "ease": "smooth"
+     }
+    ],
+    "elbow_R": [
+     {
+      "t": 0.0,
+      "v": 52,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 30,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": 52,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 30,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": 52,
+      "ease": "smooth"
+     }
+    ],
+    "head_yaw": [
+     {
+      "t": 0.0,
+      "v": -6,
+      "ease": "smooth"
+     },
+     {
+      "t": 1071.4,
+      "v": 6,
+      "ease": "smooth"
+     },
+     {
+      "t": 2142.9,
+      "v": -6,
+      "ease": "smooth"
+     },
+     {
+      "t": 3214.3,
+      "v": 6,
+      "ease": "smooth"
+     },
+     {
+      "t": 4285.7,
+      "v": -6,
+      "ease": "smooth"
+     }
+    ]
+   },
+   "duration_ms": 4285.7,
+   "loopable": true
+  }
+ ]
+}

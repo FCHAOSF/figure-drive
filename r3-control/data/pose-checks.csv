@@ -1,0 +1,12 @@
+﻿pose,name,group,expect,result,hit,hard,soft,moved_joints,total_yaw,waist_yaw,base_yaw,turn_mode,com_x,com_y,com_h,margin_mm,support_mm2,n_contact,heel_lift_mm,hand_gap_mm,hand_head_mm,hand_torso_mm,foot_gap_mm
+P01,静止站立,standing,PASS,PASS,Y,,,0,0.0,0.0,0.0,waist_only,0.0,0.15,101.63,9.08,902.0,8,0.0,58.6,87.9,16.5,11.0
+P02,举手打招呼,greet,PASS,PASS,Y,,,10,0.0,0.0,0.0,waist_only,0.68,-0.17,105.55,8.76,902.0,8,0.0,159.5,52.7,25.5,11.0
+P03,托腮思考,expressive,PASS,PASS,Y,,,11,0.0,0.0,0.0,waist_only,0.24,4.92,105.33,8.15,902.0,8,0.0,105.3,24.3,32.7,11.0
+P04,鞠躬,expressive,PASS,PASS,Y,,,14,0.0,0.0,0.0,waist_only,0.0,8.63,100.05,9.83,902.0,8,0.0,66.3,88.1,20.1,11.0
+P05,回头看,turn,PASS,PASS,Y,,,11,78.0,30.0,48.0,waist_base,-0.01,-0.15,101.87,8.83,902.0,8,0.0,74.6,86.1,19.2,11.0
+P06,转身展示,turn,PASS,PASS,Y,,,13,140.0,30.0,110.0,waist_base,-0.05,-0.03,103.1,8.98,902.0,8,0.0,144.3,92.0,59.6,11.0
+P07,屈膝下沉,legs,PASS,PASS,Y,,,14,0.0,0.0,0.0,waist_only,0.0,16.03,94.15,8.1,902.0,8,0.0,78.5,83.5,53.1,11.0
+P08,前后错步,legs,PASS,PASS,Y,,,17,22.0,22.0,0.0,waist_only,-1.81,4.1,99.63,9.19,1413.6,8,0.71,96.3,77.1,21.1,16.4
+P09,单腿后抬（风险）,risk,FAIL/stability,FAIL,Y,rear_column:leg_rear_column;stability:stability,heel_lift:heel_lift;soft_limit:hip_L_pitch;soft_limit:sh_R_pitch;soft_limit:waist_pitch,15,0.0,0.0,0.0,waist_only,-0.21,7.67,102.38,-5.71,329.2,4,17.75,148.2,79.7,29.3,40.6
+P10,踮脚（风险）,risk,FAIL/stability,FAIL,Y,stability:stability,heel_lift:heel_lift,8,0.0,0.0,0.0,waist_only,0.0,2.37,107.32,-9999.0,0.0,4,9.64,94.7,91.3,32.3,11.0
+P11,后仰失衡（风险）,risk,FAIL/stability,FAIL,Y,stability:stability,soft_limit:hip_L_pitch;soft_limit:hip_R_pitch;soft_limit:waist_pitch,12,0.0,0.0,0.0,waist_only,0.0,-14.51,91.77,-16.0,899.8,8,1.53,68.8,87.9,21.1,11.0

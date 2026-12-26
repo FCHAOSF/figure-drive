@@ -1,0 +1,269 @@
+{
+ "schema": "fd.poses/1.2",
+ "rig": "FD-R3-FULL",
+ "coordinate": "见 rig.frame；yaw.mode=total_yaw 时由分配器拆给腰/台",
+ "poses": [
+  {
+   "id": "P01",
+   "name": "静止站立",
+   "group": "standing",
+   "expect": {
+    "pass": true,
+    "note": "全 home；校准与上电基准"
+   },
+   "joints": {}
+  },
+  {
+   "id": "P02",
+   "name": "举手打招呼",
+   "group": "greet",
+   "expect": {
+    "pass": true,
+    "note": "右臂上举外展，头随手臂轻转"
+   },
+   "joints": {
+    "sh_R_pitch": 142,
+    "sh_R_roll": -30,
+    "elbow_R": 52,
+    "wrist_R": 14,
+    "sh_L_pitch": 10,
+    "sh_L_roll": 9,
+    "elbow_L": 14,
+    "head_yaw": 12,
+    "head_pitch": -7,
+    "waist_pitch": -3,
+    "waist_yaw": 4
+   }
+  },
+  {
+   "id": "P03",
+   "name": "托腮思考",
+   "group": "expressive",
+   "expect": {
+    "pass": true,
+    "note": "右手到下巴/胸前，低头看手"
+   },
+   "joints": {
+    "sh_R_pitch": 118,
+    "sh_R_roll": -14,
+    "elbow_R": 102,
+    "wrist_R": 22,
+    "sh_L_pitch": 22,
+    "sh_L_roll": 6,
+    "elbow_L": 78,
+    "wrist_L": -12,
+    "head_pitch": 13,
+    "head_yaw": -10,
+    "waist_pitch": 6,
+    "waist_yaw": -5
+   }
+  },
+  {
+   "id": "P04",
+   "name": "鞠躬",
+   "group": "expressive",
+   "expect": {
+    "pass": true,
+    "note": "腰前倾 24°、双手背后；需 R2 放宽 waist_pitch"
+   },
+   "joints": {
+    "waist_pitch": 24,
+    "head_pitch": 20,
+    "sh_L_pitch": -13,
+    "sh_L_roll": 7,
+    "elbow_L": 12,
+    "sh_R_pitch": -13,
+    "sh_R_roll": -7,
+    "elbow_R": 12,
+    "hip_L_pitch": 5,
+    "hip_R_pitch": 5,
+    "knee_L": 7,
+    "knee_R": 7,
+    "ankle_L": 2,
+    "ankle_R": 2
+   }
+  },
+  {
+   "id": "P05",
+   "name": "回头看",
+   "group": "turn",
+   "expect": {
+    "pass": true,
+    "note": "total_yaw 78° = 腰 30 + 台 48；头再加 42°"
+   },
+   "yaw": {
+    "mode": "total_yaw",
+    "value": 78
+   },
+   "prev_yaw": 0,
+   "joints": {
+    "head_yaw": 42,
+    "head_pitch": 4,
+    "waist_pitch": -2,
+    "sh_L_pitch": 12,
+    "sh_L_roll": 10,
+    "elbow_L": 24,
+    "sh_R_pitch": -10,
+    "sh_R_roll": -8,
+    "elbow_R": 30
+   }
+  },
+  {
+   "id": "P06",
+   "name": "转身展示",
+   "group": "turn",
+   "expect": {
+    "pass": true,
+    "note": "total_yaw 140° = 腰 30 + 台 110；双臂平举"
+   },
+   "yaw": {
+    "mode": "total_yaw",
+    "value": 140
+   },
+   "prev_yaw": 100,
+   "joints": {
+    "head_yaw": 10,
+    "head_pitch": -4,
+    "waist_pitch": -4,
+    "sh_L_pitch": 24,
+    "sh_L_roll": 40,
+    "elbow_L": 12,
+    "wrist_L": 10,
+    "sh_R_pitch": 24,
+    "sh_R_roll": -40,
+    "elbow_R": 12,
+    "wrist_R": 10
+   }
+  },
+  {
+   "id": "P07",
+   "name": "屈膝下沉",
+   "group": "legs",
+   "expect": {
+    "pass": true,
+    "note": "髋 30/膝 50/踝 20 保持脚掌贴台；腰前倾 25 配平"
+   },
+   "joints": {
+    "hip_L_pitch": 30,
+    "hip_R_pitch": 30,
+    "knee_L": 50,
+    "knee_R": 50,
+    "ankle_L": 20,
+    "ankle_R": 20,
+    "waist_pitch": 25,
+    "head_pitch": -10,
+    "sh_L_pitch": 45,
+    "sh_L_roll": 12,
+    "elbow_L": 22,
+    "sh_R_pitch": 45,
+    "sh_R_roll": -12,
+    "elbow_R": 22
+   }
+  },
+  {
+   "id": "P08",
+   "name": "前后错步",
+   "group": "legs",
+   "expect": {
+    "pass": true,
+    "note": "左脚上前、右脚后撤，双脚均贴台；上身前转 22°"
+   },
+   "yaw": {
+    "mode": "total_yaw",
+    "value": 22
+   },
+   "prev_yaw": 0,
+   "joints": {
+    "hip_L_pitch": 20,
+    "knee_L": 30,
+    "ankle_L": 10,
+    "hip_R_pitch": -15,
+    "knee_R": 5,
+    "ankle_R": 20,
+    "waist_pitch": 10,
+    "head_yaw": 26,
+    "head_pitch": 2,
+    "sh_L_pitch": -12,
+    "sh_L_roll": 10,
+    "elbow_L": 28,
+    "sh_R_pitch": 34,
+    "sh_R_roll": -10,
+    "elbow_R": 42,
+    "wrist_R": 8
+   }
+  },
+  {
+   "id": "P09",
+   "name": "单腿后抬（风险）",
+   "group": "risk",
+   "expect": {
+    "pass": false,
+    "code": "stability",
+    "note": "单脚支撑：脚间距 26 mm，CoM 在 x=0，支撑多边形够不到 → 必然失稳"
+   },
+   "joints": {
+    "hip_R_pitch": 8,
+    "knee_R": 6,
+    "ankle_R": 2,
+    "hip_L_pitch": -28,
+    "knee_L": 10,
+    "ankle_L": 10,
+    "waist_pitch": 26,
+    "head_pitch": -14,
+    "head_yaw": 14,
+    "sh_L_pitch": 88,
+    "sh_L_roll": 24,
+    "elbow_L": 10,
+    "sh_R_pitch": -18,
+    "sh_R_roll": -16,
+    "elbow_R": 18
+   }
+  },
+  {
+   "id": "P10",
+   "name": "踮脚（风险）",
+   "group": "risk",
+   "expect": {
+    "pass": false,
+    "code": "stability",
+    "note": "双踝跖屈 −22°，只剩脚趾接触，支撑多边形退化成窄条 → 失稳 + 抬跟"
+   },
+   "joints": {
+    "ankle_L": -22,
+    "ankle_R": -22,
+    "waist_pitch": 6,
+    "sh_L_pitch": 6,
+    "sh_L_roll": 18,
+    "elbow_L": 8,
+    "sh_R_pitch": 6,
+    "sh_R_roll": -18,
+    "elbow_R": 8,
+    "head_pitch": -6
+   }
+  },
+  {
+   "id": "P11",
+   "name": "后仰失衡（风险）",
+   "group": "risk",
+   "expect": {
+    "pass": false,
+    "code": "stability",
+    "note": "双腿后撤 30° + 腰后仰 18°，CoM 落到脚跟之后 → 后向失稳（重心偏移风险）"
+   },
+   "joints": {
+    "hip_L_pitch": -30,
+    "hip_R_pitch": -30,
+    "ankle_L": 30,
+    "ankle_R": 30,
+    "waist_pitch": -18,
+    "head_pitch": -8,
+    "sh_L_pitch": -16,
+    "sh_L_roll": 8,
+    "elbow_L": 16,
+    "sh_R_pitch": -16,
+    "sh_R_roll": -8,
+    "elbow_R": 16
+   }
+  }
+ ]
+}

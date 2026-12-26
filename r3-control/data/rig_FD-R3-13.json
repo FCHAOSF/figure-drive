@@ -1,0 +1,511 @@
+{
+ "schema": "fd.rig/1.2",
+ "id": "FD-R3-13",
+ "rev": 1,
+ "name": "r2-compatible 13 DOF",
+ "figure_class": [
+  "1/10"
+ ],
+ "figure_size_mm": [
+  190,
+  230
+ ],
+ "figure_mass_g": [
+  180,
+  320
+ ],
+ "actuator_count": 13,
+ "frame": {
+  "origin": "pelvis-center",
+  "x": "right (+ = figure's right)",
+  "y": "forward",
+  "z": "up",
+  "rot_order": "ZYX",
+  "handedness": "right",
+  "ground": "platform plane z = -pelvis_to_platform_mm（骨盆高度按支撑脚求解）",
+  "note": "base_yaw 绕世界 z 轴旋转整机（脚随台转）；其余关节在手办本地系内定义"
+ },
+ "units": {
+  "angle": "deg",
+  "length": "mm",
+  "time": "ms"
+ },
+ "figure": {
+  "height_mm": 200,
+  "torso_h_mm": 60,
+  "neck_h_mm": 18,
+  "head_r_mm": 14,
+  "shoulder_offset_mm": 24,
+  "shoulder_drop_mm": 4,
+  "upper_arm_mm": 39,
+  "fore_arm_mm": 31,
+  "hand_len_mm": 6,
+  "hip_offset_x_mm": 13,
+  "hip_z_mm": -6,
+  "thigh_mm": 45,
+  "shank_mm": 42,
+  "ankle_h_mm": 7,
+  "foot_len_mm": 16,
+  "foot_w_mm": 15,
+  "heel_back_mm": 6,
+  "pelvis_to_platform_mm": 100,
+  "torso_r_mm": 19,
+  "platform_r_mm": 118,
+  "platform_rim_mm": 6,
+  "column_y_mm": -66,
+  "column_r_mm": 13,
+  "note": "段长按 Dempster 比例；平台半径按 r2 的 Ø236 转台盘，背后立柱为 04 的背板支撑柱"
+ },
+ "turn": {
+  "split_deg": 30.0,
+  "base_smooth_tau_ms": 60.0,
+  "hyst_deg": 3.0,
+  "waist_key": "waist_yaw",
+  "base_key": "base_yaw",
+  "hip_keys": [],
+  "hip_grounded_max_deg": 5.0,
+  "hip_lifted_max_deg": 20.0,
+  "vmax_sum_ratio": 0.8,
+  "rule": "|total_yaw| ≤ 30 全给腰；30…180 腰锁 30、余量给台；再大报 E01。底座指令在控制环里再过 τ=60 ms 一阶平滑（避免速度台阶打到 500 g 负载），平滑期间差值回填给腰（腰预留 2°），因此 total_yaw 不丢。hip yaw 不进 total_yaw，只做 stance；双脚着地时 |hip_yaw|≤5°。",
+  "orbit": {
+   "reserved": true,
+   "enabled": false,
+   "schema_field": "base_orbit",
+   "note": "公转（绕外部轴/场景中心）首版不实现；动作文件可写 base_orbit，控制器回 E04_UNSUPPORTED 并忽略"
+  }
+ },
+ "joints": [
+  {
+   "name": "head_yaw",
+   "axis": "z",
+   "min": -60,
+   "max": 60,
+   "home": 0,
+   "zero": 0,
+   "dir": 1,
+   "gear": 1.0,
+   "vmax": 240,
+   "amax": 1200,
+   "torque_cap_nm": 0.09,
+   "role": "head",
+   "chain": "head",
+   "mirror_of": null,
+   "model": "SCS0009",
+   "sign_note": "+ 向左转（从头顶看逆时针）",
+   "motor": {
+    "bus": "scs",
+    "ch": 0,
+    "id": 1,
+    "model": "SCS0009"
+   }
+  },
+  {
+   "name": "head_pitch",
+   "axis": "x",
+   "min": -25,
+   "max": 35,
+   "home": 0,
+   "zero": 0,
+   "dir": 1,
+   "gear": 1.0,
+   "vmax": 240,
+   "amax": 1200,
+   "torque_cap_nm": 0.09,
+   "role": "head",
+   "chain": "head",
+   "mirror_of": null,
+   "model": "SCS0009",
+   "sign_note": "+ 低头（下巴向下）",
+   "motor": {
+    "bus": "scs",
+    "ch": 1,
+    "id": 2,
+    "model": "SCS0009"
+   }
+  },
+  {
+   "name": "waist_yaw",
+   "axis": "z",
+   "min": -35,
+   "max": 35,
+   "home": 0,
+   "zero": 0,
+   "dir": 1,
+   "gear": 1.0,
+   "vmax": 180,
+   "amax": 900,
+   "torque_cap_nm": 0.15,
+   "role": "waist",
+   "chain": "waist",
+   "mirror_of": null,
+   "model": "SCS15",
+   "sign_note": "+ 向左扭腰",
+   "motor": {
+    "bus": "scs",
+    "ch": 2,
+    "id": 3,
+    "model": "SCS15"
+   }
+  },
+  {
+   "name": "waist_pitch",
+   "axis": "x",
+   "min": -18,
+   "max": 28,
+   "home": 0,
+   "zero": 0,
+   "dir": 1,
+   "gear": 1.0,
+   "vmax": 180,
+   "amax": 900,
+   "torque_cap_nm": 0.15,
+   "role": "waist",
+   "chain": "waist",
+   "mirror_of": null,
+   "model": "SCS15",
+   "sign_note": "+ 前倾",
+   "note": "r2 SIM-C P-1：鞠躬需 ≥18°，原 ±15 不够；结构侧需给到 −18…+28",
+   "motor": {
+    "bus": "scs",
+    "ch": 3,
+    "id": 4,
+    "model": "SCS15"
+   }
+  },
+  {
+   "name": "sh_L_pitch",
+   "axis": "x",
+   "min": -20,
+   "max": 150,
+   "home": 0,
+   "zero": 0,
+   "dir": 1,
+   "gear": 1.0,
+   "vmax": 300,
+   "amax": 1500,
+   "torque_cap_nm": 0.13,
+   "role": "arm",
+   "chain": "arm_L",
+   "mirror_of": null,
+   "model": "SCS0009",
+   "sign_note": "+ 抬臂向前/上",
+   "motor": {
+    "bus": "scs",
+    "ch": 4,
+    "id": 5,
+    "model": "SCS0009"
+   }
+  },
+  {
+   "name": "sh_L_roll",
+   "axis": "y",
+   "min": 0,
+   "max": 45,
+   "home": 4,
+   "zero": 0,
+   "dir": -1,
+   "gear": 1.0,
+   "vmax": 180,
+   "amax": 900,
+   "torque_cap_nm": 0.13,
+   "role": "arm",
+   "chain": "arm_L",
+   "mirror_of": null,
+   "model": "SCS0009",
+   "sign_note": "+ 外展（远离躯干）",
+   "soft_margin": 1.0,
+   "note": "0° 是贴体位；软限位 1°（r2 SIM-C P-8）",
+   "motor": {
+    "bus": "scs",
+    "ch": 5,
+    "id": 6,
+    "model": "SCS0009"
+   }
+  },
+  {
+   "name": "elbow_L",
+   "axis": "x",
+   "min": 0,
+   "max": 135,
+   "home": 8,
+   "zero": 0,
+   "dir": 1,
+   "gear": 1.0,
+   "vmax": 240,
+   "amax": 1200,
+   "torque_cap_nm": 0.09,
+   "role": "arm",
+   "chain": "arm_L",
+   "mirror_of": null,
+   "model": "SCS0009",
+   "sign_note": "+ 屈肘（前臂向前）",
+   "motor": {
+    "bus": "scs",
+    "ch": 6,
+    "id": 7,
+    "model": "SCS0009"
+   }
+  },
+  {
+   "name": "wrist_L",
+   "axis": "x",
+   "min": -45,
+   "max": 45,
+   "home": 0,
+   "zero": 0,
+   "dir": 1,
+   "gear": 1.0,
+   "vmax": 240,
+   "amax": 1200,
+   "torque_cap_nm": 0.05,
+   "role": "arm",
+   "chain": "arm_L",
+   "mirror_of": null,
+   "model": "SCS0009",
+   "sign_note": "+ 手腕上翘",
+   "motor": {
+    "bus": "scs",
+    "ch": 7,
+    "id": 8,
+    "model": "SCS0009"
+   }
+  },
+  {
+   "name": "sh_R_pitch",
+   "axis": "x",
+   "min": -20,
+   "max": 150,
+   "home": 0,
+   "zero": 0,
+   "dir": 1,
+   "gear": 1.0,
+   "vmax": 300,
+   "amax": 1500,
+   "torque_cap_nm": 0.13,
+   "role": "arm",
+   "chain": "arm_R",
+   "mirror_of": "sh_L_pitch",
+   "model": "SCS0009",
+   "sign_note": "+ 抬臂向前/上",
+   "motor": {
+    "bus": "scs",
+    "ch": 8,
+    "id": 9,
+    "model": "SCS0009"
+   }
+  },
+  {
+   "name": "sh_R_roll",
+   "axis": "y",
+   "min": -45,
+   "max": 0,
+   "home": -4,
+   "zero": 0,
+   "dir": 1,
+   "gear": 1.0,
+   "vmax": 180,
+   "amax": 900,
+   "torque_cap_nm": 0.13,
+   "role": "arm",
+   "chain": "arm_R",
+   "mirror_of": "sh_L_roll",
+   "model": "SCS0009",
+   "sign_note": "− 外展（与左臂镜像）",
+   "soft_margin": 1.0,
+   "motor": {
+    "bus": "scs",
+    "ch": 9,
+    "id": 10,
+    "model": "SCS0009"
+   }
+  },
+  {
+   "name": "elbow_R",
+   "axis": "x",
+   "min": 0,
+   "max": 135,
+   "home": 8,
+   "zero": 0,
+   "dir": -1,
+   "gear": 1.0,
+   "vmax": 240,
+   "amax": 1200,
+   "torque_cap_nm": 0.09,
+   "role": "arm",
+   "chain": "arm_R",
+   "mirror_of": "elbow_L",
+   "model": "SCS0009",
+   "sign_note": "+ 屈肘",
+   "motor": {
+    "bus": "scs",
+    "ch": 10,
+    "id": 11,
+    "model": "SCS0009"
+   }
+  },
+  {
+   "name": "wrist_R",
+   "axis": "x",
+   "min": -45,
+   "max": 45,
+   "home": 0,
+   "zero": 0,
+   "dir": -1,
+   "gear": 1.0,
+   "vmax": 240,
+   "amax": 1200,
+   "torque_cap_nm": 0.05,
+   "role": "arm",
+   "chain": "arm_R",
+   "mirror_of": "wrist_L",
+   "model": "SCS0009",
+   "sign_note": "+ 上翘",
+   "motor": {
+    "bus": "scs",
+    "ch": 11,
+    "id": 12,
+    "model": "SCS0009"
+   }
+  },
+  {
+   "name": "base_yaw",
+   "axis": "z",
+   "min": -150,
+   "max": 150,
+   "home": 0,
+   "zero": 0,
+   "dir": -1,
+   "gear": 1.0,
+   "vmax": 180,
+   "amax": 600,
+   "torque_cap_nm": 1.0,
+   "role": "base",
+   "chain": "base",
+   "mirror_of": null,
+   "model": "STS3215",
+   "sign_note": "+ 从上方看逆时针（整机连同脚一起转）",
+   "note": "首版只自转；公转（orbit）接口预留但 enabled=false",
+   "motor": {
+    "bus": "scs",
+    "ch": 12,
+    "id": 13,
+    "model": "STS3215"
+   }
+  }
+ ],
+ "motor_cal": {
+  "scs": {
+   "pos_counts": 4096,
+   "deg_per_count": 0.087890625,
+   "center": 2048,
+   "formula": "pos = center + round(dir * gear * (q - zero) / deg_per_count)",
+   "pwm_fallback": {
+    "pulse_us_center": 1500,
+    "us_per_deg": 11.111,
+    "formula": "pulse = 1500 + dir * gear * (q - zero) * 11.111"
+   }
+  }
+ },
+ "safety": {
+  "soft_margin_deg": 3.0,
+  "min_hand_gap_mm": 40,
+  "min_hand_head_mm": 22,
+  "min_hand_torso_mm": 4,
+  "min_hand_foot_mm": 12,
+  "min_foot_foot_mm": 8,
+  "min_foot_platform_margin_mm": 3,
+  "min_stability_margin_mm": 5.0,
+  "fall_margin_mm": 0.0,
+  "tilt_warn_deg": 8.0,
+  "tilt_fall_deg": 15.0,
+  "com_shift_warn_mm": 12.0,
+  "stall": {
+   "current_ma": 900,
+   "hold_ms": 120,
+   "backoff_deg": 2.0,
+   "speed_scale": 0.5
+  },
+  "stall_fast": {
+   "pos_err_deg": 5.0,
+   "hold_ms": 80
+  },
+  "thermal": {
+   "derate_c": 55,
+   "fault_c": 70,
+   "window_s": 30
+  }
+ },
+ "failsafe": {
+  "stream_timeout_ms": 150,
+  "link_lost_ms": 500,
+  "hold_ramp_ms": 600,
+  "safe_hold_ms": 10000,
+  "on_link_lost": "stability_homing",
+  "homing": {
+   "order": [
+    "freeze_base",
+    "settle_lower",
+    "home_upper",
+    "home_lower"
+   ],
+   "settle_lower_ms": 400,
+   "home_upper_ms": 800,
+   "home_lower_ms": 800,
+   "knee_settle_deg": 12.0,
+   "note": "先冻结底座→屈膝降重心→收上身→最后收腿，避免回 home 过程中重心越界"
+  },
+  "ramp_speed_deg_s": 60,
+  "max_step_deg_per_frame": 5.0,
+  "fall": {
+   "freeze_base_ms": 100,
+   "arms_spread_roll_deg": 32.0,
+   "knee_lower_deg": 18.0
+  }
+ },
+ "rate_hz": {
+  "realtime": 100,
+  "status": 25,
+  "beat_clock": 25
+ },
+ "ext_slots": [
+  "waist_roll",
+  "head_roll",
+  "ankle_yaw_L",
+  "ankle_yaw_R",
+  "base_orbit_theta",
+  "base_orbit_radius"
+ ],
+ "ext_note": "未定义关节按增量语义忽略并 warning；base_orbit 为公转预留字段，首版回 E04",
+ "trim": {
+  "inventory": [
+   "base_yaw",
+   "elbow_L",
+   "elbow_R",
+   "head_pitch",
+   "head_yaw",
+   "sh_L_pitch",
+   "sh_L_roll",
+   "sh_R_pitch",
+   "sh_R_roll",
+   "waist_pitch",
+   "waist_yaw",
+   "wrist_L",
+   "wrist_R"
+  ],
+  "note": "与 r2 的 FD-G2-A 等价：头2+腰2+肩 pitch/roll×2+肘2+腕2+底座1"
+ },
+ "removed_joints": [
+  "ankle_L",
+  "ankle_R",
+  "hip_L_pitch",
+  "hip_L_roll",
+  "hip_L_yaw",
+  "hip_R_pitch",
+  "hip_R_roll",
+  "hip_R_yaw",
+  "knee_L",
+  "knee_R",
+  "sh_L_yaw",
+  "sh_R_yaw"
+ ]
+}

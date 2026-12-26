@@ -1,0 +1,63 @@
+{
+ "schema": "fd.variants/1",
+ "full": "FD-R3-FULL",
+ "variants": [
+  {
+   "id": "FD-R3-FULL",
+   "actuators": 25,
+   "name": "Full body",
+   "note": "24 手办关节 + 底座自转",
+   "removed": []
+  },
+  {
+   "id": "FD-R3-21",
+   "actuators": 21,
+   "name": "No auxiliary yaw (no sh_*_yaw / hip_*_yaw)",
+   "note": "简化族：省 4 个微型舵机，代价是手臂不能水平内收、髋不能独立扭",
+   "removed": [
+    "hip_L_yaw",
+    "hip_R_yaw",
+    "sh_L_yaw",
+    "sh_R_yaw"
+   ]
+  },
+  {
+   "id": "FD-R3-15",
+   "actuators": 15,
+   "name": "Bust / no legs",
+   "note": "半身或坐姿手办：腿部 9 个执行器不装，姿态里的腿轨道被忽略",
+   "removed": [
+    "ankle_L",
+    "ankle_R",
+    "hip_L_pitch",
+    "hip_L_roll",
+    "hip_L_yaw",
+    "hip_R_pitch",
+    "hip_R_roll",
+    "hip_R_yaw",
+    "knee_L",
+    "knee_R"
+   ]
+  },
+  {
+   "id": "FD-R3-13",
+   "actuators": 13,
+   "name": "r2-compatible 13 DOF",
+   "note": "与 r2 的 FD-G2-A 等价：头2+腰2+肩 pitch/roll×2+肘2+腕2+底座1",
+   "removed": [
+    "ankle_L",
+    "ankle_R",
+    "hip_L_pitch",
+    "hip_L_roll",
+    "hip_L_yaw",
+    "hip_R_pitch",
+    "hip_R_roll",
+    "hip_R_yaw",
+    "knee_L",
+    "knee_R",
+    "sh_L_yaw",
+    "sh_R_yaw"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FigureDrive R3 · 全身 25 执行器控制演示</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">
+      <b>FigureDrive R3</b><span class="sep">/</span>
+      <span>全身 25 执行器 · 控制版演示</span>
+    </div>
+    <div class="hdr-right">
+      <span id="modeBadge" class="badge">姿态</span>
+      <span class="hint">拖动关节标记改角度 · 右键拖动转视角</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="stage">
+      <canvas id="cv"></canvas>
+      <div class="hud">
+        <div id="hudPose">P01 静止站立</div>
+        <div id="hudSub">全 home · 裕度 9.1 mm</div>
+      </div>
+      <div class="legend">
+        <span><i style="background:#2b3a55"></i>躯干</span>
+        <span><i style="background:#3d5a80"></i>手臂</span>
+        <span><i style="background:#8d5b4c"></i>腿</span>
+        <span><i style="background:#c9a227"></i>头</span>
+        <span><i style="background:#d1495b"></i>CoM</span>
+        <span><i style="background:#66a182"></i>支撑多边形</span>
+      </div>
+      <div class="stat-strip">
+        <div><label>稳定裕度</label><b id="sMargin">–</b></div>
+        <div><label>CoM (x,y)</label><b id="sCom">–</b></div>
+        <div><label>骨盆高度</label><b id="sPelvis">–</b></div>
+        <div><label>接触点</label><b id="sContact">–</b></div>
+        <div><label>腰 / 台</label><b id="sTurn">–</b></div>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <nav class="tabs">
+        <button data-tab="pose" class="on">姿态</button>
+        <button data-tab="dance">舞蹈</button>
+        <button data-tab="safety">安全</button>
+        <button data-tab="iface">接口</button>
+      </nav>
+
+      <div class="tab-body" id="tab-pose">
+        <p class="note">11 个预设姿态：8 个合格 + 3 个故意越界（红），点开看检查项。</p>
+        <div id="poseGrid" class="pose-grid"></div>
+        <div id="poseInfo" class="card"></div>
+        <div class="row">
+          <button id="btnHome">回 home</button>
+          <button id="btnRandom">随机关节</button>
+          <label class="chk"><input type="checkbox" id="chkGhost" checked> 显示 CoM 投影线</label>
+        </div>
+        <div class="sliders" id="sliders"></div>
+      </div>
+
+      <div class="tab-body hide" id="tab-dance">
+        <div class="row">
+          <button id="btnPlay" class="primary">▶ 播放 30 s</button>
+          <button id="btnStop">■ 停</button>
+          <span id="danceTime" class="mono">0.00 s</span>
+        </div>
+        <input type="range" id="seek" min="0" max="1000" value="0" class="seek">
+        <div class="clipbar" id="clipbar"></div>
+        <div class="card">
+          <h4>分配器（total_yaw → 腰 + 台）</h4>
+          <div class="turnbar">
+            <div class="tb"><label>total</label><div class="bar"><i id="tbTotal"></i></div><b id="tvTotal">0°</b></div>
+            <div class="tb"><label>腰</label><div class="bar"><i id="tbWaist" class="waist"></i></div><b id="tvWaist">0°</b></div>
+            <div class="tb"><label>台</label><div class="bar"><i id="tbBase" class="base"></i></div><b id="tvBase">0°</b></div>
+          </div>
+          <div class="kv" id="turnMode"></div>
+        </div>
+        <div class="card">
+          <h4>指标（全程）</h4>
+          <div class="metrics" id="danceMetrics"></div>
+        </div>
+        <div class="card">
+          <h4>强调事件（拍点脉冲）</h4>
+          <div class="evlog" id="evlog"></div>
+        </div>
+      </div>
+
+      <div class="tab-body hide" id="tab-safety">
+        <p class="note">5 段降级剧本的时间线（100 Hz 仿真结果）。</p>
+        <div class="row wrap" id="scenBtns"></div>
+        <div class="card">
+          <h4 id="scenTitle">① 关节受阻</h4>
+          <svg id="scenPlot" viewBox="0 0 480 150" preserveAspectRatio="none"></svg>
+          <div class="evlog" id="scenLog"></div>
+        </div>
+      </div>
+
+      <div class="tab-body hide" id="tab-iface">
+        <p class="note">25 关节 → 总线号 / 计数 / 脉宽 映射（控制层只认这张表）。</p>
+        <div class="tbl-wrap"><table id="jointTable"></table></div>
+        <div class="card">
+          <h4>协议约定</h4>
+          <pre id="proto"></pre>
+        </div>
+      </div>
+    </aside>
+  </main>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

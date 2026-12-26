@@ -1,0 +1,5 @@
+﻿variant,actuators,missing_count,missing,extra,has_waist_yaw,has_base_yaw,has_legs,hip_stance_keys,turn_rule
+FD-R3-FULL,25,0,,,Y,Y,Y,2,full（腰 ≤30 + 台余量，hip stance 按存在的 hip_*_yaw 数生效）
+FD-R3-21,21,4,sh_L_yaw sh_R_yaw hip_L_yaw hip_R_yaw,,Y,Y,Y,0,full（腰 ≤30 + 台余量，hip stance 按存在的 hip_*_yaw 数生效）
+FD-R3-15,15,10,hip_L_pitch hip_L_roll hip_L_yaw knee_L ankle_L hip_R_pitch hip_R_roll hip_R_yaw knee_R ankle_R,,Y,Y,N,0,full（腰 ≤30 + 台余量，hip stance 按存在的 hip_*_yaw 数生效）
+FD-R3-13,13,12,sh_L_yaw sh_R_yaw hip_L_pitch hip_L_roll hip_L_yaw knee_L ankle_L hip_R_pitch hip_R_roll hip_R_yaw knee_R ankle_R,,Y,Y,N,0,full（腰 ≤30 + 台余量，hip stance 按存在的 hip_*_yaw 数生效）

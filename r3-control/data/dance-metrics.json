@@ -1,0 +1,53 @@
+{
+ "frames": 3000,
+ "actuators": 25,
+ "margin_min": 7.42,
+ "margin_p50": 10.36,
+ "margin_dyn_min": 7.42,
+ "margin_dyn_p50": 10.35,
+ "pelvis_z_min": 94.0,
+ "pelvis_z_max": 100.4,
+ "contact_min": 8,
+ "base_w_max": 46.2,
+ "heel_max": 0.62,
+ "clamp_hits": 0,
+ "rate_hits": {
+  "sh_L_pitch": 20,
+  "sh_R_pitch": 20
+ },
+ "clamp_by": {},
+ "sync": {
+  "det_lat_ms": 34.8,
+  "design_p50": -0.4,
+  "design_p95": 4.5,
+  "naive_p50": 173.4,
+  "naive_p95": 177.9,
+  "pred_p50": -1.5,
+  "pred_p95": 5.7
+ },
+ "n_events": 34,
+ "windows": [
+  "sway_soft",
+  "arm_wave",
+  "arm_wave",
+  "pump_up",
+  "pump_up",
+  "accent_sync",
+  "pump_up"
+ ],
+ "level_err": {
+  "L": {
+   "frames_clamped": 0,
+   "max_deg": 0.0
+  },
+  "R": {
+   "frames_clamped": 0,
+   "max_deg": 0.0
+  }
+ },
+ "derate_n": 0,
+ "turn_residual": {
+  "waist_extra_max": 2.55,
+  "base_lag_max": 2.55
+ }
+}
