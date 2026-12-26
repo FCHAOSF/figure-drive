@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FigureDrive FD-R3 · 25 槽位外骨骼机架 · 交互演示</title>
+<style>
+:root{--bg:#0e1216;--pan:#151b21;--line:#243039;--tx:#d7e2ea;--dim:#8ea3b3;
+--or:#e67e22;--te:#1abc9c;--gr:#2e8b57;--rd:#c0392b;--bl:#2c5f8a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:13px/1.55 "Noto Sans CJK SC",system-ui,sans-serif}
+header{padding:10px 16px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+h1{font-size:15px;margin:0;font-weight:600;letter-spacing:.3px}
+.sub{color:var(--dim);font-size:12px}
+main{display:grid;grid-template-columns:1fr 380px;gap:0;height:calc(100vh - 46px)}
+#stage{position:relative;min-width:0}
+canvas{display:block;width:100%;height:100%}
+#hud{position:absolute;left:12px;top:10px;font:12px/1.5 ui-monospace,monospace;color:#b9cddb;pointer-events:none;text-shadow:0 1px 3px #000}
+#hud b{color:#fff;font-weight:600}
+#legend{position:absolute;left:12px;bottom:10px;font-size:11px;color:var(--dim);pointer-events:none}
+#legend i{display:inline-block;width:9px;height:9px;margin-right:4px;border-radius:2px;vertical-align:-1px}
+aside{border-left:1px solid var(--line);overflow-y:auto;background:var(--pan)}
+.sec{border-bottom:1px solid var(--line);padding:10px 12px}
+.sec h2{font-size:12px;margin:0 0 8px;color:#a9bfd0;font-weight:600;letter-spacing:.4px;text-transform:uppercase}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+button{background:#1d262e;color:var(--tx);border:1px solid var(--line);border-radius:4px;padding:4px 9px;cursor:pointer;font:12px inherit}
+button:hover{border-color:#3d5163}
+button.on{background:var(--or);border-color:var(--or);color:#10151a;font-weight:600}
+.sl{display:grid;grid-template-columns:88px 1fr 46px;gap:6px;align-items:center;margin:2px 0;font-size:11px}
+.sl span:first-child{color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl input{width:100%;accent-color:var(--or);height:14px}
+.sl b{text-align:right;font:11px ui-monospace,monospace;color:#cfe0ec}
+table{width:100%;border-collapse:collapse;font-size:11px}
+th,td{text-align:right;padding:2px 3px;border-bottom:1px solid #1c242b}
+th{color:var(--dim);font-weight:500}
+td:first-child,th:first-child{text-align:left}
+tr.hl td{background:#221a12;color:#f0b27a}
+.bad{color:#e57373}.warn{color:#ffb74d}.ok{color:#66bb6a}
+.kv{display:grid;grid-template-columns:112px 1fr;gap:2px 8px;font-size:11.5px}
+.kv span:nth-child(odd){color:var(--dim)}
+.bar{height:5px;background:#1d262e;border-radius:3px;overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--gr)}
+.note{color:var(--dim);font-size:11px;margin-top:6px}
+.pill{font-size:10px;padding:1px 6px;border-radius:9px;border:1px solid var(--line);color:var(--dim)}
+.pill.M{border-color:#7a4a12;color:#e8a45c}.pill.O{border-color:#1d4a44;color:#5fd3bb}
+.pill.S{border-color:#3a3a4a;color:#9b9bb5}
+.mini{font-size:10.5px;color:var(--dim)}
+</style>
+</head>
+<body>
+<header>
+  <h1>FigureDrive FD-R3 · 25 槽位外骨骼机架</h1>
+  <span class="sub">机械侧交互演示 · 与 v3 冻结基线同源（25 槽位 / 400×400 / 450 / 悬吊腿 / 七分区总线）</span>
+</header>
+<main>
+<div id="stage">
+  <canvas id="cv"></canvas>
+  <div id="hud"></div>
+  <div id="legend">
+    <i style="background:#e67e22"></i>舵机
+    <i style="background:#1abc9c"></i>适配件/夹口
+    <i style="background:#6b7f8c"></i>结构件
+    <i style="background:#8d99a6"></i>固定侧
+    <i style="background:#efe0cf"></i>手办
+    &nbsp;绿圈=台面 Ø236 · 红虚线=450 限高 · 蓝框=桌面 400×400
+  </div>
+</div>
+<aside>
+  <div class="sec">
+    <h2>裁剪档位（同一套零件，只降级）</h2>
+    <div class="row" id="masks"></div>
+    <div class="note" id="masknote"></div>
+  </div>
+  <div class="sec">
+    <h2>动作</h2>
+    <div class="row" id="poses"></div>
+    <div class="row" style="margin-top:6px">
+      <button id="play">▶ 播放 dance 30 s</button>
+      <button id="reset">复位</button>
+      <button id="orbit">自动环绕</button>
+    </div>
+  </div>
+  <div class="sec">
+    <h2>实时校核</h2>
+    <div class="kv" id="live"></div>
+  </div>
+  <div class="sec">
+    <h2>关节（松开鼠标即刷新）</h2>
+    <div id="sliders"></div>
+  </div>
+  <div class="sec">
+    <h2>力矩余量（M 级 ≥1.15）</h2>
+    <table id="tq"></table>
+  </div>
+  <div class="sec">
+    <h2>七分区总线 / 跨台线数</h2>
+    <table id="bus"></table>
+  </div>
+  <div class="sec">
+    <h2>姿态最小间隙</h2>
+    <table id="clr"></table>
+  </div>
+</aside>
+</main>
+<script src="data.js"></script>
+<script>
+const {figure:F, parts:PARTS, slots:SLOTS, masks:MASKS, tracks:TR, fps:FPS,
+       poses:POSES, risk:RISK, torque:TQ, clearance:CL, bus:BUS, masks_tbl:MT,
+       summary:SUM, limits:LIM, mech:MECH} = FD;
+
+/* ---------------- 4x4 / 向量 ---------------- */
+const D2R=Math.PI/180;
+const I=()=>[1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1];
+const mul=(A,B)=>{const C=new Array(16);for(let r=0;r<4;r++)for(let c=0;c<4;c++){let s=0;for(let k=0;k<4;k++)s+=A[r*4+k]*B[k*4+c];C[r*4+c]=s}return C};
+const T=(R,t)=>{const M=I();for(let r=0;r<3;r++)for(let c=0;c<3;c++)M[r*4+c]=R[r*3+c];M[3]=t[0];M[7]=t[1];M[11]=t[2];return M};
+function rx(a){const c=Math.cos(a*D2R),s=Math.sin(a*D2R);return [1,0,0,0,c,-s,0,s,c]}
+function ry(a){const c=Math.cos(a*D2R),s=Math.sin(a*D2R);return [c,0,s,0,1,0,-s,0,c]}
+function rz(a){const c=Math.cos(a*D2R),s=Math.sin(a*D2R);return [c,-s,0,s,c,0,0,0,1]}
+function tr(M){return [M[0],M[4],M[8],M[12],M[1],M[5],M[9],M[13],M[2],M[6],M[10],M[14],M[3],M[7],M[11],M[15]]}
+function ap(M,p){return [M[0]*p[0]+M[1]*p[1]+M[2]*p[2]+M[3], M[4]*p[0]+M[5]*p[1]+M[6]*p[2]+M[7], M[8]*p[0]+M[9]*p[1]+M[10]*p[2]+M[11]]}
+function rot(M,v){return [M[0]*v[0]+M[1]*v[1]+M[2]*v[2], M[4]*v[0]+M[5]*v[1]+M[6]*v[2], M[8]*v[0]+M[9]*v[1]+M[10]*v[2]]}
+function mm(A,B){const C=new Array(9);for(let r=0;r<3;r++)for(let c=0;c<3;c++){let s=0;for(let k=0;k<3;k++)s+=A[r*3+k]*B[k*3+c];C[r*3+c]=s}return C}
+
+/* ---------------- FK（与 sim/mech/fdm_model.py 同构） ---------------- */
+function fk(q){
+  const g=s=>q[s]||0, o={};
+  const torsoH=F.torso_h_mm, neckH=F.neck_h_mm, headR=F.head_r_mm;
+  const Rw=mm(rz(g(3)),rx(-g(4)));
+  o.pelvis=T(I(),[0,0,0]);
+  o.wyaw=T(rz(g(3)),[0,0,0]);
+  const Rw16=T(Rw,[0,0,0]);
+  o.torso=Rw16;
+  const neck=ap(Rw16,[0,0,torsoH]);
+  o.neck=T(Rw,[neck[0],neck[1],neck[2]]);
+  const Rh=mm(mm(Rw,rz(g(1))),rx(-g(2)));
+  const headC=[neck[0],neck[1],neck[2]+0];
+  o.head_y=T(mm(Rw,rz(g(1))),[neck[0],neck[1],neck[2]]);
+  const hc=ap(T(Rh,[0,0,0]),[0,0,0]);
+  const hpos=[neck[0]+Rh[2]*neckH,neck[1]+Rh[5]*neckH,neck[2]+Rh[8]*neckH];
+  o.head=T(Rh,hpos);
+  const pts={pelvis:[0,0,0],neck:neck,head_c:hpos,
+    head_top:[hpos[0]+Rh[2]*headR,hpos[1]+Rh[5]*headR,hpos[2]+Rh[8]*headR]};
+  for(const s of ["L","R"]){
+    const sg=s==="L"?-1:1, jy=s==="L"?7:12, jp=s==="L"?5:10, jr=s==="L"?6:11;
+    const Rsh=mm(mm(mm(Rw,rz(g(jy))),rx(g(jp))),ry(g(jr)));
+    const S=[neck[0]+Rw[0]*sg*F.shoulder_offset_mm, neck[1]+Rw[1]*sg*F.shoulder_offset_mm,
+             neck[2]+Rw[2]*sg*F.shoulder_offset_mm-F.shoulder_drop_mm];
+    o["sh_"+s]=T(Rsh,S);
+    o["sh_yaw_"+s]=T(mm(Rw,rz(g(jy))),S);
+    const E=[S[0]+Rsh[2]*(-F.upper_arm_mm),S[1]+Rsh[5]*(-F.upper_arm_mm),S[2]+Rsh[8]*(-F.upper_arm_mm)];
+    const Rel=mm(Rsh,rx(g(s==="L"?8:13)));
+    o["el_"+s]=T(Rel,E);
+    const W=[E[0]+Rel[2]*(-F.fore_arm_mm),E[1]+Rel[5]*(-F.fore_arm_mm),E[2]+Rel[8]*(-F.fore_arm_mm)];
+    const Rwr=mm(Rel,rx(g(s==="L"?9:14)));
+    o["wr_"+s]=T(Rwr,W);
+    pts["S_"+s]=S;pts["E_"+s]=E;pts["W_"+s]=W;
+    pts["H_"+s]=[W[0]+Rwr[2]*(-F.hand_len_mm),W[1]+Rwr[5]*(-F.hand_len_mm),W[2]+Rwr[8]*(-F.hand_len_mm)];
+    const hip=[sg*F.hip_offset_x_mm,0,F.hip_z_mm];
+    const jyaw=s==="L"?17:22, jp2=s==="L"?15:20, jrl=s==="L"?16:21, jk=s==="L"?18:23, ja=s==="L"?19:24;
+    const Ryaw=rz(g(jyaw)); o["hip_"+s]=T(Ryaw,hip);
+    const Rp=mm(Ryaw,rx(g(jp2))); o["hipp_"+s]=T(Rp,hip);
+    const Ra=mm(Rp,ry(g(jrl))); o["hipa_"+s]=T(Ra,hip);
+    const K=[hip[0]+Ra[2]*(-F.thigh_mm),hip[1]+Ra[5]*(-F.thigh_mm),hip[2]+Ra[8]*(-F.thigh_mm)];
+    const Rk=mm(Ra,rx(-g(jk))); o["knee_"+s]=T(Rk,K);
+    const A=[K[0]+Rk[2]*(-F.shank_mm),K[1]+Rk[5]*(-F.shank_mm),K[2]+Rk[8]*(-F.shank_mm)];
+    const Ran=mm(Rk,rx(g(ja))); o["ank_"+s]=T(Ran,A);
+    pts["hip_"+s]=hip;pts["K_"+s]=K;pts["A_"+s]=A;
+    pts["toe_"+s]=ap(T(Ran,[0,0,0]),[0,F.foot_len_mm,-F.ankle_h_mm]);
+    pts["heel_"+s]=ap(T(Ran,[0,0,0]),[0,-F.heel_back_mm,-F.ankle_h_mm]);
+  }
+  // 脚落台面 → 骨盆高度
+  let minz=1e9;
+  for(const s of ["L","R"]){const A=pts["A_"+s],an=o["ank_"+s];
+    for(const hw of [-F.foot_w_mm/2,F.foot_w_mm/2])for(const yy of [-F.heel_back_mm,F.foot_len_mm]){
+      const p=ap(an,[hw,yy,-F.ankle_h_mm]); if(p[2]<minz)minz=p[2];}}
+  const dz=-minz;
+  for(const k in o){o[k][7]+=dz;o[k][11]+=dz;}
+  for(const k in pts){if(Array.isArray(pts[k])&&pts[k].length===3)pts[k][2]+=dz;}
+  pts.dz=dz;
+  return {o,pts};
+}
+
+/* ---------------- 渲染 ---------------- */
+const cv=document.getElementById("cv"), ctx=cv.getContext("2d");
+let VIEW={az:205,el:12,dist:770,tgt:[0,0,8],fov:880};
+let DPR=Math.min(2,window.devicePixelRatio||1);
+function resize(){const r=cv.getBoundingClientRect();cv.width=r.width*DPR;cv.height=r.height*DPR;
+  ctx.setTransform(DPR,0,0,DPR,0,0);}
+window.addEventListener("resize",()=>{resize();draw()});
+function eye(){const a=VIEW.az*D2R,e=VIEW.el*D2R;
+  return [VIEW.tgt[0]+Math.sin(a)*Math.cos(e)*VIEW.dist,
+          VIEW.tgt[1]-Math.cos(a)*Math.cos(e)*VIEW.dist,
+          VIEW.tgt[2]+Math.sin(e)*VIEW.dist];}
+let CAM=null;
+function setCam(){const E=eye();const f=[VIEW.tgt[0]-E[0],VIEW.tgt[1]-E[1],VIEW.tgt[2]-E[2]];
+  const n=Math.hypot(...f);const fw=[f[0]/n,f[1]/n,f[2]/n];
+  let r=[fw[1]*1-0,0-fw[0]*0,-fw[1]*0]; r=[fw[1]*1-fw[2]*0, fw[2]*0-fw[0]*1, fw[0]*0-fw[1]*0];
+  r=[-fw[1],fw[0],0]; const rn=Math.hypot(...r)||1; r=[r[0]/rn,r[1]/rn,r[2]/rn];
+  const u=[fw[1]*r[2]-fw[2]*r[1], fw[2]*r[0]-fw[0]*r[2], fw[0]*r[1]-fw[1]*r[0]];
+  CAM={E,r,u,f:fw};}
+function proj(p){const d=[p[0]-CAM.E[0],p[1]-CAM.E[1],p[2]-CAM.E[2]];
+  const z=Math.max(d[0]*CAM.f[0]+d[1]*CAM.f[1]+d[2]*CAM.f[2],1);
+  const x=(d[0]*CAM.r[0]+d[1]*CAM.r[1]+d[2]*CAM.r[2])/z*VIEW.fov;
+  const y=(d[0]*CAM.u[0]+d[1]*CAM.u[1]+d[2]*CAM.u[2])/z*VIEW.fov;
+  return [cv.width/DPR/2+x, cv.height/DPR/2-y, z];}
+function hex(h){h=h.replace("#","");return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
+const LIGHT=(()=>{const v=[-0.45,-0.55,0.7],n=Math.hypot(...v);return v.map(x=>x/n)})();
+function shade(c,n){const l=Math.abs(n[0]*LIGHT[0]+n[1]*LIGHT[1]+n[2]*LIGHT[2]);
+  const k=0.42+0.62*l;return `rgb(${Math.min(255,c[0]*k)|0},${Math.min(255,c[1]*k)|0},${Math.min(255,c[2]*k)|0})`}
+
+function corners(c,M,h){
+  const R=[M[0],M[4],M[8],M[1],M[5],M[9],M[2],M[6],M[10]];
+  const out=[];
+  for(const sx of [-1,1])for(const sy of [-1,1])for(const sz of [-1,1]){
+    const l=[sx*h[0],sy*h[1],sz*h[2]];
+    out.push([c[0]+R[0]*l[0]+R[3]*l[1]+R[6]*l[2],
+              c[1]+R[1]*l[0]+R[4]*l[1]+R[7]*l[2],
+              c[2]+R[2]*l[0]+R[5]*l[1]+R[8]*l[2]]);}
+  return out;}
+const FACES=[[0,1,3,2],[4,6,7,5],[0,4,5,1],[2,3,7,6],[0,2,6,4],[1,5,7,3]];
+
+function draw(){
+  setCam();
+  const W=cv.width/DPR,H=cv.height/DPR;
+  ctx.fillStyle="#0e1216";ctx.fillRect(0,0,W,H);
+  // 地面 + 台面 + 限高
+  ctx.strokeStyle="#2a3b33";ctx.lineWidth=1;
+  poly2([[-200,-200,-180],[200,-200,-180],[200,200,-180],[-200,200,-180],[-200,-200,-180]],"#243029",0.35);
+  circle3(0,0,0,F.platform_r_mm,"#2e8b57",2,true);
+  circle3(0,0,-180+450,200,"#8a3a3a",1,true);
+  const L=cur();
+  const items=[];
+  for(const p of PARTS){
+    if(p.f==="world"){pushBox(items,p,p.c,[1,0,0,0,1,0,0,0,1],p.col);continue;}
+    const Fm=p.f==="platform"?T(rz(L.q[25]||0),[0,0,0]):L.frames[p.f];
+    if(!Fm)continue;
+    const c=[p.c[0],p.c[1],p.c[2]];
+    const cc=ap(Fm,c);
+    const Rm=[Fm[0],Fm[1],Fm[2],Fm[4],Fm[5],Fm[6],Fm[8],Fm[9],Fm[10]];
+    pushBox(items,p,cc,Rm,(p.id[0]==="R"||p.id[0]==="S")?p.col:p.col);
+  }
+  // 手办
+  const segs=[[L.pts.pelvis,L.pts.neck,F.r_torso_lo*1.12,"#efe0cf"],
+    [L.pts.S_L,L.pts.E_L,F.r_upper_arm,"#efe0cf"],[L.pts.E_L,L.pts.W_L,F.r_fore_arm,"#efe0cf"],
+    [L.pts.W_L,L.pts.H_L,F.r_hand,"#c9a98d"],
+    [L.pts.S_R,L.pts.E_R,F.r_upper_arm,"#efe0cf"],[L.pts.E_R,L.pts.W_R,F.r_fore_arm,"#efe0cf"],
+    [L.pts.W_R,L.pts.H_R,F.r_hand,"#c9a98d"],
+    [L.pts.hip_L,L.pts.K_L,F.r_thigh,"#efe0cf"],[L.pts.K_L,L.pts.A_L,F.r_shank,"#efe0cf"],
+    [L.pts.hip_R,L.pts.K_R,F.r_thigh,"#efe0cf"],[L.pts.K_R,L.pts.A_R,F.r_shank,"#efe0cf"],
+    [L.pts.heel_L,L.pts.toe_L,4.2,"#c9a98d"],[L.pts.heel_R,L.pts.toe_R,4.2,"#c9a98d"]];
+  items.push({sph:[L.pts.pelvis,F.pelvis_r_mm,"#e8d6c2"],z:proj(L.pts.pelvis)[2]});
+  items.push({sph:[L.pts.head_c,F.r_head,"#f2e3d2"],z:proj(L.pts.head_c)[2]});
+  for(const s of segs){
+    const n=5;
+    for(let i=0;i<n;i++){
+      const t=i/(n-1);
+      const p=[s[0][0]+(s[1][0]-s[0][0])*t,s[0][1]+(s[1][1]-s[0][1])*t,s[0][2]+(s[1][2]-s[0][2])*t];
+      items.push({sph:[p,s[2],s[3]],z:proj(p)[2]});
+    }
+  }
+  items.sort((a,b)=>b.z-a.z);
+  for(const it of items){
+    if(it.poly){
+      ctx.beginPath();ctx.moveTo(it.poly[0][0],it.poly[0][1]);
+      for(let i=1;i<it.poly.length;i++)ctx.lineTo(it.poly[i][0],it.poly[i][1]);
+      ctx.closePath();ctx.fillStyle=it.fill;ctx.fill();
+      ctx.strokeStyle=it.edge;ctx.lineWidth=0.5;ctx.stroke();
+    }else{
+      const p=proj(it.sph[0]);
+      const r=it.sph[1]*VIEW.fov/Math.max(p[2],1);
+      if(r<0.4)continue;
+      ctx.beginPath();ctx.arc(p[0],p[1],r,0,7);ctx.fillStyle=it.fill;ctx.fill();
+      ctx.strokeStyle="rgba(150,130,110,.35)";ctx.lineWidth=.5;ctx.stroke();
+    }
+  }
+  hud(L);
+}
+
+function pushBox(items,p,cc,Rm,col){
+  // Rm 为 3x3 行主序
+  const R=[Rm[0],Rm[3],Rm[6],Rm[1],Rm[4],Rm[7],Rm[2],Rm[5],Rm[8]];
+  const vs=[];for(const sx of[-1,1])for(const sy of[-1,1])for(const sz of[-1,1]){
+    const l=[sx*p.h[0],sy*p.h[1],sz*p.h[2]];
+    vs.push([cc[0]+R[0]*l[0]+R[3]*l[1]+R[6]*l[2],
+             cc[1]+R[1]*l[0]+R[4]*l[1]+R[7]*l[2],
+             cc[2]+R[2]*l[0]+R[5]*l[1]+R[8]*l[2]]);}
+  const base=hex(p.col);
+  for(const f of FACES){
+    const a=vs[f[0]],b=vs[f[1]],c=vs[f[2]];
+    let n=[(b[1]-a[1])*(c[2]-a[2])-(b[2]-a[2])*(c[1]-a[1]),
+           (b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2]),
+           (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])];
+    const ln=Math.hypot(...n)||1;n=n.map(x=>x/ln);
+    const ctr=[(vs[f[0]][0]+vs[f[1]][0]+vs[f[2]][0]+vs[f[3]][0])/4,
+               (vs[f[0]][1]+vs[f[1]][1]+vs[f[2]][1]+vs[f[3]][1])/4,
+               (vs[f[0]][2]+vs[f[1]][2]+vs[f[2]][2]+vs[f[3]][2])/4];
+    const vd=[CAM.E[0]-ctr[0],CAM.E[1]-ctr[1],CAM.E[2]-ctr[2]];
+    if(n[0]*vd[0]+n[1]*vd[1]+n[2]*vd[2]<=0)continue;
+    const P2=f.map(i=>proj(vs[i]));
+    items.push({poly:P2,z:(P2[0][2]+P2[1][2]+P2[2][2]+P2[3][2])/4,
+      fill:shade(base,n),edge:"rgba(0,0,0,.45)"});
+  }
+}
+function poly2(pts,fill,alpha){const p=pts.map(proj);ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);
+  for(let i=1;i<p.length;i++)ctx.lineTo(p[i][0],p[i][1]);ctx.closePath();
+  ctx.globalAlpha=alpha;ctx.fillStyle=fill;ctx.fill();ctx.globalAlpha=1;}
+function circle3(cx,cy,cz,r,col,w,closed){const n=56,p=[];
+  for(let i=0;i<=n;i++){const a=i/n*Math.PI*2;p.push([cx+r*Math.cos(a),cy+r*Math.sin(a),cz]);}
+  const q=p.map(proj);ctx.beginPath();ctx.moveTo(q[0][0],q[0][1]);
+  for(let i=1;i<q.length;i++)ctx.lineTo(q[i][0],q[i][1]);
+  ctx.strokeStyle=col;ctx.lineWidth=w;ctx.setLineDash([5,4]);ctx.stroke();ctx.setLineDash([]);}
+
+/* ---------------- 状态 ---------------- */
+let Q={}, MASK=25, PLAY=false, pIdx=0, ORBIT=false, lastT=0, fpsA=[], fpsC=0;
+function homeQ(){const q={};for(const s of SLOTS)q[s.s]=s.home;return q;}
+function applyMask(){
+  for(const s of SLOTS){ if(s.s===25)continue;
+    if(!MASKS[String(MASK)].includes(s.s)) q_off(s.s); }
+}
+function q_off(s){Q[s]=0;}
+function cur(){
+  const q={...Q};
+  // 机械限位（结构卡住控制）
+  for(const s of SLOTS){ if(q[s.s]===undefined)continue;
+    q[s.s]=Math.min(Math.max(q[s.s],s.mlo),s.mhi);}
+  // 未装槽位按 0 处理
+  for(const s of SLOTS){ if(!MASKS[String(MASK)].includes(s.s)&&s.s!==25) q[s.s]=0; }
+  const r=fk(q);
+  return {q,frames:r.o,pts:r.pts};
+}
+
+/* ---------------- HUD ---------------- */
+function hud(L){
+  const p=L.pts;
+  let zmax=-1e9;for(const k in p){if(Array.isArray(p[k])&&p[k].length===3)zmax=Math.max(zmax,p[k][2]);}
+  const tot=SUM.mass?SUM.mass.total_g:0;
+  const mt=MT.find(r=>Number(r["档位"])===MASK)||{};
+  document.getElementById("hud").innerHTML=
+    `整机高 <b>${(Number(mt["整机高_mm"]||0)).toFixed(1)}</b>/450 mm &nbsp; `+
+    `水平包络 <b>${(Number(mt["水平包络_mm"]||0)).toFixed(0)}</b>/400 mm<br>`+
+    `质量 <b>${(SUM.mass?SUM.mass.total_g:0).toFixed(0)}</b> g &nbsp; 槽位 <b>${MASKS[String(MASK)].length}</b>/25 &nbsp; 底座自转 <b>${(L.q[25]||0).toFixed(1)}°</b><br>`+
+    `当前位姿最小结构间隙 <b>${minClear(L)}</b> mm &nbsp; 骨盆高 <b>${L.pts.dz.toFixed(1)}</b> mm`;
+  document.getElementById("live").innerHTML=
+    `<span>整机质量</span><span>${(SUM.mass?SUM.mass.total_g:0).toFixed(0)} g（限 3900）</span>`+
+    `<span>旋转体</span><span>${SUM.mass?SUM.mass.rotor_g:0} g（基线 2450）</span>`+
+    `<span>最小安全余量</span><span class="${(Number(mt["最小安全余量×"]||0))>=1.15?'ok':'warn'}">${mt["最小安全余量×"]||"-"} ×（M 级 ≥1.15）</span>`+
+    `<span>转台倾覆</span><span>${SUM.base.bearing_tipover_Nm} N·m / 额定 ${SUM.base.bearing_rated_Nm}（${SUM.base.margin}×）</span>`+
+    `<span>滑台行程</span><span>${SUM.carriage.travel_mm} mm（膝 110° 需 ${SUM.carriage.knee_110_drop_mm}）</span>`+
+    `<span>回环寿命</span><span class="ok">${SUM.loop.Nf} 次 ≥1e5</span>`+
+    `<span>肩 abduct 下限</span><span>${MECH.sh_abd_lo}°（结构反推）</span>`;
+}
+let CURPOSE="";
+function minClear(L){
+  if(CURPOSE){
+    const row=CL.find(r=>r["姿态"].indexOf(CURPOSE)>=0);
+    if(row) return `<span class="${Number(row["最小间隙_mm"])>=3?'ok':'warn'}">${row["最小间隙_mm"]}</span>`;
+  }
+  const t=pIdx/FPS;
+  const d=FD.clearance_dance||[];
+  let best=null,bd=1e9;
+  for(const r of d){const dt=Math.abs(Number(r["t_s"])-t);if(dt<bd){bd=dt;best=r;}}
+  return best?`<span class="${Number(best["最小间隙_mm"])>=3?'ok':'warn'}">${best["最小间隙_mm"]}</span>`:"—";
+}
+
+/* ---------------- UI ---------------- */
+const POSKEYS=[];
+function buildUI(){
+  const mb=document.getElementById("masks");
+  for(const k of [13,15,21,25]){
+    const b=document.createElement("button");
+    b.textContent=k+" 槽位"+(k===25?"（满配）":"");
+    b.className=k===MASK?"on":"";
+    b.onclick=()=>{MASK=k;Q=homeQ();[...mb.children].forEach(x=>x.className="");
+      b.className="on";document.getElementById("masknote").textContent=
+      `已装 ${MASKS[String(k)].length} 个槽位；未装槽位插入"空位替身件"，外形与接口不变 → 只降级、不重标定。`;
+      buildSliders();draw();};
+    mb.appendChild(b);
+  }
+  const pb=document.getElementById("poses");
+  Object.keys(POSES).forEach(k=>{POSKEYS.push(k);
+    const b=document.createElement("button");b.textContent=k;
+    b.onclick=()=>{Q=homeQ();Object.assign(Q,POSES[k]);PLAY=false;CURPOSE=k;buildSliders();draw();};
+    pb.appendChild(b);});
+  Object.keys(RISK).forEach(k=>{POSKEYS.push(k);
+    const b=document.createElement("button");b.textContent=k;b.style.borderColor="#5a2a2a";
+    b.onclick=()=>{Q=homeQ();Object.assign(Q,RISK[k]);PLAY=false;CURPOSE=k;buildSliders();draw();};
+    pb.appendChild(b);});
+  document.getElementById("play").onclick=e=>{PLAY=!PLAY;CURPOSE="";e.target.classList.toggle("on",PLAY);
+    if(PLAY){pIdx=0;}lastT=performance.now();};
+  document.getElementById("reset").onclick=()=>{PLAY=false;Q=homeQ();buildSliders();draw();};
+  document.getElementById("orbit").onclick=e=>{ORBIT=!ORBIT;e.target.classList.toggle("on",ORBIT);};
+  // 力矩表
+  const tq=document.getElementById("tq");
+  tq.innerHTML="<tr><th>槽位 / 关节</th><th>需求</th><th>上限</th><th>余量</th></tr>"+
+   TQ.map(r=>`<tr class="${Number(r["安全余量×"])<1.3?'hl':''}"><td>${r["槽位"]} ${r["关节"]}</td>
+     <td>${Number(r["需求_Nm"]).toFixed(3)}</td><td>${Number(r["上限_Nm"]).toFixed(2)}</td>
+     <td class="${Number(r["安全余量×"])>=1.15?'ok':'bad'}">${r["安全余量×"]}×</td></tr>`).join("");
+  const bus=document.getElementById("bus");
+  bus.innerHTML="<tr><th>分区</th><th>节点</th><th>线数</th><th>填充</th></tr>"+
+   BUS.map(r=>`<tr><td>${r["分区"]}</td><td>${r["节点数"]}</td><td>${r["线数"]}</td>
+     <td class="${Number(r["填充率_%"])<40?'ok':'bad'}">${r["填充率_%"]}%</td></tr>`).join("");
+  const cl=document.getElementById("clr");
+  cl.innerHTML="<tr><th>姿态</th><th>最小间隙</th><th>件对</th></tr>"+
+   CL.map(r=>`<tr><td>${r["姿态"]}</td><td class="${Number(r["最小间隙_mm"])>=3?'ok':(Number(r["最小间隙_mm"])>=1?'warn':'bad')}">${r["最小间隙_mm"]}</td>
+     <td style="font-size:10px;color:#8ea3b3">${r["件A"]}/${r["件B"]}</td></tr>`).join("");
+  document.getElementById("masknote").textContent=
+    "已装 25 个槽位；13/15/21 档未装槽位插入空位替身件，外形与接口不变 → 只降级、不重标定。";
+  buildSliders();
+}
+function buildSliders(){
+  const box=document.getElementById("sliders");box.innerHTML="";
+  for(const s of SLOTS){
+    if(!MASKS[String(MASK)].includes(s.s))continue;
+    const row=document.createElement("div");row.className="sl";
+    const nm=document.createElement("span");
+    nm.innerHTML=`${s.s} ${s.code}<span class="pill ${s.tier}">${s.tier}</span>`;
+    const inp=document.createElement("input");
+    inp.type="range";inp.min=s.mlo;inp.max=s.mhi;inp.step=0.5;
+    inp.value=(Q[s.s]!==undefined?Q[s.s]:s.home);
+    const val=document.createElement("b");val.textContent=Number(inp.value).toFixed(1);
+    inp.oninput=()=>{Q[s.s]=Number(inp.value);val.textContent=Number(inp.value).toFixed(1);};
+    inp.onchange=()=>{draw();};
+    row.appendChild(nm);row.appendChild(inp);row.appendChild(val);box.appendChild(row);
+  }
+}
+
+/* ---------------- 主循环 ---------------- */
+function loop(t){
+  if(PLAY){
+    const dt=Math.min(80,t-lastT);lastT=t;
+    fpsC+=1;
+    const N=TR["1"].length, step=dt/1000*FPS;
+    pIdx=(pIdx+step)%N;
+    const k=Math.floor(pIdx);
+    for(const key in TR){Q[Number(key)]=TR[key][k];}
+    draw();
+  }else if(ORBIT){
+    VIEW.az+=0.25;draw();
+  }
+  requestAnimationFrame(loop);
+}
+
+Q=homeQ();
+resize();buildUI();draw();
+requestAnimationFrame(t=>{lastT=t;loop(t);});
+window.addEventListener("keydown",e=>{
+  if(e.key==="ArrowLeft"){VIEW.az-=4;draw();}
+  if(e.key==="ArrowRight"){VIEW.az+=4;draw();}
+  if(e.key==="ArrowUp"){VIEW.el=Math.min(70,VIEW.el+3);draw();}
+  if(e.key==="ArrowDown"){VIEW.el=Math.max(-20,VIEW.el-3);draw();}
+});
+let drag=false,lx=0,ly=0;
+cv.addEventListener("mousedown",e=>{drag=true;lx=e.clientX;ly=e.clientY;});
+window.addEventListener("mouseup",()=>drag=false);
+window.addEventListener("mousemove",e=>{if(!drag)return;
+  VIEW.az+=(e.clientX-lx)*0.5;VIEW.el=Math.max(-20,Math.min(75,VIEW.el+(e.clientY-ly)*0.3));
+  lx=e.clientX;ly=e.clientY;draw();});
+cv.addEventListener("wheel",e=>{e.preventDefault();VIEW.dist=Math.max(300,Math.min(1400,VIEW.dist*(1+Math.sign(e.deltaY)*0.08)));draw();},{passive:false});
+</script>
+</body>
+</html>

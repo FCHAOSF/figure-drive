@@ -1,0 +1,78 @@
+{
+ "mass": {
+  "total_g": 3900.0,
+  "rotor_g": 2572.0,
+  "limit_g": 3900.0,
+  "delta_g": 0.0
+ },
+ "torque": {
+  "min_margin": 1.27,
+  "min_margin_slot": 4,
+  "max_demand": 0.142
+ },
+ "joint_count": 24,
+ "base": {
+  "Iz_kgm2": 0.00747,
+  "max_accel_rpm_s": 79.2,
+  "inertia_torque_Nm": 0.062,
+  "bearing_tipover_Nm": 3.6,
+  "bearing_rated_Nm": 5.0,
+  "margin": 1.39
+ },
+ "dance": {
+  "min_clear": 3.01,
+  "pair": "肩 pod 支架 / 肩 abduct 舵机",
+  "at_s": 7.2,
+  "max_width_mm": 371.1,
+  "frames": 100,
+  "limit_hits": {
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "10": 0,
+   "6": 757,
+   "11": 757,
+   "15": 0,
+   "20": 0,
+   "19": 0,
+   "24": 0
+  },
+  "limit_pct": {
+   "3": 0.0,
+   "4": 0.0,
+   "5": 0.0,
+   "10": 0.0,
+   "6": 25.2,
+   "11": 25.2,
+   "15": 0.0,
+   "20": 0.0,
+   "19": 0.0,
+   "24": 0.0
+  }
+ },
+ "carriage": {
+  "travel_mm": 43.5,
+  "knee_110_drop_mm": 43.5
+ },
+ "loop": {
+  "eps": 0.000877,
+  "Nf": "4.79e+07",
+  "pass": true
+ },
+ "full": {
+  "mass": 3732.0,
+  "com": [
+   0.6,
+   -17.9
+  ],
+  "min_clear": 99,
+  "margin": 1.35
+ },
+ "masks": [
+  13,
+  15,
+  21,
+  25
+ ],
+ "runtime_s": 28.7
+}
