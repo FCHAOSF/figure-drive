@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方案 04 · 外骨骼贴身驱动版 — FigureDrive 候选方向</title>
+<style>
+:root{--ink:#161a1d;--mut:#5d6a73;--line:#dde3e8;--soft:#f7f9fb;--acc:#0b5c8a;--warnbg:#fff8e6;--bad:#a12622;--good:#1c6b3c;}
+*{box-sizing:border-box}
+body{margin:0;background:#eceff2;color:var(--ink);font:15.5px/1.78 "Noto Sans CJK SC","Source Han Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;}
+.page{max-width:1040px;margin:0 auto;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px 28px;background:#151a1e;font-size:12.5px}
+nav a{color:#c9d6df;text-decoration:none;padding:3px 10px;border:1px solid #2e3a42;border-radius:999px}
+nav a:hover{background:#243039;color:#fff}
+nav a.on{background:#0b5c8a;border-color:#0b5c8a;color:#fff}
+header{padding:28px 28px 22px;border-bottom:3px solid #161a1d}
+.kicker{font-size:12px;letter-spacing:.16em;color:var(--mut)}
+h1{margin:6px 0 8px;font-size:29px;line-height:1.32}
+.lead{margin:0;color:#37424a}
+.stamp{display:inline-block;margin-top:14px;padding:5px 14px;border-radius:3px;font-size:13px;font-weight:700;letter-spacing:.1em}
+.s-rec{background:var(--good);color:#fff}.s-alt{background:var(--acc);color:#fff}.s-out{background:#8d9298;color:#fff}
+section{padding:24px 28px;border-bottom:1px solid var(--line)}
+h2{font-size:19px;margin:0 0 14px;padding-left:11px;border-left:4px solid var(--acc)}
+h3{font-size:15px;margin:18px 0 8px}
+p{margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 4px}
+th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:700;font-size:13px;color:#2c3a42}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{font-weight:700;background:#f2f6f9;border-top:2px solid #b9c6cf}
+.fig{margin:12px 0 0;border:1px solid var(--line);background:#fbfcfd;padding:10px}
+.fig img,.fig svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.cap{font-size:12.5px;color:var(--mut);margin-top:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);padding:12px 14px;background:#fcfdfe}
+.card b{display:block;font-size:12.5px;color:var(--mut);font-weight:600;margin-bottom:2px}
+.note{background:var(--warnbg);border-left:4px solid #d99a1a;padding:10px 14px;font-size:14px;margin:12px 0;color:#4a3a1a}
+.note b{color:#7a4b00}
+.bad{color:var(--bad);font-weight:600}.good{color:var(--good);font-weight:600}
+.bar{height:8px;background:#e6ebef;border-radius:4px;overflow:hidden;min-width:70px;margin-top:5px}
+.bar i{display:block;height:100%;background:var(--acc)}
+.ok,.mid,.no{display:inline-block;padding:1px 7px;border-radius:3px;font-size:12px;white-space:nowrap}
+.ok{background:#e6f5ec;color:#1c6b3c}.mid{background:#eef3f7;color:#4a5a66}.no{background:#fbeaea;color:#a12622}
+ul{margin:6px 0 6px 20px;padding:0}li{margin:4px 0}
+footer{padding:20px 28px;background:#151a1e;color:#93a3ae;font-size:12.5px;line-height:1.7}
+.two{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="page">
+<nav>
+  <a href="00-对比与推荐.html">00 对比与推荐</a>
+  <a href="01-转台展示版.html">01 转台展示版</a>
+  <a href="02-转台加机械臂.html">02 转台＋机械臂</a>
+  <a href="03-多轴机械臂版.html">03 多轴机械臂</a>
+  <a class="on" href="04-外骨骼版.html">04 外骨骼贴身</a>
+  <a href="05-极简入门版.html">05 极简入门</a>
+</nav>
+
+<header>
+  <div class="kicker">FIGURE DRIVE · 候选方向 04 / 05</div>
+  <h1>外骨骼贴身驱动版：让手办自己的关节动起来</h1>
+  <p class="lead">12 套适配件夹住手办的腰、头、肩、肘、腕，装置带着手办自身关节转动（12 DOF，可扩 16）。<b>唯一能真正"摆出任意姿势"的方案</b>，也是难度、成本与损伤风险最高的一个。¥1,348（1/10 档）。</p>
+  <div class="stamp s-out">淘汰 · 不进产品路线</div>
+  <p class="cap" style="margin-top:10px">S = 55.8；修正 D2 口径后 S′ = 59.8。淘汰的两条硬理由：① <b>1/12 档物理上装不下</b> SCS0009（20×20×30 mm 对 28 mm 长的小臂），覆盖不了 spec 要求的两个比例档；② 通用适配件几乎不可能——这是架构级风险，不是工程优化能解决的。</p>
+</header>
+
+<section>
+  <h2>1 结构形态与自由度</h2>
+  <div class="two">
+    <div>
+      <table>
+        <tr><th style="width:26%">项</th><th>值</th></tr>
+        <tr><td>耦合模式</td><td><b>C3 驱动手办自身关节</b>（力矩施加在手办已有球关节的两侧骨骼上），执行器按 <b>C1 贴身直驱</b> 布置</td></tr>
+        <tr><td>自由度（基线）</td><td><b>12</b>：腰 yaw/pitch 2、头 pan/tilt 2、肩 pitch/roll 2×2、肘 2、腕 2</td></tr>
+        <tr><td>自由度（扩展）</td><td>16：＋腰 roll、＋头 roll、＋肩 yaw ×2；腿部被动（+4 需另做腿托）</td></tr>
+        <tr><td>适配件数量</td><td><b>12 套</b>，每款手办一套（轴位/骨骼尺寸不同 → 不能通用）</td></tr>
+        <tr><td>支撑方式</td><td>背板立柱承担手办自重（手办不靠自己的脚承重，A2 假设），适配件只施加转动力矩</td></tr>
+        <tr><td>底座 / 包络</td><td>280×280 / 含包络 ≈340×340 mm（立柱在背后，正前方不挡脸）</td></tr>
+        <tr><td>整机高度</td><td>≈400 mm（含 1/10 手办）</td></tr>
+        <tr><td>整机质量</td><td>2.8 kg</td></tr>
+        <tr><td>零件数</td><td>≈48 个打印件（12 套适配件共 28 件 ＋ 立柱框架 12 ＋ 底座与控制盒 8），<b>五方案最多</b></td></tr>
+      </table>
+    </div>
+    <div class="fig">
+      <svg viewBox="0 0 520 400" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+        <rect width="520" height="400" fill="#fbfbfb"/>
+        <line x1="30" y1="352" x2="490" y2="352" stroke="#888" stroke-width="2"/>
+        <text x="34" y="368" fill="#888">桌面</text>
+        <!-- 底座 -->
+        <rect x="118" y="322" width="284" height="30" rx="5" fill="#cfd8dc" stroke="#546e7a"/>
+        <text x="128" y="342" fill="#546e7a">底座 280×280（配重腔）</text>
+        <!-- 立柱 -->
+        <rect x="380" y="96" width="26" height="228" fill="#e0e0e0" stroke="#757575"/>
+        <text x="412" y="120" fill="#546e7a">背板立柱</text>
+        <text x="412" y="136" fill="#546e7a">走线＋承重</text>
+        <!-- 横梁到肩 -->
+        <rect x="292" y="158" width="92" height="10" rx="3" fill="#c9d1d6" stroke="#757575"/>
+        <rect x="292" y="236" width="92" height="10" rx="3" fill="#c9d1d6" stroke="#757575"/>
+        <!-- 手办 -->
+        <circle cx="250" cy="118" r="24" fill="#b0bec5" stroke="#607d8b"/>
+        <rect x="230" y="144" width="40" height="96" rx="10" fill="#b0bec5" stroke="#607d8b"/>
+        <line x1="222" y1="162" x2="196" y2="208" stroke="#90a4ae" stroke-width="12" stroke-linecap="round"/>
+        <line x1="196" y1="208" x2="180" y2="250" stroke="#90a4ae" stroke-width="10" stroke-linecap="round"/>
+        <line x1="278" y1="162" x2="304" y2="208" stroke="#90a4ae" stroke-width="12" stroke-linecap="round"/>
+        <line x1="304" y1="208" x2="320" y2="250" stroke="#90a4ae" stroke-width="10" stroke-linecap="round"/>
+        <line x1="242" y1="240" x2="238" y2="300" stroke="#90a4ae" stroke-width="11" stroke-linecap="round"/>
+        <line x1="258" y1="240" x2="262" y2="300" stroke="#90a4ae" stroke-width="11" stroke-linecap="round"/>
+        <line x1="238" y1="300" x2="234" y2="340" stroke="#90a4ae" stroke-width="10" stroke-linecap="round"/>
+        <line x1="262" y1="300" x2="266" y2="340" stroke="#90a4ae" stroke-width="10" stroke-linecap="round"/>
+        <text x="150" y="92" fill="#607d8b">手办（原关节被适配件接管，不打孔）</text>
+        <!-- 12 joints -->
+        <g fill="#fff" stroke="#c62828" stroke-width="2">
+          <circle cx="250" cy="246" r="9"/><circle cx="250" cy="234" r="9"/>
+          <circle cx="250" cy="146" r="9"/><circle cx="250" cy="102" r="9"/>
+          <circle cx="224" cy="160" r="8"/><circle cx="212" cy="166" r="8"/>
+          <circle cx="196" cy="208" r="8"/><circle cx="180" cy="250" r="8"/>
+          <circle cx="276" cy="160" r="8"/><circle cx="288" cy="166" r="8"/>
+          <circle cx="304" cy="208" r="8"/><circle cx="320" cy="250" r="8"/>
+        </g>
+        <g fill="#c62828" font-size="9" text-anchor="middle">
+          <text x="250" y="249">1</text><text x="250" y="237">2</text>
+          <text x="250" y="149">3</text><text x="250" y="105">4</text>
+          <text x="224" y="163">5</text><text x="212" y="169">6</text>
+          <text x="196" y="211">7</text><text x="180" y="253">8</text>
+          <text x="276" y="163">9</text><text x="288" y="169">10</text>
+          <text x="304" y="211">11</text><text x="320" y="253">12</text>
+        </g>
+        <!-- dims -->
+        <line x1="118" y1="382" x2="402" y2="382" stroke="#1976d2" stroke-dasharray="4 3"/>
+        <text x="196" y="396" fill="#1976d2">含包络 340</text>
+        <line x1="470" y1="96" x2="470" y2="352" stroke="#1976d2" stroke-dasharray="4 3"/>
+        <text x="478" y="220" fill="#1976d2">≈400</text>
+      </svg>
+      <div class="cap">图 04-A　结构示意（<b>本页自绘</b>：r1 未出外骨骼方案图，仅 hardware 报告给出 12 DOF 与扭矩模型）。红圈 1–12＝关节编号，与 §2 表一致。</div>
+    </div>
+  </div>
+  <div class="note"><b>它与前三个方案的根本差别：</b>方案 01/02/03 动的是"手办整体"，本方案动的是"手办自己的关节"。这带来唯一一个别人给不了的能力——<b>关节级精确摆姿势（P1 满分）</b>；也带来唯一一个别人没有的风险——<b>把手办掰坏</b>。spec §2.7 已经预置了约束：单关节输出力矩 ≤ 手办关节可承受力矩估计值的 50%（假定 H-07，尚未实测）。</div>
+</section>
+
+<section>
+  <h2>2 执行器与主控配置</h2>
+  <table>
+    <tr><th>编号</th><th>关节</th><th>执行器</th><th class="n">标称</th><th class="n">需求（1/10, 300 g 上限）</th><th class="n">余量</th></tr>
+    <tr><td>1/2</td><td>腰 yaw / pitch</td><td>SCS15</td><td class="n">1.5 N·m</td><td class="n">0.29–0.66 N·m</td><td class="n">2.3–5×</td></tr>
+    <tr><td>3/4</td><td>头 pan / tilt</td><td>SCS0009</td><td class="n">0.15 N·m</td><td class="n">0.092 N·m</td><td class="n">1.6×</td></tr>
+    <tr><td>5/9</td><td>肩 pitch</td><td>SCS0009（300 g 时换 SCS15）</td><td class="n">0.15 N·m</td><td class="n">0.130–0.156 N·m</td><td class="n"><b>1.0–1.15×</b></td></tr>
+    <tr><td>6/10</td><td>肩 roll</td><td>SCS0009（同上）</td><td class="n">0.15 N·m</td><td class="n">0.130–0.156 N·m</td><td class="n"><b>1.0–1.15×</b></td></tr>
+    <tr><td>7/11</td><td>肘</td><td>SCS0009</td><td class="n">0.15 N·m</td><td class="n">0.092 N·m</td><td class="n">1.6×</td></tr>
+    <tr><td>8/12</td><td>腕</td><td>SCS0009</td><td class="n">0.15 N·m</td><td class="n">0.052 N·m</td><td class="n">2.9×</td></tr>
+    <tr><td colspan="6"><b>主控：</b>ESP32-S3 N16R8，100 Hz 运动环 ＋ 12 关节 50 Hz 同步写；<b>总线：</b>单条 3 芯菊花链 1 Mbps、12 节点（1.2 m 长线束跨多个运动关节，需双绞 ＋ 120 Ω 终端）；<b>电源：</b>12 V/8 A；<b>传感：</b>每舵机内置位置/负载/温度 ＋ IMU ＋ INA226。</td></tr>
+  </table>
+  <div class="note"><b>1/12 档装不下的量化理由（本报告的关键交叉验证）：</b>SCS0009 外形 20×20×30 mm、重 20 g；1/12 手办身高 150 mm，上臂长 = 0.186×150 ≈ <b>28 mm</b>、肩宽 ≈35 mm。一个 30 mm 长的舵机装到 28 mm 长的上臂上，物理上不可能——<b>12 个 SCS0009 无法贴身布置于 1/12 手办</b>。要覆盖 1/12 只能换 4–8 g 级微型舵机（¥80–150/只，且多数无位置回读），12 只即 ¥960–1,800，BOM 直接翻倍到 ¥1,750–1,950，且精度掉到开环档。<b>因此本方案实际只能覆盖 1/10（180–220 mm），不满足 spec §2.1 的"两档都适配"。</b></div>
+</section>
+
+<section>
+  <h2>3 控制架构：混合 ＋ 直驱映射（最"简单"的映射，最"难"的标定）</h2>
+  <table>
+    <tr><th style="width:22%">层</th><th>职责</th><th style="width:26%">本方案的特殊负担</th></tr>
+    <tr><td>端侧运动环</td><td>100 Hz 采样→限幅→安全→直驱映射（1:1 查表，无需 IK）</td><td>12 关节同步写，总线单帧 2 ms @1 Mbps，50 Hz 够用</td></tr>
+    <tr><td>端侧安全</td><td>软限位留 3°、堵转 &gt;900 mA/120 ms 回退 2°、逐关节力矩上限</td><td><b>力矩上限必须按"手办关节可承受值 ×50%"设</b>，而该值未知（H-07）</td></tr>
+    <tr><td>标定</td><td>逐关节"手动摆到极限并记录"，写入 rig profile</td><td><b>每换一款手办就要重标定 12 个关节</b>，App 标定向导约 15–20 min</td></tr>
+    <tr><td>伴侣音乐分析</td><td>同方案 01：STFT ＋ 节拍网格 ＋ 四层叠加</td><td>—</td></tr>
+    <tr><td>阻尼套件</td><td>硅胶圈/弹力带把被驱动肢体上的松垮关节阻尼提到 0.02–0.08 N·m</td><td>不加阻尼会出现"肢体滞后摆动"，必须在方案书标注"动作跟随性下降"</td></tr>
+  </table>
+  <div class="fig">
+    <img src="assets/diag-wiring.svg" alt="供电链、母线、接地、急停与 12 节点舵机菊花链">
+    <div class="cap">图 04-B　系统框图（复用 r1 <code>wiring-block-diagram.svg</code>）。这是<b>唯一与图中 12 节点完全对应</b>的方案：ID1/2 腰、ID3/4 头、ID5–8 左臂、ID9–12 右臂，与图中标注逐一吻合。</div>
+  </div>
+  <div class="fig">
+    <img src="assets/diag-topology.svg" alt="上位机 / App / 语音接口拓扑与帧结构">
+    <div class="cap">图 04-C　接口拓扑（复用 r1 <code>interface-topology.svg</code>）：<code>0x10 SET_POSE</code> 是本方案最核心的命令——12 关节一次性给目标角，正是"精确摆姿势"的落地方式。</div>
+  </div>
+</section>
+
+<section>
+  <h2>4 BOM 与量产估算</h2>
+  <p class="cap" style="margin-top:0">按 1/10 档计（1/12 档因执行器换型，BOM 升至 ¥1,750–1,950，见 §2 注释）。口径同前：量产 BOM，人民币，不含打印折旧与工时。</p>
+  <table>
+    <tr><th style="width:24%">科目</th><th>明细</th><th class="n" style="width:14%">金额 ¥</th></tr>
+    <tr><td>执行器</td><td>SCS0009 ×10（¥58）＋ SCS15 ×2（¥78）</td><td class="n">736</td></tr>
+    <tr><td>主控与通信</td><td>ESP32-S3 ¥55、UART 半双工缓冲 ¥8、接插件 ¥35、杂项 ¥25</td><td class="n">123</td></tr>
+    <tr><td>电源与保护</td><td>12 V/8 A ¥75、入口保护 ¥15、DC-DC ¥12、配电 PCB ¥35、电容组 ¥15、线材 ¥25、控制盒 ¥30、风扇 ¥12</td><td class="n">219</td></tr>
+    <tr><td>传感与安全</td><td>QMI8658 IMU ¥15、INA226 ¥13、急停 ¥12</td><td class="n">40</td></tr>
+    <tr><td>机械</td><td>12 套适配件（打印）¥95、背板立柱与框架 ¥55、底座 280×280 ＋ 配重 ¥60、阻尼套件（硅胶圈/弹力带）¥20</td><td class="n">230</td></tr>
+    <tr class="total"><td>合计</td><td>区间 ¥1,250–1,450（1/10 档）；1/12 档 ¥1,750–1,950</td><td class="n">1,348</td></tr>
+  </table>
+  <div class="grid">
+    <div class="card"><b>成本结构的问题</b>执行器占 <b>54.6%</b>（736/1,348），而方案 01 只有 15.6%（165/1,055）。12 个舵机是"每多一个关节就多一份钱"，成本随 DOF 线性上升，没有规模效应；而方案 01/02/03 的转台/臂是"一份机构换多种表现"。</div>
+    <div class="card"><b>量产估算</b>舵机批量 15% 降 ＋ 适配件注塑化 → 稳态 BOM 目标 ¥1,120–1,220（1/10 档），零售 ¥2,240–3,050。已进入 spec C 档（¥1,800–3,500）区间，目标用户从"个人玩家"变成"小工作室"。</div>
+  </div>
+</section>
+
+<section>
+  <h2>5 尺寸与占用 / 噪声</h2>
+  <div class="two">
+    <div>
+      <table>
+        <tr><th>项</th><th class="n">本方案</th><th class="n">spec</th><th>判定</th></tr>
+        <tr><td>底座投影</td><td class="n">280×280</td><td class="n">≤300×300</td><td><span class="ok">达标（余量 2%）</span></td></tr>
+        <tr><td>含包络占用</td><td class="n">340×340</td><td class="n">≤400×400</td><td><span class="ok">达标</span></td></tr>
+        <tr><td>整机高度</td><td class="n">400</td><td class="n">≤450</td><td><span class="ok">达标</span></td></tr>
+        <tr><td>单臂外伸半径</td><td class="n">≤90</td><td class="n">≤90（1/10）</td><td><span class="ok">贴线</span></td></tr>
+        <tr><td>整机质量</td><td class="n">2.8 kg</td><td class="n">≤3 kg</td><td><span class="ok">达标</span></td></tr>
+      </table>
+      <table>
+        <tr><th>工况（@1 m）</th><th class="n">本方案</th><th class="n">spec</th><th>判定</th></tr>
+        <tr><td>怠速</td><td class="n">≤36</td><td class="n">≤35</td><td><span class="mid">超 1 dB</span></td></tr>
+        <tr><td>保持姿势</td><td class="n">43–47</td><td class="n">≤45</td><td><span class="mid">上限超 2 dB</span></td></tr>
+        <tr><td>跳舞</td><td class="n">45–52</td><td class="n">≤50</td><td><span class="mid">上限超 2 dB</span></td></tr>
+        <tr><td>瞬时峰值</td><td class="n">≤55</td><td class="n">≤55</td><td><span class="mid">贴线</span></td></tr>
+      </table>
+    </div>
+    <div class="fig">
+      <img src="assets/diag-box.svg" alt="控制盒布局">
+      <div class="cap">图 04-D　控制盒（复用 r1 <code>control-box-layout.svg</code>）：与 12 节点完全对应，总线口 1（ID1–6）、总线口 2（ID7–12）各 6 路，是最贴合该图的设计。</div>
+    </div>
+  </div>
+  <div class="note"><b>噪声离观众最近的一次：</b>12 只舵机贴在 35–40 mm 宽的手办躯体两侧，声源距观众比转台方案更近、更分散。虽然总声级与方案 01 相近（45–52 vs 43–48），但<b>声源位置高、正对观众</b>，主观感受更明显。这也是 spec A-02 把"保持 43–47"单列的原因——保持姿势时那种"嗡嗡"最容易被视频收进去。</div>
+</section>
+
+<section>
+  <h2>6 功能覆盖</h2>
+  <table>
+    <tr><th style="width:16%">优先级</th><th style="width:22%">场景</th><th style="width:12%">覆盖</th><th>说明</th></tr>
+    <tr><td>P0 主场景</td><td>随音乐跳舞</td><td><span class="ok">完整</span></td><td>手臂真摆、头真转、腰真扭，是"最像手办自己在跳舞"的形态。但没有转台，缺"转身"这个舞姿；D1 只到规格基线 3 分。</td></tr>
+    <tr><td>P1</td><td>摆姿势</td><td><span class="ok">完整（唯一）</span></td><td><b>五方案中唯一能真正"下发一个目标姿态并精确到位"的</b>。这是它存在的全部理由。</td></tr>
+    <tr><td>P2</td><td>App / 网页</td><td><span class="ok">完整</span></td><td>逐关节滑杆 ＋ 姿态保存；换手办后需重跑标定向导。</td></tr>
+    <tr><td>P3</td><td>语音</td><td><span class="ok">完整</span></td><td>"挥挥手""点点头"这类关节级命令最自然。</td></tr>
+    <tr><td>适配范围</td><td>1/12 ＋ 1/10</td><td><span class="no">仅 1/10</span></td><td><b>1/12 档装不下执行器</b>（§2 注释），不满足 spec §2.1。</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>7 七维打分</h2>
+  <table>
+    <tr><th style="width:17%">维度</th><th class="n" style="width:7%">权重</th><th class="n" style="width:6%">分</th><th class="n" style="width:9%">加权</th><th style="width:7%">证据</th><th>依据（对照锚点）</th></tr>
+    <tr><td>D1 跳舞表现力</td><td class="n">25%</td><td class="n">3</td><td class="n">75</td><td>L3</td><td>12 DOF 无转台、肩/腰 ≥180 °/s、节拍 ≤80 ms = 锚点 3（规格基线）。手臂真动是加分，缺转台是减分，<b>正好落在基线档</b>。</td></tr>
+    <tr><td>D2 成本</td><td class="n">20%</td><td class="n">2</td><td class="n">40</td><td>L3</td><td>¥1,348 落在 ¥1,101–1,600 档 ＝ 2 分；1/12 档 ¥1,750–1,950 则接近 2 分下沿。</td></tr>
+    <tr><td>D3 结构复杂度</td><td class="n">15%</td><td class="n">2<span class="bad">→1.6</span></td><td class="n">24</td><td><b>L4</b></td><td>≈48 个打印件（锚点 2：41–60 件），装配 &gt;4 h，且<b>每款手办一套适配件</b>。证据 L4（件数为估计）→ 按规则打 8 折：2×0.8 = 1.6。</td></tr>
+    <tr><td>D4 姿势精度</td><td class="n">15%</td><td class="n">4</td><td class="n">60</td><td>L3</td><td>总线舵机 12 bit 磁编：重复 ≤±1.0°、回差 ≤1.2°、8 h 漂移 ≤1.0° → 锚点 4。不给 5 是因为手办关节摩擦离散（15–45 mN·m）会引入额外滞后。</td></tr>
+    <tr><td>D5 开发工作量</td><td class="n">10%</td><td class="n">2</td><td class="n">20</td><td>L4</td><td>20 人周：机械 6（12 套适配件）/ 固件 5 / 控制 5（标定流程是重活）/ 上位机 4。</td></tr>
+    <tr><td>D6 扩展性</td><td class="n">10%</td><td class="n">5</td><td class="n">50</td><td>L3</td><td>总线加 ID 即扩到 16 DOF；换手办 = 换 <code>figure_profile_t</code> 配置，不改代码不改硬件。</td></tr>
+    <tr><td>D7 风险</td><td class="n">5%</td><td class="n">2</td><td class="n">10</td><td>L3</td><td>关键指标靠"应该能过"：H-07（手办关节可承受力矩）完全未实测，通用适配件在架构上是否成立也未验证 → 锚点 2。</td></tr>
+    <tr class="total"><td>合计</td><td class="n">100%</td><td class="n">—</td><td class="n">279</td><td>—</td><td><b>S = 279 / 5 = 55.8 → 淘汰</b>；修正 D2 口径后 S′ = 59.8 → 仍淘汰</td></tr>
+  </table>
+  <div class="grid">
+    <div class="card"><b>分数条</b>
+      D1 表现力 3 <div class="bar"><i style="width:60%"></i></div>
+      D2 成本 2 <div class="bar"><i style="width:40%"></i></div>
+      D3 结构 1.6 <div class="bar"><i style="width:32%"></i></div>
+      D4 精度 4 <div class="bar"><i style="width:80%"></i></div>
+      D5 工作量 2 <div class="bar"><i style="width:40%"></i></div>
+      D6 扩展 5 <div class="bar"><i style="width:100%"></i></div>
+      D7 风险 2 <div class="bar"><i style="width:40%"></i></div>
+    </div>
+    <div class="card"><b>结论与反转条件</b>
+      <span class="bad">淘汰</span>（S=55.8 / S′=59.8）。<b>但要留住它的能力：</b>P1 精确摆姿势只有它能做到。<br>
+      反转条件①：若 H-07 实测证明手办关节能承受 ≥2× 装置输出力矩，且做出 3 款通用适配件覆盖主流素体，D7 可到 4、D1 可到 4 → S′ 升到 68，进入备选。<br>
+      反转条件②：若能拿到 4 g 级带位置回读的微型总线舵机（¥80 以内），1/12 档成立，D3 与适配范围同时改善 → S′ 可到 72。<br>
+      反转条件③：若产品只服务"1/10 摆拍 + 直播"的小众市场，D2 权重应下调，结论会变。
+    </div>
+  </div>
+  <div class="note"><b>证据等级分布：</b>L3 50% / L4 40% / L2 10%。D3 为 L4 已按规则打 8 折；<b>L4 占比 40% 恰好触及"&gt;40% 标记低置信"的边界</b>——本方案是五者中置信度最低的一份打分，任何结论都应视为方向性判断而非定论。</div>
+</section>
+
+<section>
+  <h2>8 关键风险</h2>
+  <table>
+    <tr><th style="width:26%">风险</th><th style="width:8%">等级</th><th>缓解手段与残余风险</th></tr>
+    <tr><td>掰坏手办关节（H-07 未实测）</td><td><span class="no">架构级</span></td><td>力矩上限设到"估计可承受值 ×50%" ＋ 逐关节电流限幅 ＋ 阻尼套件。但<b>估计值本身未知</b>，缓解手段建立在未验证的假设上——这是它被判 D7=2 的核心原因。</td></tr>
+    <tr><td>通用适配件几乎不可能</td><td><span class="no">架构级</span></td><td>每款手办轴位/骨骼尺寸不同 → 12 套适配件 per 手办。可做"3 款覆盖主流素体"，但用户手里第 4 款就用不了。这是 C3 模式的本质限制，spec §1.6 已明示。</td></tr>
+    <tr><td>1/12 档装不下执行器</td><td><span class="no">高</span></td><td>只能覆盖 1/10（180–220 mm），放弃 1/12。若坚持两档，需换 4–8 g 微型舵机 → BOM +¥400–600 且掉到开环精度。</td></tr>
+    <tr><td>换手办需重标定 12 关节（15–20 min）</td><td><span class="mid">中</span></td><td>App 标定向导 ＋ 逐关节"摆到极限记录"；与 spec 的"单手 10 s 装拆"承诺冲突，需在文案上区分"装"与"标定"。</td></tr>
+    <tr><td>夹具压痕 / 掉漆（贴着涂装面施力）</td><td><span class="mid">中</span></td><td>硅胶内衬 ≥1 mm、夹持力 3–5 N、接触面积 ≥8×8 mm；夹持面不得遮挡面部与涂装高光面。</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>9 适合谁</h2>
+  <div class="grid">
+    <div class="card"><b>适合</b>
+      <ul>
+        <li>定格动画 / 手办评测工作室：要"精确摆一个姿势、保持 8 h、拍完再换下一个"，这是唯一能满足的形态。</li>
+        <li>只玩 1/10 的收藏者：1/10 档（180–220 mm）装得下 SCS0009，方案成立。</li>
+        <li>愿意为"手办自己动"付溢价、且能接受"每款手办配一套适配件"的重度玩家。</li>
+      </ul>
+    </div>
+    <div class="card"><b>不适合</b>
+      <ul>
+        <li>1/12 玩家（140–160 mm）：物理装不下，直接排除。</li>
+        <li>把手办当收藏品、不容许任何损伤风险的用户：C3 模式的本质就是"向手办关节施力"。</li>
+        <li>想要"开箱即用、30 分钟上手"的个人玩家：换手办要重标定 12 个关节。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>10 数字口径与冲突登记</h2>
+  <table>
+    <tr><th style="width:18%">冲突编号</th><th style="width:28%">r1 原文</th><th>本报告处理</th></tr>
+    <tr><td>C-n 执行器尺寸</td><td>hardware r1：基线 10×SCS0009 ＋ 2×SCS15，12 DOF，明确"够用且最小"</td><td>扭矩结论成立（§2.3 的推导正确），但<b>尺寸账没算</b>：SCS0009 长 30 mm &gt; 1/12 上臂 28 mm。本报告据此判定"1/12 档不可行"，BOM 按 1/10 档计。</td></tr>
+    <tr><td>C-o 成本</td><td>hardware r1：档位 B ≈¥1,118（纯电控，无机械结构）</td><td>¥1,118 不含 12 套适配件、背板立柱、底座与配重。补机械 ¥230 → <b>¥1,348</b>。两块可直接相加，不重叠。</td></tr>
+    <tr><td>C-p 噪声</td><td>hardware r1：动作 45–52 / 待机 38–44 dB(A)，标注 0.5 m；spec A-02：1 m 处保持 43–47、跳舞 45–52</td><td><b>以 spec 的 1 m 口径为准</b>（两组数在 1 m 口径下恰好一致，是本报告唯一"两边能对上"的方案）。</td></tr>
+    <tr><td>C-q 装配承诺</td><td>spec §3.1：M1/M2 必须"单手 10 s 内完成手办装拆"</td><td>本方案 12 套适配件逐件卡扣，实测预计 60–90 s；若算上标定则 15–20 min。<b>与本条 spec 冲突，记缺陷。</b></td></tr>
+  </table>
+</section>
+
+<footer>
+  方案 04 · 外骨骼贴身驱动版 ｜ 数据来源：r1 spec v1.0 / hardware r1 v1.0 / control r1 v1.0（r1 结构未出外骨骼方案，结构示意为本页自绘）｜ 汇总版本 v1.0 · 2026-12-26<br>
+  所有成本为量产 BOM 估算（人民币），不含打印折旧与工时；尺寸单位 mm；噪声为 A 计权、正前方 1 m、背景 ≤25 dBA。
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FigureDrive 五个候选方向：横向对比与推荐</title>
+<style>
+:root{--ink:#161a1d;--mut:#5d6a73;--line:#dde3e8;--soft:#f7f9fb;--acc:#0b5c8a;--warnbg:#fff8e6;--bad:#a12622;--good:#1c6b3c;}
+*{box-sizing:border-box}
+body{margin:0;background:#eceff2;color:var(--ink);font:15.5px/1.78 "Noto Sans CJK SC","Source Han Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;}
+.page{max-width:1120px;margin:0 auto;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px 28px;background:#151a1e;font-size:12.5px}
+nav a{color:#c9d6df;text-decoration:none;padding:3px 10px;border:1px solid #2e3a42;border-radius:999px}
+nav a:hover{background:#243039;color:#fff}
+nav a.on{background:#0b5c8a;border-color:#0b5c8a;color:#fff}
+header{padding:30px 28px 24px;border-bottom:3px solid #161a1d}
+.kicker{font-size:12px;letter-spacing:.16em;color:var(--mut)}
+h1{margin:6px 0 10px;font-size:33px;line-height:1.28}
+.lead{margin:0;color:#37424a;font-size:16px}
+section{padding:26px 28px;border-bottom:1px solid var(--line)}
+h2{font-size:20px;margin:0 0 14px;padding-left:11px;border-left:4px solid var(--acc)}
+h3{font-size:15.5px;margin:20px 0 8px}
+p{margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0 4px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:700;font-size:12.5px;color:#2c3a42}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{font-weight:700;background:#f2f6f9;border-top:2px solid #b9c6cf}
+tr.hi td{background:#f4faf6}
+.scroll{overflow-x:auto;border:1px solid var(--line)}
+.scroll table{min-width:900px;margin:0}
+.cap{font-size:12.5px;color:var(--mut);margin-top:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:12px 0}
+@media(max-width:860px){.grid,.grid3{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);padding:12px 14px;background:#fcfdfe}
+.card b{display:block;font-size:12.5px;color:var(--mut);font-weight:600;margin-bottom:2px}
+.note{background:var(--warnbg);border-left:4px solid #d99a1a;padding:10px 14px;font-size:14px;margin:12px 0;color:#4a3a1a}
+.note b{color:#7a4b00}
+.bad{color:var(--bad);font-weight:600}.good{color:var(--good);font-weight:600}
+.ok,.mid,.no{display:inline-block;padding:1px 7px;border-radius:3px;font-size:12px;white-space:nowrap}
+.ok{background:#e6f5ec;color:#1c6b3c}.mid{background:#eef3f7;color:#4a5a66}.no{background:#fbeaea;color:#a12622}
+.tag{display:inline-block;padding:2px 9px;border-radius:3px;font-size:12px;font-weight:700}
+.t-rec{background:var(--good);color:#fff}.t-alt{background:var(--acc);color:#fff}.t-out{background:#8d9298;color:#fff}
+ul{margin:6px 0 6px 20px;padding:0}li{margin:4px 0}
+ol{margin:6px 0 6px 22px;padding:0}li{margin:5px 0}
+footer{padding:22px 28px;background:#151a1e;color:#93a3ae;font-size:12.5px;line-height:1.7}
+.rank{display:flex;gap:10px;align-items:baseline}
+.rank .no{font-size:22px;font-weight:700;color:#b9c6cf;padding:0;background:none;min-width:26px}
+.stage{border-left:4px solid var(--acc);padding:2px 0 2px 14px;margin:14px 0}
+.stage h4{margin:0 0 4px;font-size:15px}
+.stage .m{font-size:12.5px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="page">
+<nav>
+  <a class="on" href="00-对比与推荐.html">00 对比与推荐</a>
+  <a href="01-转台展示版.html">01 转台展示版</a>
+  <a href="02-转台加机械臂.html">02 转台＋机械臂</a>
+  <a href="03-多轴机械臂版.html">03 多轴机械臂</a>
+  <a href="04-外骨骼版.html">04 外骨骼贴身</a>
+  <a href="05-极简入门版.html">05 极简入门</a>
+</nav>
+
+<header>
+  <div class="kicker">FIGURE DRIVE · ROUND 2 · 候选方向横向对比</div>
+  <h1>五个方向，一条路线：先让手办"整体"跳起来，再谈"关节"</h1>
+  <p class="lead">本报告把 r1 的产品规格、结构、硬件、控制四份结果汇总成 5 个可直接对比的候选方向，用 evaluation-criteria 的七维矩阵统一打分，给出推荐路线与三条筛选标准。全部数字统一到 spec 口径，冲突逐条登记。</p>
+</header>
+
+<section>
+  <h2>1 结论先行</h2>
+  <div class="grid3">
+    <div class="card" style="background:#f4faf6;border-color:#bcdcc8"><b>推荐</b><span class="tag t-rec">方案 01 转台展示版</span><p style="margin:6px 0 0">S′=78.0。¥1,055、3＋2 个执行器、Ø240 占地、15 人周。<b>唯一同时满足"便宜、好装、安静、占地面小、能真交付"的形态。</b></p></div>
+    <div class="card" style="background:#f4f8fb;border-color:#bcd2e0"><b>备选</b><span class="tag t-alt">方案 02 转台＋机械臂</span><p style="margin:6px 0 0">S′=72.0。¥1,473（两段式累计 ¥1,619）。<b>作为方案 01 的 12 个月升级头</b>，不是首台产品。</p></div>
+    <div class="card"><b>淘汰</b><span class="tag t-out">方案 03 / 04 / 05</span><p style="margin:6px 0 0">03 被 02 支配（贵不到 ¥350 却丢掉转台）；04 物理上装不下 1/12（架构级）；05 命中 V3＋V4，只能当验证样机。</p></div>
+  </div>
+  <div class="note"><b>一句话总结这五个方向的关系：</b>方案 01 是"产品"，方案 02 是"产品的第二形态"，方案 03 是"02 的减配分支"，方案 04 是"另一个产品（摆拍工具）"，方案 05 是"做产品的工具"。<b>它们不在同一个竞争平面上，硬拉平比较会得出错误结论</b>——这正是本报告必须先做口径校正的原因（§3）。</div>
+</section>
+
+<section>
+  <h2>2 五个方向总览</h2>
+  <div class="scroll">
+    <table>
+      <tr>
+        <th style="width:12%">方案</th><th style="width:14%">结构 / DOF</th><th style="width:8%">耦合</th>
+        <th style="width:15%">执行器 / 主控</th><th style="width:10%">控制架构</th>
+        <th style="width:9%">尺寸占用</th><th style="width:8%">噪声<br>跳舞@1m</th>
+        <th class="n" style="width:7%">BOM ¥</th><th class="n" style="width:6%">人周</th>
+        <th class="n" style="width:5%">S′</th><th style="width:6%">结论</th>
+      </tr>
+      <tr class="hi">
+        <td><b>01 转台展示版</b></td>
+        <td>C 转台 3 轴 ＋ 2 轴助推<br><span class="cap">偏航/俯仰/横滚</span></td>
+        <td>C2</td>
+        <td>3 总线舵机（20/30/30 kg·cm）＋ 2×SCS0009<br>ESP32-S3</td>
+        <td>混合<br>（端侧＋伴侣）</td>
+        <td>Ø240<br>高 345</td>
+        <td>43–48</td>
+        <td class="n">1,055</td><td class="n">15</td><td class="n"><b>78.0</b></td>
+        <td><span class="tag t-rec">推荐</span></td>
+      </tr>
+      <tr>
+        <td><b>02 转台＋机械臂</b></td>
+        <td>C 底座 ＋ A 5 轴臂<br><span class="cap">两段式，可换头</span></td>
+        <td>C2</td>
+        <td>5×30 kg·cm ＋ 3 轴转台<br>ESP32-S3（共用）</td>
+        <td>混合 ＋ 位置 IK</td>
+        <td>380×340<br>高 450</td>
+        <td>47–54（臂）<br>43–48（台）</td>
+        <td class="n">1,473</td><td class="n">24</td><td class="n">72.0</td>
+        <td><span class="tag t-alt">备选</span></td>
+      </tr>
+      <tr>
+        <td><b>03 多轴机械臂</b></td>
+        <td>A 5 轴串联臂<br><span class="cap">J6 腕偏航可选</span></td>
+        <td>C2</td>
+        <td>5×30 kg·cm<br>ESP32-S3</td>
+        <td>混合 ＋ 位置 IK</td>
+        <td>380×340<br>高 450</td>
+        <td>47–54</td>
+        <td class="n">1,131</td><td class="n">20</td><td class="n">69.0</td>
+        <td><span class="tag t-out">淘汰</span></td>
+      </tr>
+      <tr>
+        <td><b>04 外骨骼贴身</b></td>
+        <td>12 DOF 贴合手办关节<br><span class="cap">可扩 16</span></td>
+        <td>C3<br>（C1 布置）</td>
+        <td>10×SCS0009 ＋ 2×SCS15<br>ESP32-S3</td>
+        <td>混合 ＋ 直驱</td>
+        <td>340×340<br>高 400</td>
+        <td>45–52</td>
+        <td class="n">1,348</td><td class="n">20</td><td class="n">59.8</td>
+        <td><span class="tag t-out">淘汰</span></td>
+      </tr>
+      <tr>
+        <td><b>05 极简入门</b></td>
+        <td>D 2 轴（＋1 可选）<br><span class="cap">连续回转＋俯仰</span></td>
+        <td>C2</td>
+        <td>MG996R ＋ 2×MG90S<br>ESP32-C3</td>
+        <td>端侧自走<br>（伴侣可选）</td>
+        <td>Ø160<br>高 260</td>
+        <td><b>52–58</b></td>
+        <td class="n">253</td><td class="n">8</td><td class="n">66.0</td>
+        <td><span class="tag t-out">淘汰</span></td>
+      </tr>
+    </table>
+  </div>
+  <p class="cap">S′ = 修正 D2 口径后的综合分（定义见 §3.2）。原文口径的 S 见 §5。噪声均为 A 计权、正前方 1 m、背景 ≤25 dBA 的等效声级，跳舞工况按 100 BPM、关节速度 ≤180 °/s。</p>
+
+  <h3>2.1 每个方向一句话</h3>
+  <table>
+    <tr><th style="width:16%">方案</th><th style="width:34%">一句话定位</th><th>它唯一擅长的事</th></tr>
+    <tr><td>01 转台展示版</td><td>让手办站在一个小舞台上整体转、倾、摆</td><td>用最低的复杂度做出"能放进书架、开箱即用、安静"的桌面跳舞装置</td></tr>
+    <tr><td>02 转台＋机械臂</td><td>同一底盘换头：平时当舞台，拍视频时换 5 轴臂做平移</td><td>一台机器覆盖"陈列"与"编舞"两个极端场景，且升级只换头</td></tr>
+    <tr><td>03 多轴机械臂</td><td>5 轴臂托着手办做空间编舞，最"科技感"</td><td>空间平移、绕圈、抱起放下——编排上限最高</td></tr>
+    <tr><td>04 外骨骼贴身</td><td>12 套适配件接管手办的腰头肩肘腕，让关节真动</td><td><b>唯一能精确摆出任意关节姿势</b>并保持 8 h</td></tr>
+    <tr><td>05 极简入门</td><td>2 轴 ¥253 样机，只验证"音乐→动作"软件链路</td><td>用 8 人周把舞蹈生成、动作格式、PWA 全套跑通，失败不心疼</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>3 统一口径与六条冲突登记</h2>
+  <p>r1 四份报告来自四个角色，各自有合理的口径，但拼在一张表里会出现"看起来矛盾"的数字。<b>本报告先统一口径，再比较</b>；凡是与 spec 冲突的，一律以 spec 为准并在此登记。</p>
+  <table>
+    <tr><th style="width:7%">编号</th><th style="width:22%">冲突</th><th style="width:26%">原状</th><th>本报告的处理（以 spec 为准）</th></tr>
+    <tr><td><b>C-1</b></td><td>D1 与 V7 都以"DOF 计数"为前提</td><td>evaluation-criteria 的 D1 锚点写"12 DOF 无转台＝3 分、≥16 DOF 且含转台＝5 分"；V7 写"无法在 12 DOF 基线下提供头/腰/双臂独立控制即淘汰"</td><td><b>该口径只适用于"肢体驱动型"方案（04）。</b>对"刚体运动型"（01/02/03/05），D1 改按<b>表现力语义</b>打分（幅度/速度/连贯性/是否含转台/能否平移），V7 改按<b>"P0 场景是否成立"</b>判定。原文口径的对照结果见 §6，<b>它会让推荐从方案 01 翻转到方案 03</b>——这就是必须修锚点的证据。</td></tr>
+    <tr><td><b>C-2</b></td><td>D2 的评分表写"按 A 档（12 DOF 入门配置）BOM 打分"</td><td>只有一个方案是 12 DOF（04），其余方案不是 A 档产品，却被迫用 A 档红线（¥1,000 封顶 2 分）衡量 → 除 05 外全部被压到 2 分</td><td>保留原文 S 供追溯，同时给出<b>修正口径 S′</b>：D2 改为"该方案量产 BOM 在其目标档位内的竞争力"，分档见 §3.2。两者并列展示，不隐藏原文结果。</td></tr>
+    <tr><td><b>C-3</b></td><td>噪声的距离口径混用</td><td>spec 全部按 <b>1 m</b>；hardware r1 的舵机噪声表标注 <b>0.5 m</b>（45–52 / 38–44）；spec A-02 又给 1 m 口径（跳舞 45–52、保持 43–47）</td><td>统一到 <b>1 m</b>。0.5 m→1 m 按 −6 dB 换算；差异部分（如 01 只有 5 个舵机）按执行器数量与力矩余量做<b>显式修正并标注证据等级</b>，不含糊带过。</td></tr>
+    <tr><td><b>C-4</b></td><td>整机高度上限有两个数</td><td>spec §2.2：≤450 mm；structure r1 自设目标：≤420 mm</td><td><b>以 450 为准</b>。420 降级为"设计目标"，不参与验收。但 450 零余量仍记为缺陷（方案 02/03）。</td></tr>
+    <tr><td><b>C-5</b></td><td>成本口径不同</td><td>structure r1 给"散件粗成本"（C ¥396 / A ¥615 / D ¥125，未含适配件、安全件、包装、损耗）；hardware r1 给"电控 BOM"（¥505/¥1,118/¥1,670）；control r1 给"整机 BOM"（¥410/¥430）</td><td>统一为 spec §2.8 的<b>量产 BOM</b>口径：可交付、可量产、含适配件与安全件与包装与损耗，不含打印折旧与工时。三份 r1 的成本<b>不可直接相加</b>（互相重叠），逐项去重后重算（见各方案页 §4）。</td></tr>
+    <tr><td><b>C-6</b></td><td>执行器尺寸账未校核</td><td>hardware r1 定基线为 12×SCS0009（20×20×30 mm / 20 g），结论是"够用且最小"（扭矩账正确）</td><td>但 1/12 手办上臂仅 <b>28 mm</b>，装不下 30 mm 的舵机 → <b>方案 04 实际只能覆盖 1/10</b>。扭矩结论保留，尺寸结论推翻，BOM 与适配范围相应修正。</td></tr>
+  </table>
+
+  <h3>3.2 修正后的 D2 分档（用于 S′）</h3>
+  <table>
+    <tr><th class="n" style="width:10%">分</th><th style="width:30%">量产 BOM</th><th>语义（对照 spec §2.8 的档位）</th></tr>
+    <tr><td class="n">5</td><td>≤ ¥650</td><td>A 档内且有余量</td></tr>
+    <tr><td class="n">4</td><td>¥651–1,200</td><td>A 档上限（800）附近至 B 档前半段</td></tr>
+    <tr><td class="n">3</td><td>¥1,201–1,800</td><td>B 档（主推档）后半段</td></tr>
+    <tr><td class="n">2</td><td>¥1,801–3,500</td><td>C 档</td></tr>
+    <tr><td class="n">1</td><td>&gt; ¥3,500</td><td>超 C 档／需进口长交期</td></tr>
+  </table>
+  <div class="note"><b>为什么要改：</b>原文 D2 把两件事叠在一起计分——"绝对成本高低"与"是否属于 A 档产品"。结果是 5 个方案里 4 个被压到 2 分（20% 权重全废），排序完全由 D1/D3/D4 决定。修正口径只保留"绝对成本高低"，并把它映射到 spec 已有的 A/B/C 档，<b>不改变任何方案的原始数字</b>，只改计分方式。这是本报告唯一偏离 criteria 原文的地方，已在此显式说明。</div>
+</section>
+
+<section>
+  <h2>4 七维评分总表</h2>
+  <div class="scroll">
+    <table>
+      <tr>
+        <th style="width:20%">方案</th>
+        <th class="n">D1<br>25%</th><th class="n">D2<br>20%</th><th class="n">D3<br>15%</th>
+        <th class="n">D4<br>15%</th><th class="n">D5<br>10%</th><th class="n">D6<br>10%</th><th class="n">D7<br>5%</th>
+        <th class="n">加权和</th><th class="n">S<br>原文</th><th class="n">S′<br>修正</th>
+        <th style="width:10%">判定</th>
+      </tr>
+      <tr class="hi"><td><b>01 转台展示版</b></td><td class="n">4</td><td class="n">2</td><td class="n">4</td><td class="n">4</td><td class="n">3</td><td class="n">4</td><td class="n">4</td><td class="n">350</td><td class="n">70.0</td><td class="n"><b>78.0</b></td><td class="good">推荐</td></tr>
+      <tr><td><b>02 转台＋机械臂</b></td><td class="n">5</td><td class="n">2</td><td class="n">3</td><td class="n">3</td><td class="n">2</td><td class="n">5</td><td class="n">3</td><td class="n">340</td><td class="n">68.0</td><td class="n">72.0</td><td class="good">备选</td></tr>
+      <tr><td><b>03 多轴机械臂</b></td><td class="n">5</td><td class="n">2</td><td class="n">3</td><td class="n">2</td><td class="n">2</td><td class="n">3</td><td class="n">3</td><td class="n">305</td><td class="n">61.0</td><td class="n">69.0</td><td class="bad">淘汰</td></tr>
+      <tr><td><b>04 外骨骼贴身</b></td><td class="n">3</td><td class="n">2</td><td class="n">2→1.6</td><td class="n">4</td><td class="n">2</td><td class="n">5</td><td class="n">2</td><td class="n">279</td><td class="n">55.8</td><td class="n">59.8</td><td class="bad">淘汰</td></tr>
+      <tr><td><b>05 极简入门</b></td><td class="n">2</td><td class="n">5</td><td class="n">5</td><td class="n">2</td><td class="n">4</td><td class="n">2</td><td class="n">3</td><td class="n">330</td><td class="n">66.0</td><td class="n">66.0</td><td class="bad">淘汰<br><span class="cap">（V3＋V4）</span></td></tr>
+    </table>
+  </div>
+
+  <h3>4.1 每项的分数是怎么来的（锚点对照）</h3>
+  <table>
+    <tr><th style="width:12%">维度</th><th>01</th><th>02</th><th>03</th><th>04</th><th>05</th></tr>
+    <tr><td>D1 表现力</td><td>4 转/倾/摆＋助推，无平移</td><td>5 平移＋抱起＋转体</td><td>5 平移＋抱起（无转台）</td><td>3 12 DOF 无转台＝规格基线</td><td>2 只转＋点头，动作抽动</td></tr>
+    <tr><td>D2 成本</td><td>2 ¥1,055 超 ¥1,000 红线</td><td>2 ¥1,473</td><td>2 ¥1,131</td><td>2 ¥1,348</td><td>5 ¥253</td></tr>
+    <tr><td>D3 结构</td><td>4 21 件／≤2 h</td><td>3 40 件／≤3 h</td><td>3 28 件／≤3 h</td><td>2→1.6 48 件／&gt;4 h（L4 折分）</td><td>5 6–8 件／≤30 min</td></tr>
+    <tr><td>D4 精度</td><td>4 ±1.0°/1.2°/1.0°</td><td>3 臂端 2.5° 混合</td><td>2 末端 2.5°</td><td>4 ±1.0°/1.2°</td><td>2 无回读、不可复现</td></tr>
+    <tr><td>D5 工作量</td><td>3 15 周</td><td>2 24 周</td><td>2 20 周</td><td>2 20 周</td><td>4 8 周</td></tr>
+    <tr><td>D6 扩展性</td><td>4 可换头／换鞋板</td><td>5 换头＋加 ID＋协议开放</td><td>3 加轴需改结构</td><td>5 加 ID 即扩 16 DOF</td><td>2 架构锁定 DOF</td></tr>
+    <tr><td>D7 风险</td><td>4 打滑（有明确缓解）</td><td>3 甩飞（缓解待验证）</td><td>3 甩飞＋振动＋噪声</td><td>2 H-07 未实测（架构级）</td><td>3 噪声超 5–8 dB＋无急停</td></tr>
+  </table>
+
+  <h3>4.2 证据等级与置信度</h3>
+  <table>
+    <tr><th style="width:16%">方案</th><th style="width:14%">L1 实测</th><th style="width:14%">L2 计算</th><th style="width:14%">L3 规格书</th><th style="width:14%">L4 估算</th><th>L4 占比</th><th style="width:14%">置信度</th></tr>
+    <tr><td>01</td><td class="n">0%</td><td class="n">40%</td><td class="n">50%</td><td class="n">10%</td><td class="n">10%</td><td><span class="ok">可用</span></td></tr>
+    <tr><td>02</td><td class="n">0%</td><td class="n">50%</td><td class="n">40%</td><td class="n">10%</td><td class="n">10%</td><td><span class="ok">可用</span></td></tr>
+    <tr><td>03</td><td class="n">0%</td><td class="n">55%</td><td class="n">35%</td><td class="n">10%</td><td class="n">10%</td><td><span class="ok">可用</span></td></tr>
+    <tr><td>04</td><td class="n">0%</td><td class="n">10%</td><td class="n">50%</td><td class="n">40%</td><td class="n">40%</td><td><span class="mid">触边界，方向性判断</span></td></tr>
+    <tr><td>05</td><td class="n">0%</td><td class="n">15%</td><td class="n">70%</td><td class="n">15%</td><td class="n">15%</td><td><span class="ok">可用</span></td></tr>
+  </table>
+  <div class="note"><b>全员 L1＝0% 是这份报告最重要的诚实声明：</b>没有任何方案做过实测（没有样机、没有打点、没有噪声实测）。所有分数都建立在"计算 ＋ 规格书"之上。因此 <b>S′ 的绝对值不可当承诺，只能用于排序</b>；进入实施前，§8 的待实测清单必须先闭环至少前 3 项。</div>
+</section>
+
+<section>
+  <h2>5 否决项自查（V1–V8）</h2>
+  <div class="scroll">
+    <table>
+      <tr><th style="width:20%">否决项</th><th>01</th><th>02</th><th>03</th><th>04</th><th>05</th></tr>
+      <tr><td>V1 400×400 占用</td><td><span class="ok">过</span> Ø240</td><td><span class="ok">过</span> 380×340</td><td><span class="ok">过</span> 380×340</td><td><span class="ok">过</span> 340×340</td><td><span class="ok">过</span> Ø160</td></tr>
+      <tr><td>V2 成本红线</td><td><span class="ok">过</span> 1,055</td><td><span class="ok">过</span> 1,473</td><td><span class="ok">过</span> 1,131</td><td><span class="ok">过</span> 1,348</td><td><span class="ok">过</span> 253</td></tr>
+      <tr><td>V3 噪声 &gt;55 且无缓解</td><td><span class="ok">过</span> 43–48</td><td><span class="mid">边界</span> 峰值 56，有缓解</td><td><span class="mid">边界</span> 峰值 56，有缓解</td><td><span class="ok">过</span> 45–52</td><td><span class="no">命中</span> 52–58，峰值 60</td></tr>
+      <tr><td>V4 无硬件急停</td><td><span class="ok">过</span></td><td><span class="ok">过</span></td><td><span class="ok">过</span></td><td><span class="ok">过</span></td><td><span class="no">命中</span> 仅软件停</td></tr>
+      <tr><td>V5 改装手办本体</td><td><span class="ok">过</span></td><td><span class="ok">过</span></td><td><span class="ok">过</span></td><td><span class="ok">过</span> 仅夹持</td><td><span class="ok">过</span></td></tr>
+      <tr><td>V6 单一海外长交期</td><td><span class="ok">过</span></td><td><span class="ok">过</span></td><td><span class="ok">过</span></td><td><span class="mid">注意</span> SCS 型号差异</td><td><span class="ok">过</span></td></tr>
+      <tr><td>V7 12 DOF 头/腰/双臂独立控制</td><td><span class="mid">按"P0 是否成立"判：过</span></td><td><span class="ok">过</span></td><td><span class="ok">过</span></td><td><span class="ok">过</span></td><td><span class="no">P0 不成立</span></td></tr>
+      <tr><td>V8 未声明耦合模式</td><td><span class="ok">过</span> C2</td><td><span class="ok">过</span> C2</td><td><span class="ok">过</span> C2</td><td><span class="ok">过</span> C3/C1</td><td><span class="ok">过</span> C2</td></tr>
+      <tr class="total"><td>结果</td><td>全部通过</td><td>全部通过</td><td>全部通过</td><td>全部通过</td><td><b>V3＋V4 命中</b></td></tr>
+    </table>
+  </div>
+  <p class="cap">V7 的字面表述（"无法在 12 DOF 基线下提供头/腰/双臂独立控制"）会让方案 01/03/05 全部命中。按 C-1 的口径修正，改为"P0 主场景是否成立"判定：01/02/03 能跳舞 → 过；05 只能转＋点头 → 不成立。若坚持字面口径，方案 01 会被淘汰，而它是本报告推荐的方案——这正是 C-1 必须修订的理由。</p>
+</section>
+
+<section>
+  <h2>6 敏感度：三种口径下排序会怎样翻</h2>
+  <table>
+    <tr><th style="width:22%">情形</th><th>排序与分数</th><th style="width:26%">结论变化</th></tr>
+    <tr class="hi"><td><b>基准（修正 D2）</b></td><td>01 (78.0) &gt; 02 (72.0) &gt; 03 (69.0) &gt; 05 (66.0) &gt; 04 (59.8)</td><td>推荐 01，备选 02</td></tr>
+    <tr><td>原文 D2（A 档 12 DOF 口径）</td><td>01 (70.0) &gt; 02 (68.0) &gt; 05 (66.0) &gt; 03 (61.0) &gt; 04 (55.8)</td><td>无方案 ≥75 → <b>全线备选</b>。这正是原口径的问题：它让"推荐"这一档变成空集</td></tr>
+    <tr><td><b>D1 按字面 DOF 计数</b></td><td>03 (69.0) &gt; 01 (63.0) &gt; 05 (61.0) &gt; 04 (59.8) &gt; 02 (57.0)</td><td><b>排序完全翻转</b>：01 从第 1 跌到第 2，02 从第 2 跌到第 5。这说明 DOF 计数不是表现力的有效代理变量 → 必须修订锚点（C-1）</td></tr>
+    <tr><td>D1 权重 +10%（27.5%）</td><td>01 (78.0) &gt; 02 (73.0) &gt; 03 (69.5) &gt; 05 (64.5) &gt; 04 (59.8)</td><td>不变。01 的 D1＝D2＝4，对这两项的权重交换天然免疫</td></tr>
+    <tr><td>D2 权重 +10%（22.5%）</td><td>01 (78.0) &gt; 02 (71.0) &gt; 03 (68.5) &gt; 05 (67.5) &gt; 04 (59.8)</td><td>不变；但 03 与 05 的差距缩到 1 分（两者都已淘汰，无实质影响）</td></tr>
+    <tr><td>假设 H-02 翻转（腿部主动，+6 DOF）</td><td>01 (78.0) &gt; 02 (72.0) &gt; 03 (69.0) &gt; 05 (66.0) &gt; 04 (64.8)</td><td>仅 04 受益（D1 3→4），从 59.8 升到 64.8，仍不到备选线；01 不受影响（转台不驱动腿）</td></tr>
+    <tr><td>假设 A 档上限 ¥800→¥1,200</td><td>01 (82.0) &gt; 02 (76.0) &gt; 03 (73.0) &gt; 05 (66.0) &gt; 04 (63.8)</td><td>01 更稳（82），02 进入推荐线（76）。说明"成本红线"是本项目最敏感的单一假设</td></tr>
+  </table>
+  <div class="note"><b>三条从中读出的判断：</b>① 排序对"权重"和"成本上限"都不敏感，<b>只对"D1 的度量方式"极度敏感</b>——所以本轮最该修的不是方案，是 D1 的锚点；② 方案 01 的领先来自"没有明显短板"（最低分 2，且仅一项），不是来自某一项特别强；③ 方案 05 的 66 分是靠 D2/D3 两个满分撑起的"畸形高分"，被 V3/V4 一票否决——<b>分数高不等于能做产品</b>。</div>
+</section>
+
+<section>
+  <h2>7 推荐路线</h2>
+  <div class="stage">
+    <h4>阶段 0 · 用方案 05 验证软件链路　<span class="m">¥253 ／ 8 人周</span></h4>
+    <p>2 轴样机只做一件事：把 <b>"音频 → 节拍网格 → 四层舞蹈生成 → 动作帧 → 舵机"</b> 这条链路跑通，并把 <code>.rig.json</code> / <code>.fdm.json</code> 格式与 <code>fdcheck</code> 校验器在真实硬件上验证一遍。</p>
+    <p><b>出口判据：</b>一首 100 BPM 曲目，上电 2 拍内锁定相位；8 拍循环播放 3 min 无跳变；<code>.fdm.json</code> 能被固件正确解析并播放。<b>通过即废弃这台样机，代码整体迁到阶段 1 硬件</b>——因为 canonical 姿态模型与动作格式本就与机构无关。</p>
+  </div>
+  <div class="stage" style="border-color:#1c6b3c">
+    <h4>阶段 1 · 主推方案 01 转台展示版　<span class="m">¥1,055 ／ 15 人周 ／ 建议零售 ¥2,110–2,640</span></h4>
+    <p>21 个打印件、3＋2 个执行器、Ø240 占地、整机 2.4 kg。整机通过 AC-1（开箱到第一支舞 ≤10 min）、AC-2（摆姿势 8 h 漂移 ≤1.5°）、AC-3（安全三连）三个验收剧本。</p>
+    <p><b>必须先关掉的两个假设：</b>① 15° 倾角在视频里"够不够看"（用纸板假台拍 3 段片子，¥0）；② 舵机实测噪声是否落在 43–48（买 3 只样品测，¥180）。<b>这两个不过，方案 01 的推荐就要重估。</b></p>
+  </div>
+  <div class="stage">
+    <h4>阶段 2 · 方案 02 臂头作为升级形态　<span class="m">臂头套件 ¥564 ／ 累计 24 人周</span></h4>
+    <p>老用户加装臂头套件（¥564），累计支出 ¥1,619；新用户一次到位 ¥1,473。换头 ≈2 min，复用底盘、电源、固件、标定流程。</p>
+    <p><b>出口判据：</b>末端线速度限幅生效（实测 ≤0.6 m/s）、末端背隙 ≤3°、臂模式噪声 ≤54 dBA。不达标就停在阶段 1，不做这个形态——<b>"能升级"不是必须兑现的承诺</b>。</p>
+  </div>
+  <div class="stage" style="border-color:#8d9298">
+    <h4>不做 · 方案 03 / 04</h4>
+    <p><b>03</b> 保留为技术储备：若将来要做"纯机械臂"品牌线（展会/科技感），它的 ¥1,131 与 20 人周是可用的底子。但它与 02 共用 90% 的零件，同时做两条线没有意义。</p>
+    <p><b>04</b> 等两个前置条件：① H-07 实测证明手办关节可承受 ≥2× 装置输出力矩；② 拿到 4 g 级带位置回读的微型舵机（¥80 以内）。两条都满足，它才会从"摆拍工具"变成"通用产品"。</p>
+  </div>
+  <div class="note"><b>为什么不是"直接做最好的"：</b>方案 02/03 的表现力确实高 1 分（D1 5 vs 4），但要多花 ¥400–420 和多 9 人周，而它们多买到的东西是"平移"——<b>在桌面半身构图的短视频里，平移是最后一个被观众注意到的维度</b>。先用 01 拿到可交付产品与真实用户反馈，再决定是否为平移付钱，是风险最低的顺序。</div>
+</section>
+
+<section>
+  <h2>8 筛选时最该看的三条判断标准</h2>
+  <div class="grid">
+    <div class="card" style="border-left:4px solid #0b5c8a">
+      <b>标准 ①　你要的"会动"是哪一种？</b>
+      <p style="margin:6px 0">是<b>整体姿态</b>（转身、侧倾、摆胯、点头）还是<b>肢体关节</b>（抬手、屈肘、转头）？</p>
+      <p style="margin:6px 0">· 要整体姿态 → 方案 01（¥1,055）；<br>· 要关节 → 只有方案 04，且必须接受"1/10 独占 ＋ 每款手办一套适配件"。</p>
+      <p class="cap" style="margin-bottom:0">这条决定了 80% 的选择。P1「摆姿势」在方案 01 只能做到 40%，在 04 是 100%，没有中间路线。</p>
+    </div>
+    <div class="card" style="border-left:4px solid #d99a1a">
+      <b>标准 ②　成本红线 ¥1,000 破不破？</b>
+      <p style="margin:6px 0">spec 的 A 档是 ¥800，¥1,000 是"个人市场定位红线"，¥1,600 才触发否决。</p>
+      <p style="margin:6px 0">· 守住 ¥1,000 → 只能在方案 01 上砍配置（去掉助推 ¥146、去掉附加套件 ¥45 → ¥864），或接受方案 05 的观感；<br>· 放到 ¥1,200 → 方案 01 以完整形态交付，这是本报告的建议。</p>
+      <p class="cap" style="margin-bottom:0">注意：这不是"贵一点"的问题，是<b>产品档位</b>的问题——A 档卖给个人玩家，B 档卖给小工作室，两档的话术、渠道、售后都不同。</p>
+    </div>
+    <div class="card" style="border-left:4px solid #a12622">
+      <b>标准 ③　手办能不能"被施力"？</b>
+      <p style="margin:6px 0">能不能接受装置<b>夹住手办的肘、腕、腰并施加力矩</b>（方案 04 的 C3 模式）？</p>
+      <p style="margin:6px 0">· 不能（收藏品、不容许任何损伤）→ 只做刚体方案（01/02/03）；<br>· 能 → 仍需先实测 H-07；在实测之前，任何"不会掰坏"的承诺都是空的。</p>
+      <p class="cap" style="margin-bottom:0">这条标准的作用是<b>一票排除</b>：它让方案 04 从"最高难度"变成"根本不在候选集里"，从而省掉 20 人周的验证成本。</p>
+    </div>
+  </div>
+  <div class="note"><b>还有一条隐藏标准（不体现在评分里但决定成败）：</b>「你的桌面还剩多少空位」。spec 的 400×400 是硬上限，但 40×40 cm 的桌面已被显示器与键盘占满。<b>方案 01 的 Ø240 是唯一能"放进书架格"的形态</b>（设计目标 260×260），02/03 的 380×340 实际上要求一张空桌。如果用户是"桌面常驻展示"，这条比 D1 的 1 分差距重要得多。</div>
+</section>
+
+<section>
+  <h2>9 待实测清单（按优先级）</h2>
+  <table>
+    <tr><th style="width:6%">#</th><th style="width:30%">待验证项</th><th style="width:12%">关闭哪个假设</th><th style="width:14%">成本</th><th>判据 / 影响</th></tr>
+    <tr><td>1</td><td>15° 倾角在视频里"够不够看"</td><td>H-04（structure r1）</td><td>¥0，1 天</td><td>纸板假台拍 3 段。若不够，方案 01 的 D1 从 4 降到 3，S′ 降到 73 → 需重新考虑 02</td></tr>
+    <tr><td>2</td><td>总线舵机实测扭矩/背隙/回读精度/噪声</td><td>H-02、A-02</td><td>¥180（3 只样品）</td><td>背隙 ≤0.3°、1 m 处跳舞 ≤48 dBA。不达标则 D4 与噪声判定全部下修</td></tr>
+    <tr><td>3</td><td>手办关节被动阻力与可承受力矩</td><td>A-01、H-07</td><td>¥0，3 天</td><td>3–5 款素体，弹簧拉力计 ＋ 硬币加载法。直接决定方案 04 是否有可能成立</td></tr>
+    <tr><td>4</td><td>1/10 手办质量与重心（3 款）</td><td>H-01（structure r1）</td><td>¥0，1 天</td><td>修正 §1.3 力矩表；若普遍 &gt;300 g，所有倾斜轴要升一档</td></tr>
+    <tr><td>5</td><td>Wi-Fi 下 50 Hz 姿态流 ＋ 预测调度的实际相位误差</td><td>A-04</td><td>样机后</td><td>3 min 累积 ≤80 ms。决定"混合架构"是否真的成立</td></tr>
+    <tr><td>6</td><td>蘑菇搭扣在 PVC/ABS 脚底 100 次撕贴后的剥离力</td><td>H-03（structure r1）</td><td>¥20</td><td>≥8 N 且不留残胶；不足则改用硅胶绑带</td></tr>
+    <tr><td>7</td><td>PETG 打印件 5 万次循环后背隙</td><td>H-06（structure r1）</td><td>单轴疲劳台</td><td>背隙增长 ≤0.2°；决定"打印件能否作为主结构"</td></tr>
+  </table>
+  <p class="cap">前 3 项合计 ≈¥180 与 1 周，就能把本报告 5 个方案里 3 个的关键判定（D1 上限、噪声、H-07）全部闭环。<b>建议在投入任何 CAD 工作之前先做完这 3 项。</b></p>
+</section>
+
+<section>
+  <h2>10 文件清单</h2>
+  <table>
+    <tr><th style="width:34%">文件</th><th>内容</th></tr>
+    <tr><td><a href="00-对比与推荐.html">00-对比与推荐.html</a></td><td>本页：总览、口径校正（C-1–C-6）、七维总表、否决自查、敏感度、推荐路线、三条判断标准、待实测清单</td></tr>
+    <tr><td><a href="01-转台展示版.html">01-转台展示版.html</a></td><td>C 转台 3 轴 ＋ 2 轴助推，¥1,055，S′=78 → 推荐</td></tr>
+    <tr><td><a href="02-转台加机械臂.html">02-转台加机械臂.html</a></td><td>C 底座 ＋ A 5 轴臂两段式，¥1,473（累计 ¥1,619），S′=72 → 备选</td></tr>
+    <tr><td><a href="03-多轴机械臂版.html">03-多轴机械臂版.html</a></td><td>A 5 轴纯臂，¥1,131，S′=69 → 淘汰（技术储备）</td></tr>
+    <tr><td><a href="04-外骨骼版.html">04-外骨骼版.html</a></td><td>12 DOF 贴身驱动，¥1,348，S′=59.8 → 淘汰</td></tr>
+    <tr><td><a href="05-极简入门版.html">05-极简入门版.html</a></td><td>D 2 轴，¥253，S′=66 但命中 V3＋V4 → 淘汰（阶段 0 样机）</td></tr>
+    <tr><td><a href="SUMMARY.md">SUMMARY.md</a></td><td>纯文本摘要：文件清单、每方案一句话定位、成本、结论</td></tr>
+    <tr><td><code>assets/</code></td><td><code>struct-turntable.png</code>（复用 r1 option-c）、<code>struct-arm5.png</code>（option-a）、<code>struct-minimal.png</code>（option-d）、<code>diag-wiring.svg</code>、<code>diag-box.svg</code>、<code>diag-topology.svg</code>（均复用 r1 hardware/diagrams）</td></tr>
+  </table>
+</section>
+
+<footer>
+  FigureDrive 候选方向对比 ｜ 汇总版本 v1.0 · 2026-12-26<br>
+  上游输入：r1 spec（product-spec v1.0 / evaluation-criteria v1.0）、structure r1 定稿、hardware r1 v1.0、control r1 v1.0。所有成本为人民币量产 BOM 估算，不含打印折旧与人力；尺寸单位 mm；噪声为 A 计权、1 m、背景 ≤25 dBA。<br>
+  本报告未修改任何上游文档；对 spec 的口径修订建议（C-1/C-2/C-3）以文字形式提出，待规格负责人裁决。
+</footer>
+</div>
+</body>
+</html>

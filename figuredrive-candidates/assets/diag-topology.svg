@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" width="1200" height="820" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <style>
+      .b  { fill:#ffffff; stroke:#2b3a42; stroke-width:1.6; }
+      .bm { fill:#eefbf0; stroke:#3f8f58; stroke-width:2; }
+      .bl { fill:#eaf4ff; stroke:#3d7ea6; stroke-width:1.8; }
+      .bo { fill:#fff1e0; stroke:#c05000; stroke-width:1.8; }
+      .bg { fill:#f3f3f3; stroke:#777; stroke-width:1.4; stroke-dasharray:5 4; }
+      .t  { font-size:13px; fill:#1a1a1a; }
+      .tb { font-size:13px; font-weight:700; fill:#111; }
+      .ts { font-size:11px; fill:#43535c; }
+      .tt { font-size:19px; font-weight:700; fill:#111; }
+      .mono { font-family:'DejaVu Sans Mono',Consolas,monospace; font-size:12px; fill:#111; }
+    </style>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2b3a42"/>
+    </marker>
+    <marker id="ab" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3d7ea6"/>
+    </marker>
+    <marker id="ao" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c05000"/>
+    </marker>
+    <marker id="ag" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3f8f58"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="820" fill="#fff"/>
+  <text class="tt" x="32" y="38">FigureDrive 上位机 / App / 语音 接口拓扑 · v1.0</text>
+
+  <!-- 音频链路 -->
+  <rect class="bo" x="60" y="80" width="180" height="66" rx="4"/>
+  <text class="tb" x="72" y="104">音频源</text>
+  <text class="ts" x="72" y="122">手机 / PC 播放音乐</text>
+  <text class="ts" x="72" y="138">装置本身不作音源</text>
+
+  <rect class="bo" x="60" y="186" width="180" height="66" rx="4"/>
+  <text class="tb" x="72" y="210">特征提取（上位机）</text>
+  <text class="ts" x="72" y="228">FFT 低/中/高能量 + onset</text>
+  <text class="ts" x="72" y="244">BPM → 20 Hz 特征帧</text>
+
+  <line x1="150" y1="146" x2="150" y2="182" stroke="#c05000" stroke-width="2.4" marker-end="url(#ao)"/>
+  <text class="ts" x="158" y="170" fill="#c05000">音频（旁路）</text>
+
+  <!-- 上位机设备 -->
+  <rect class="bl" x="300" y="80" width="130" height="66" rx="4"/>
+  <text class="tb" x="312" y="104">手机 App</text>
+  <text class="ts" x="312" y="122">BLE 直连 / Wi-Fi</text>
+  <text class="ts" x="312" y="138">配网 + 姿势/曲目</text>
+
+  <rect class="bl" x="450" y="80" width="130" height="66" rx="4"/>
+  <text class="tb" x="462" y="104">浏览器控制台</text>
+  <text class="ts" x="462" y="122">WebSocket + REST</text>
+  <text class="ts" x="462" y="138">调参 / 编舞</text>
+
+  <rect class="bl" x="600" y="80" width="140" height="66" rx="4"/>
+  <text class="tb" x="612" y="104">语音子板（可选）</text>
+  <text class="ts" x="612" y="122">I²S 麦克风 + WakeNet</text>
+  <text class="ts" x="612" y="138">默认关闭 + 物理开关</text>
+
+  <rect class="bg" x="760" y="80" width="140" height="66" rx="4"/>
+  <text class="tb" x="772" y="104">云端（可选）</text>
+  <text class="ts" x="772" y="122">MQTT / ASR / OTA</text>
+  <text class="ts" x="772" y="138">断网不影响本地播放</text>
+
+  <!-- 主控 -->
+  <rect class="bm" x="300" y="300" width="600" height="140" rx="5"/>
+  <text class="tb" x="318" y="326">ESP32-S3 主控（N16R8）</text>
+  <text class="ts" x="318" y="348">L1 实时层：二进制帧解析 / 100 Hz 运动环 / 插补与限幅</text>
+  <text class="ts" x="318" y="368">动作混合：预编排动作轨 + 20 Hz 实时特征叠加（80 ms 延迟线补偿）</text>
+  <text class="ts" x="318" y="388">L2 局域层：Wi-Fi（WebSocket/REST）+ BLE GATT，仅做编码转发</text>
+  <text class="ts" x="318" y="408">本地曲库 LittleFS 16 MB · 看门狗 / 急停状态机 / 力矩上限</text>
+
+  <line x1="365" y1="146" x2="365" y2="296" stroke="#3d7ea6" stroke-width="2.2" marker-end="url(#ab)"/>
+  <text class="ts" x="372" y="200">BLE 244 MTU</text>
+
+  <line x1="515" y1="146" x2="515" y2="296" stroke="#3d7ea6" stroke-width="2.2" marker-end="url(#ab)"/>
+  <text class="ts" x="522" y="200">WS 二进制帧</text>
+
+  <line x1="670" y1="146" x2="670" y2="296" stroke="#3d7ea6" stroke-width="2.2" marker-end="url(#ab)"/>
+  <text class="ts" x="677" y="200">0x70 INTENT</text>
+
+  <line x1="830" y1="146" x2="830" y2="296" stroke="#3d7ea6" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#ab)"/>
+  <text class="ts" x="837" y="200">MQTT（可选）</text>
+
+  <!-- 特征 → 主控 -->
+  <polyline points="240,219 272,219 272,330 296,330" fill="none" stroke="#c05000" stroke-width="2.6" marker-end="url(#ao)"/>
+  <text class="ts" x="62" y="290" fill="#c05000">0x60 AUDIO_FEAT 20 Hz（提前 80 ms）</text>
+
+  <!-- 三层职责 -->
+  <rect x="930" y="300" width="240" height="140" rx="5" fill="#fafafa" stroke="#999"/>
+  <text class="tb" x="944" y="324">三层接口职责</text>
+  <text class="ts" x="944" y="348">L1 实时：§5.2 二进制帧，唯一真相源</text>
+  <text class="ts" x="944" y="368">L2 局域：WS/REST/BLE 只做编码转发</text>
+  <text class="ts" x="944" y="388">L3 云端：曲库/诊断/OTA，可完全离线</text>
+  <text class="ts" x="944" y="412">同一帧可走 USB/UART/WS/BLE，协议只定义一次</text>
+
+  <!-- 执行 -->
+  <rect class="bm" x="430" y="510" width="340" height="62" rx="4"/>
+  <text class="tb" x="446" y="534">舵机总线（12 节点）</text>
+  <text class="ts" x="446" y="554">1 Mbps 半双工 · 位置/负载/温度回读</text>
+  <line x1="600" y1="440" x2="600" y2="506" stroke="#3f8f58" stroke-width="3" marker-end="url(#ag)"/>
+  <text class="ts" x="608" y="478">12× 3 线菊花链</text>
+
+  <!-- 帧结构 -->
+  <text class="tb" x="32" y="622">L1 标准帧（little-endian；CRC16-CCITT-FALSE，校验范围 = 偏移 2 起 4+LEN 字节）</text>
+  <g>
+    <rect x="60" y="640" width="50" height="46" fill="#ffe0e0" stroke="#2b3a42"/>
+    <rect x="110" y="640" width="50" height="46" fill="#ffe0e0" stroke="#2b3a42"/>
+    <rect x="160" y="640" width="70" height="46" fill="#e0f0ff" stroke="#2b3a42"/>
+    <rect x="230" y="640" width="60" height="46" fill="#e0f0ff" stroke="#2b3a42"/>
+    <rect x="290" y="640" width="60" height="46" fill="#e0f0ff" stroke="#2b3a42"/>
+    <rect x="350" y="640" width="60" height="46" fill="#e0f0ff" stroke="#2b3a42"/>
+    <rect x="410" y="640" width="620" height="46" fill="#eefbf0" stroke="#2b3a42"/>
+    <rect x="1030" y="640" width="55" height="46" fill="#fff3d0" stroke="#2b3a42"/>
+    <rect x="1085" y="640" width="55" height="46" fill="#fff3d0" stroke="#2b3a42"/>
+  </g>
+  <text class="mono" x="76" y="669">AA</text>
+  <text class="mono" x="126" y="669">55</text>
+  <text class="mono" x="164" y="669">VER|T</text>
+  <text class="mono" x="240" y="669">SEQ</text>
+  <text class="mono" x="300" y="669">CMD</text>
+  <text class="mono" x="360" y="669">LEN</text>
+  <text class="mono" x="560" y="669">PAYLOAD （0 … 192 字节）</text>
+  <text class="mono" x="1036" y="669">CRC_L</text>
+  <text class="mono" x="1091" y="669">CRC_H</text>
+  <text class="ts" x="60" y="634">AA 55 = 同步头　·　VER|T = 版本/类型　·　CMD = 命令字</text>
+
+  <text class="ts" x="60" y="712">TYPE：0=CMD　1=ACK（回填同一 SEQ）　2=EVT（故障/事件上报）　3=STREAM（位姿流 50 Hz）</text>
+  <text class="ts" x="60" y="734">关键命令：0x01 PING · 0x10 SET_POSE · 0x12 PLAY_DANCE · 0x14 EMERGENCY_STOP · 0x20 ZERO · 0x30 GET_STATE · 0x60 AUDIO_FEAT · 0x70 INTENT</text>
+  <text class="ts" x="60" y="756">ACK 格式：TYPE=1，PAYLOAD = status u8 + detail u8；status 0=OK，非 0 见错误码表</text>
+  <text class="ts" x="60" y="778">语音链路：WakeNet 本地唤醒 → 流式 ASR（云端或本地命令词）→ 文本 → 0x70 INTENT → 主控本地意图表 → 动作</text>
+  <text class="ts" x="60" y="800">音乐链路：上位机提前 80 ms 下发 20 Hz 特征帧 → 主控延迟线对齐 → 与预编排动作轨混合 → 音画同步 60–100 ms</text>
+</svg>

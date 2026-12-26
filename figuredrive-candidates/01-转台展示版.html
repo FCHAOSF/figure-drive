@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方案 01 · 转台展示版 — FigureDrive 候选方向</title>
+<style>
+:root{--ink:#161a1d;--mut:#5d6a73;--line:#dde3e8;--soft:#f7f9fb;--acc:#0b5c8a;--warnbg:#fff8e6;--bad:#a12622;--good:#1c6b3c;}
+*{box-sizing:border-box}
+body{margin:0;background:#eceff2;color:var(--ink);font:15.5px/1.78 "Noto Sans CJK SC","Source Han Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;}
+.page{max-width:1040px;margin:0 auto;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px 28px;background:#151a1e;font-size:12.5px}
+nav a{color:#c9d6df;text-decoration:none;padding:3px 10px;border:1px solid #2e3a42;border-radius:999px}
+nav a:hover{background:#243039;color:#fff}
+nav a.on{background:#0b5c8a;border-color:#0b5c8a;color:#fff}
+header{padding:28px 28px 22px;border-bottom:3px solid #161a1d}
+.kicker{font-size:12px;letter-spacing:.16em;color:var(--mut)}
+h1{margin:6px 0 8px;font-size:29px;line-height:1.32}
+.lead{margin:0;color:#37424a}
+.stamp{display:inline-block;margin-top:14px;padding:5px 14px;border-radius:3px;font-size:13px;font-weight:700;letter-spacing:.1em}
+.s-rec{background:var(--good);color:#fff}.s-alt{background:var(--acc);color:#fff}.s-out{background:#8d9298;color:#fff}
+section{padding:24px 28px;border-bottom:1px solid var(--line)}
+h2{font-size:19px;margin:0 0 14px;padding-left:11px;border-left:4px solid var(--acc)}
+h3{font-size:15px;margin:18px 0 8px}
+p{margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 4px}
+th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:700;font-size:13px;color:#2c3a42}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{font-weight:700;background:#f2f6f9;border-top:2px solid #b9c6cf}
+.fig{margin:12px 0 0;border:1px solid var(--line);background:#fbfcfd;padding:10px}
+.fig img{max-width:100%;height:auto;display:block;margin:0 auto}
+.cap{font-size:12.5px;color:var(--mut);margin-top:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);padding:12px 14px;background:#fcfdfe}
+.card b{display:block;font-size:12.5px;color:var(--mut);font-weight:600;margin-bottom:2px}
+.note{background:var(--warnbg);border-left:4px solid #d99a1a;padding:10px 14px;font-size:14px;margin:12px 0;color:#4a3a1a}
+.note b{color:#7a4b00}
+.bad{color:var(--bad);font-weight:600}.good{color:var(--good);font-weight:600}
+.bar{height:8px;background:#e6ebef;border-radius:4px;overflow:hidden;min-width:70px;margin-top:5px}
+.bar i{display:block;height:100%;background:var(--acc)}
+.ok,.mid,.no{display:inline-block;padding:1px 7px;border-radius:3px;font-size:12px;white-space:nowrap}
+.ok{background:#e6f5ec;color:#1c6b3c}.mid{background:#eef3f7;color:#4a5a66}.no{background:#fbeaea;color:#a12622}
+ul{margin:6px 0 6px 20px;padding:0}li{margin:4px 0}
+footer{padding:20px 28px;background:#151a1e;color:#93a3ae;font-size:12.5px;line-height:1.7}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="page">
+<nav>
+  <a href="00-对比与推荐.html">00 对比与推荐</a>
+  <a class="on" href="01-转台展示版.html">01 转台展示版</a>
+  <a href="02-转台加机械臂.html">02 转台＋机械臂</a>
+  <a href="03-多轴机械臂版.html">03 多轴机械臂</a>
+  <a href="04-外骨骼版.html">04 外骨骼贴身</a>
+  <a href="05-极简入门版.html">05 极简入门</a>
+</nav>
+
+<header>
+  <div class="kicker">FIGURE DRIVE · 候选方向 01 / 05</div>
+  <h1>转台展示版：手办站在一个小舞台上，整体转、倾、摆</h1>
+  <p class="lead">C 转台 3 轴（偏航 ±150° ＋ 俯仰 ±15° ＋ 横滚 ±15°），可选 2 轴上臂助推。手办不改装、靠鞋板站立，装置做刚体运动。主跳舞，桌面占用仅 Ø240。</p>
+  <div class="stamp s-rec">推荐 · 主推交付形态</div>
+  <p class="cap" style="margin-top:10px">按 evaluation-criteria 原文 D2 口径（A 档 12 DOF BOM）得 S=70 → 备选；按修正后的 D2 口径（主推档 BOM 对照 B/C 档）得 S′=78 → 推荐。口径冲突见 <a href="00-对比与推荐.html">00 页 C-2</a>。</p>
+</header>
+
+<section>
+  <h2>1 结构形态与自由度</h2>
+  <div class="two">
+    <div>
+      <table>
+        <tr><th style="width:26%">项</th><th>值</th></tr>
+        <tr><td>耦合模式</td><td><b>C2 机架外置</b>（手办整体刚体运动 ＋ 上臂助推为 C2 连杆）</td></tr>
+        <tr><td>自由度</td><td><b>3</b>（J1 偏航 / J2 俯仰 / J3 横滚）＋ <b>2</b> 上臂助推（选配标配均可，本报告按标配计）</td></tr>
+        <tr><td>J1 偏航</td><td>±150° 限位（连续回转需滑环 ¥80–150，列为升级件）</td></tr>
+        <tr><td>J2 俯仰</td><td>±15°（加 300 g 底盘配重可到 ±20°）</td></tr>
+        <tr><td>J3 横滚</td><td>±15°</td></tr>
+        <tr><td>J4/J5 上臂助推</td><td>±45° 摆臂，仅推动上臂、不接管肘腕</td></tr>
+        <tr><td>台面高</td><td>145 mm（含 1/10 手办头顶 ≈ 345 mm）</td></tr>
+        <tr><td>负载</td><td>350 g 组合体（手办 ＋ 适配件）；倾斜轴力矩需求 &lt; 0.2 N·m</td></tr>
+        <tr><td>刚度</td><td>短力臂（≈40 mm）＋ 推力轴承，末端抖动 &lt; 0.5 mm</td></tr>
+        <tr><td>材料 / 零件</td><td>PETG 1.1 kg ＋ 6810ZZ 薄壁轴承；21 个打印件（含助推与控制盒）</td></tr>
+      </table>
+    </div>
+    <div class="fig">
+      <img src="assets/struct-turntable.png" alt="C 转台 3 轴结构示意：底盘 Ø200、台面高 145 mm、J1 偏航 ±150°、J2 俯仰 / J3 横滚">
+      <div class="cap">图 01-A　结构示意（复用 r1 <code>structure/img/option-c.png</code>）：底盘 Ø200、台面 145 mm、俯视 ±150° 回转。</div>
+    </div>
+  </div>
+  <div class="note"><b>为什么不做"每关节一个舵机"：</b>1/12 手办肩宽约 35 mm，12 个执行器无法全部贴身（spec H-04）。转台路线改为"驱动整个人偶的姿态"，用手办的整体转/倾/摆换取"通用性 + 占地 + 成本"三者同时成立——一套机构覆盖 1/12 与 1/10，换手办只换鞋板。</div>
+</section>
+
+<section>
+  <h2>2 执行器与主控配置</h2>
+  <table>
+    <tr><th>关节</th><th>执行器</th><th class="n">标称力矩</th><th class="n">空载速度</th><th>备注</th></tr>
+    <tr><td>J1 转台偏航</td><td>TTL 总线舵机 20 kg·cm</td><td class="n">≈2.0 N·m</td><td class="n">≈400 °/s</td><td>直驱或 1.5:1 带传动；需求 &lt;0.2 N·m，余量 10×</td></tr>
+    <tr><td>J2 俯仰</td><td>TTL 总线舵机 30 kg·cm</td><td class="n">≈2.9 N·m</td><td class="n">≈375 °/s</td><td>同款与 r1 结构 A/C 共用</td></tr>
+    <tr><td>J3 横滚</td><td>TTL 总线舵机 30 kg·cm</td><td class="n">≈2.9 N·m</td><td class="n">≈375 °/s</td><td>—</td></tr>
+    <tr><td>J4/J5 助推</td><td>SCS0009 ×2</td><td class="n">0.15 N·m</td><td class="n">≈600 °/s</td><td>只需克服手办肩关节摩擦（5–20 mN·m）</td></tr>
+    <tr><td colspan="5"><b>主控：</b>ESP32-S3-DevKitC-1（N16R8）单芯片 —— Core0 跑 100 Hz 运动环，Core1 跑 Wi-Fi/BLE/I²S 音频前端；16 MB Flash 放动作库与 PWA 资源。<b>总线：</b>单条 3 芯 TTL 半双工菊花链 1 Mbps，5 个节点。<b>反馈：</b>IMU（台面下方，≥100 Hz）＋ INA226 母线电流 ＋ 每个舵机内置位置/负载/温度。</td></tr>
+  </table>
+  <div class="grid">
+    <div class="card"><b>供电</b>DC 12 V / 6 A（72 W），外置认证砖；峰值 2.5 A。入口反接保护 ＋ TVS ＋ 100 ms 软启动；急停 NC 串 12 V 母线，只切电机电。</div>
+    <div class="card"><b>噪声来源拆解</b>① 舵机齿轮啮合（3 轴常动）② 转台轴承滚动（低频）③ 结构共振（台面薄壁）④ 保持时的 PWM 微抖。对策：S 曲线加减速、台面加肋、保持死区放大到 3–5 µs。</div>
+  </div>
+</section>
+
+<section>
+  <h2>3 控制架构：混合（端侧安全 + 上位机编舞）</h2>
+  <p>沿用 r1 控制结论：<b>运动状态的真相源在端侧，音乐与编排决策的真相源在伴侣</b>；端侧保留全部降级能力，断网退回"端侧自走"，不变砖。</p>
+  <table>
+    <tr><th style="width:20%">层</th><th>职责</th><th style="width:22%">频率 / 载体</th></tr>
+    <tr><td>端侧 · 运动管线</td><td>采样 → 限幅（时间拉伸而非削峰）→ 安全（软限位 3°、电流堵转、热降额）→ 映射 → 指令帧</td><td>100 Hz</td></tr>
+    <tr><td>端侧 · 状态机</td><td>BOOT→SELFTEST→CALIB→IDLE⇄HOLD⇄PLAY；FAULT 拒动；ESTOP 硬件断电</td><td>事件驱动</td></tr>
+    <tr><td>端侧 · 本地兜底</td><td>麦克风 onset 检测（4/4 流行 60–75%）、PLL 相位外推、本地 20 条语音命令词</td><td>16 kHz / 16 ms hop</td></tr>
+    <tr><td>伴侣 · 音乐分析</td><td>STFT → mel → 谱通量 → 节拍网格（DP）→ 段落标签；输出 beat_clock 与特征帧</td><td>20–25 Hz，UDP</td></tr>
+    <tr><td>伴侣 · 编舞</td><td>四层叠加 L0 基础律动 / L1 强调 / L2 编排库 / L3 过渡；时间轴缩放限制 ±12%</td><td>8 拍为决策单位</td></tr>
+    <tr><td>上位机 · PWA</td><td>mDNS 发现、选舞步、拖角度滑杆、标定向导、16 关节实时状态</td><td>WebSocket :8080 ＋ REST</td></tr>
+  </table>
+  <div class="note"><b>音画同步的关键：</b>串行链路物理下限 p95 ≈137 ms（机械跟随占 45–70 ms 不可压），所以不靠"降延迟"，靠<b>提前调度</b>——<code>下发时刻 = 拍点 − 机械延迟 − 网络延迟 − 处理延迟</code>，感知误差降到 ±10 ms。这要求"未来拍点已知"，正是必须带上位机分析的原因。</div>
+  <div class="fig">
+    <img src="assets/diag-topology.svg" alt="上位机 / App / 语音接口拓扑与 L1 帧结构">
+    <div class="cap">图 01-B　系统框图（复用 r1 <code>hardware/diagrams/interface-topology.svg</code>）：三层接口 L1 实时帧 / L2 局域 / L3 可选云端，本方案只启用 L1＋L2。</div>
+  </div>
+  <div class="fig">
+    <img src="assets/diag-wiring.svg" alt="供电链、母线、接地、急停与舵机菊花链接线框图">
+    <div class="cap">图 01-C　电气框图（复用 r1 <code>hardware/diagrams/wiring-block-diagram.svg</code>）。<b>节点映射差异：</b>本方案只装 5 个节点（ID1 偏航、ID2 俯仰、ID3 横滚、ID4/ID5 上臂助推），图中 ID6–ID12 为空位；电源由 12 V/8 A 降为 12 V/6 A。</div>
+  </div>
+</section>
+
+<section>
+  <h2>4 BOM 与量产估算</h2>
+  <p class="cap" style="margin-top:0">口径：人民币，量产 BOM（小批量 100 台），不含 3D 打印折旧、不含人力工时、不含外壳后处理；含小批量加工、线束、测试与包装。售价参考 = BOM × 2.0–2.5（spec §2.8）。</p>
+  <table>
+    <tr><th style="width:22%">科目</th><th>明细</th><th class="n" style="width:14%">金额 ¥</th></tr>
+    <tr><td>结构件</td><td>PETG 1.1 kg、6810ZZ 薄壁轴承、紧固件/热熔螺母、底盘配重钢板</td><td class="n">168</td></tr>
+    <tr><td>手办适配件</td><td>1/12 鞋板、1/10 加宽鞋板（80×80）、腰夹、硅胶内衬、蘑菇搭扣</td><td class="n">95</td></tr>
+    <tr><td>执行器（3 轴）</td><td>20 kg·cm ×1（¥45）＋ 30 kg·cm ×2（¥60）</td><td class="n">165</td></tr>
+    <tr><td>上臂助推（2 轴）</td><td>SCS0009 ×2（¥58）＋ 连杆与软夹爪</td><td class="n">146</td></tr>
+    <tr><td>主控 ＋ 音频</td><td>ESP32-S3 N16R8 ¥55、I²S 麦克风 ¥12、3.5 mm line-in 前级 ¥15</td><td class="n">82</td></tr>
+    <tr><td>电源</td><td>12 V/6 A 认证适配器 ¥55、入口保护/TVS/软启动 ¥18</td><td class="n">73</td></tr>
+    <tr><td>配电与线束</td><td>配电 PCB、JST 接插件、线束、快换弹簧针</td><td class="n">98</td></tr>
+    <tr><td>传感与安全</td><td>IMU ¥15、INA226 ¥13、急停蘑菇头 ¥12、保险丝座 ¥10</td><td class="n">50</td></tr>
+    <tr><td>外壳 / 包装 / 文档</td><td>控制盒、包装、装配说明书与警示卡</td><td class="n">78</td></tr>
+    <tr><td>附加套件</td><td>悬浮颈环（长裙/站立不稳手办）、备件包（夹口硅胶、适配件）</td><td class="n">45</td></tr>
+    <tr><td>杂项与损耗</td><td>按 5.5% 计</td><td class="n">55</td></tr>
+    <tr class="total"><td>合计</td><td>区间 ¥950–1,150（散件价波动 ±10%）</td><td class="n">1,055</td></tr>
+  </table>
+  <div class="grid">
+    <div class="card"><b>与 r1 结构 ¥396 的差额（口径不同，不是涨价）</b>r1 的 ¥396 是"裸 3 轴机构 ＋ 基础电控"的散件粗成本，未含：双档适配件 ¥95、上臂助推 ¥146、传感与安全件 ¥40、控制盒/包装 ¥78、附加套件 ¥45、损耗 ¥55。补齐"可交付化"后为 ¥1,055。</div>
+    <div class="card"><b>量产估算</b>100 台：结构件注塑化后单件可降 ¥60–90；舵机批量采购（≥500 只）单价降 15%；PCB 拼板后单板 ¥22。稳态 BOM 目标 ¥880–950，对应零售 ¥1,760–2,375。</div>
+  </div>
+  <div class="note"><b>成本档位判定：</b>¥1,055 &gt; spec 的 A 档上限 ¥800，且 &gt; ¥1,000 定位红线 → 按 evaluation-criteria §2.3 本维度<b>封顶 2 分</b>并记缺陷。它实际是 B 档（¥800–1,800，spec 定义的主推档）产品，不应按 A 档口径要求。</div>
+</section>
+
+<section>
+  <h2>5 尺寸与占用 / 噪声</h2>
+  <div class="two">
+    <div>
+      <table>
+        <tr><th>项</th><th class="n">本方案</th><th class="n">spec 限值</th><th>判定</th></tr>
+        <tr><td>装置底座投影</td><td class="n">Ø200</td><td class="n">≤300×300</td><td><span class="ok">达标</span></td></tr>
+        <tr><td>含手办与包络</td><td class="n">Ø240</td><td class="n">≤400×400</td><td><span class="ok">余量 2.8×</span></td></tr>
+        <tr><td>整机高度（含 1/10）</td><td class="n">345 mm</td><td class="n">≤450</td><td><span class="ok">达标</span></td></tr>
+        <tr><td>单臂外伸半径</td><td class="n">≤70</td><td class="n">≤70（1/12）</td><td><span class="ok">贴线</span></td></tr>
+        <tr><td>收纳态</td><td class="n">Ø240×200</td><td class="n">≤300×300×200</td><td><span class="ok">达标</span></td></tr>
+        <tr><td>整机质量</td><td class="n">2.4 kg</td><td class="n">≤3 kg</td><td><span class="ok">达标</span></td></tr>
+      </table>
+      <table>
+        <tr><th>工况</th><th class="n">本方案 @1 m</th><th class="n">spec 限值</th><th>判定</th></tr>
+        <tr><td>怠速 / 待连</td><td class="n">≤35 dBA</td><td class="n">≤35</td><td><span class="mid">贴线</span></td></tr>
+        <tr><td>保持姿势</td><td class="n">41–45</td><td class="n">≤45</td><td><span class="ok">达标（上限贴线）</span></td></tr>
+        <tr><td>跳舞 100 BPM</td><td class="n">43–48</td><td class="n">≤50</td><td><span class="ok">达标</span></td></tr>
+        <tr><td>瞬时峰值</td><td class="n">≤52</td><td class="n">≤55</td><td><span class="ok">达标</span></td></tr>
+      </table>
+    </div>
+    <div class="fig">
+      <img src="assets/diag-box.svg" alt="控制盒俯视与侧视分层布局">
+      <div class="cap">图 01-D　控制盒布局（复用 r1 <code>hardware/diagrams/control-box-layout.svg</code>）：200×150×65 mm，功率区/转换区/逻辑区/接口区四分区，星形单点接地，风扇温控（&gt;40 °C 才转）。</div>
+    </div>
+  </div>
+  <div class="note"><b>噪声口径说明：</b>r1 hardware 的"45–52 dB(A)"标注为 0.5 m 处实测区间；spec 全部按 1 m 处验收。换算（距离加倍 −6 dB）后为 39–46 dB(A)@1 m，而 spec A-02 的假定值是 1 m 处跳舞 45–52。两者不一致，<b>本报告统一采用 spec A-02 的 1 m 口径（更保守）</b>，再按"5 个舵机 vs 12 个舵机、力矩余量 10×"下调 2–4 dB，得 43–48。证据等级 L3，需实测。</div>
+</section>
+
+<section>
+  <h2>6 功能覆盖</h2>
+  <table>
+    <tr><th style="width:16%">优先级</th><th style="width:22%">场景</th><th style="width:12%">覆盖</th><th>说明与缺口</th></tr>
+    <tr><td>P0 主场景</td><td>随音乐跳舞</td><td><span class="ok">完整</span></td><td>转/倾/摆/点头，可做扭腰、摆胯、转圈、踉跄；不能平移、不能抬手过肩。四层叠加舞蹈直接可用。</td></tr>
+    <tr><td>P1</td><td>接收命令摆姿势</td><td><span class="mid">部分（约 40%）</span></td><td><b>只能摆"整体朝向 ＋ 上臂 2 轴"</b>：可做"面向左 30°、上身右倾 10°、双手微抬"。屈肘、转头、手腕角度必须人工摆好再上机。这是本方案最大功能缺口。</td></tr>
+    <tr><td>P2</td><td>App / 网页下发指令</td><td><span class="ok">完整</span></td><td>PWA ＋ mDNS 发现 ＋ WebSocket；断线 5 s 重连。</td></tr>
+    <tr><td>P3</td><td>语音命令与互动</td><td><span class="ok">完整</span></td><td>本地唤醒 ＋ 20 条命令词；唤醒到动作 ≤1.2 s。</td></tr>
+    <tr><td>安全三连 AC-3</td><td>防夹 / 急停 / 堵转</td><td><span class="ok">完整</span></td><td>倾角 ≤15° 且台面无外露传动，可触及间隙 ≤8 mm；急停 ≤20 ms 断电机电。</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>7 七维打分</h2>
+  <table>
+    <tr><th style="width:17%">维度</th><th class="n" style="width:7%">权重</th><th class="n" style="width:6%">分</th><th class="n" style="width:9%">加权</th><th style="width:7%">证据</th><th>依据（对照锚点）</th></tr>
+    <tr><td>D1 跳舞表现力</td><td class="n">25%</td><td class="n">4</td><td class="n">100</td><td>L2</td><td>转台 ＋ 双向倾倒 ＋ 2 轴助推，四类舞姿齐备；力矩 &lt;0.2 N·m 使速度不成为限制（可到 300 °/s）；节拍相位靠预测调度 ≤80 ms。不能平移、手臂戏份少，故不给 5。</td></tr>
+    <tr><td>D2 成本</td><td class="n">20%</td><td class="n">2</td><td class="n">40</td><td>L3</td><td>¥1,055 落在"¥801–1,100"区间本应 3 分，但 &gt;¥1,000 定位红线 → 封顶 2（criterion §2.3 明文）。</td></tr>
+    <tr><td>D3 结构复杂度</td><td class="n">15%</td><td class="n">4</td><td class="n">60</td><td>L2</td><td>21 个打印件、紧固件 ≈55、装配 ≈2 h、无攻丝无切割。差 1 分在于加了助推与控制盒后超过"≤15 件/≤40 紧固件"的 5 分线。</td></tr>
+    <tr><td>D4 姿势精度</td><td class="n">15%</td><td class="n">4</td><td class="n">60</td><td>L3</td><td>总线舵机 12 bit 磁编 ＋ 短力臂，装置重复定位 ≤±1.0°、回差 ≤1.2°、8 h 漂移 ≤1.0°。扣 1 分：手办自身肢体角度不可控，整体"姿势精度"打折。</td></tr>
+    <tr><td>D5 开发工作量</td><td class="n">10%</td><td class="n">3</td><td class="n">30</td><td>L4</td><td>15 人周：机械 3 / 固件 4 / 控制 4（3 轴无需 IK）/ 上位机 4。落在 11–16 周档。</td></tr>
+    <tr><td>D6 扩展性</td><td class="n">10%</td><td class="n">4</td><td class="n">40</td><td>L3</td><td>I-HEAD 快换可换 5 轴臂（即方案 02）；换 1/12↔1/10 只换鞋板；加 DOF 需改固件配置与部分结构件。</td></tr>
+    <tr><td>D7 风险</td><td class="n">5%</td><td class="n">4</td><td class="n">20</td><td>L3</td><td>1 项中风险（15° 倾角下脚底打滑，有明确缓解：4 mm 滑槽＋蘑菇搭扣＋2 mm 挡边＋1/10 强制腰夹）；无噪声/合规硬伤。</td></tr>
+    <tr class="total"><td>合计</td><td class="n">100%</td><td class="n">—</td><td class="n">350</td><td>—</td><td><b>S = 350 / 5 = 70.0 → 备选（原文口径）</b>；修正 D2 口径后 S′ = 78.0 → 推荐</td></tr>
+  </table>
+  <div class="grid">
+    <div class="card"><b>分数条</b>
+      D1 表现力 4 <div class="bar"><i style="width:80%"></i></div>
+      D2 成本 2 <div class="bar"><i style="width:40%"></i></div>
+      D3 结构 4 <div class="bar"><i style="width:80%"></i></div>
+      D4 精度 4 <div class="bar"><i style="width:80%"></i></div>
+      D5 工作量 3 <div class="bar"><i style="width:60%"></i></div>
+      D6 扩展 4 <div class="bar"><i style="width:80%"></i></div>
+      D7 风险 4 <div class="bar"><i style="width:80%"></i></div>
+    </div>
+    <div class="card"><b>结论与反转条件</b>
+      <span class="good">推荐</span>（S′=78；原文口径 70 = 备选）。<br>
+      反转条件①：若主场景构图需要"平移/抱起"，D1 不再是 4 而应让位给方案 02/03，本方案降为"入门形态"。<br>
+      反转条件②：若 A 档成本红线 ¥1,000 不放宽，D2 永远 2 分，本方案只能作为 B 档产品，不能称"个人首台"。<br>
+      反转条件③：若按 D1 的<b>DOF 计数字面锚点</b>（3 DOF &lt; 12）打分，D1 = 1，S 跌到 55 → 淘汰（见 00 页 C-1，本报告不采用该口径）。
+    </div>
+  </div>
+  <div class="note"><b>证据等级分布：</b>L2 40% / L3 50% / L4 10%——L4 项（D5 开发工作量）不在"权重 ≥15% 打 8 折"的范围内，无需折分；L4 占比 10% &lt; 40%，<b>不标记低置信</b>。</div>
+</section>
+
+<section>
+  <h2>8 关键风险</h2>
+  <table>
+    <tr><th style="width:24%">风险</th><th style="width:8%">等级</th><th>缓解手段（已写入设计）</th></tr>
+    <tr><td>脚底打滑 / 1/10 整体滑出台面</td><td><span class="no">高</span></td><td>鞋板 2 条 4 mm 滑槽 ＋ 20×20 mm 蘑菇搭扣 ＋ 四周 2 mm 挡边；&gt;15° 或 1/10 档<b>强制腰夹</b>；倾角基线锁 15°（20° 必须加 300 g 配重）。</td></tr>
+    <tr><td>P1「精确摆姿势」达不到</td><td><span class="no">高</span></td><td>产品话术必须限定为"摆整体姿态"；要真实关节姿势只能升级到方案 04。这是功能级缺口，不是工程缺陷。</td></tr>
+    <tr><td>J1 限位走线疲劳（±150° 反复）</td><td><span class="mid">中</span></td><td>线缆回环 ＋ 编织网套，跨关节留 1.5 倍行程余量；滑环（¥80–150）作升级选件，不进基线 BOM。</td></tr>
+    <tr><td>15° 倾角"不够炸"</td><td><span class="mid">中</span></td><td>用角速度而非角度表达重低音；重音段落靠转台快速回转 ＋ 头部跟随；必要时用 20° ＋ 配重档。</td></tr>
+    <tr><td>舵机背隙造成"醉酒感"</td><td><span class="mid">中</span></td><td>选背隙 ≤0.3° 的总线舵机；固件做反向死区前馈补偿。</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>9 适合谁</h2>
+  <div class="grid">
+    <div class="card"><b>适合</b>
+      <ul>
+        <li>个人玩家（主力用户）：有 3–20 个 1/12 / 1/10 手办，想拍"活起来"的桌面短视频；要安静、要装拆不伤涂装、要能放进书架格。</li>
+        <li>桌面常驻展示：不跳舞时它就是一件"展示底座"，不突兀、不挡脸。</li>
+        <li>首次做硬件产品的团队：21 个零件、15 人周，是"能真正交付"的最低复杂度形态。</li>
+      </ul>
+    </div>
+    <div class="card"><b>不适合</b>
+      <ul>
+        <li>需要"抬手、屈肘、转头"这类关节级姿势的用户 → 方案 04。</li>
+        <li>需要"平移、绕圈巡游、把 1/10 抱起来"的镜头 → 方案 02/03。</li>
+        <li>想用它做定格动画/影视级表演的用户：15° 倾角与 3 DOF 的表达上限明确不够。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>10 数字口径与冲突登记（本页 vs r1 原文）</h2>
+  <table>
+    <tr><th style="width:18%">冲突编号</th><th style="width:26%">r1 原文</th><th>本报告处理</th></tr>
+    <tr><td>C-a 成本</td><td>structure r1：C 方案 ≈¥396（区间 350–480）</td><td>¥396 为"裸机构 ＋ 基础电控"散件粗成本；本报告按 spec 的"量产 BOM"口径补齐适配件/助推/安全件/控制盒/包装/损耗 → <b>¥1,055</b>。差额已在 §4 逐项列出，可核对。</td></tr>
+    <tr><td>C-b 总高</td><td>structure r1 自设目标 ≤420 mm｜spec §2.2 ≤450 mm</td><td><b>以 spec 450 为准</b>。本方案 345 mm，两种口径都达标。</td></tr>
+    <tr><td>C-c 噪声</td><td>hardware r1：动作 45–52 / 待机 38–44 dB(A)，标注 0.5 m</td><td>spec 全按 1 m 验收。<b>以 spec 口径为准</b>（A-02：1 m 处跳舞 45–52、保持 43–47），再按舵机数量与力矩余量下调 → 43–48 / 41–45。证据 L3。</td></tr>
+    <tr><td>C-d DOF</td><td>structure r1：C = 3 DOF；r1 未含上臂助推</td><td>本报告把 r1 §1.1 提到的"二期可选 2 个手臂助推舵机"提为标配（否则主跳舞时手臂完全静止，观感明显吃亏），DOF 记为 <b>3 ＋ 2</b>，成本 +¥146。</td></tr>
+    <tr><td>C-e 评分口径</td><td>evaluation-criteria D1 锚点与 V7 否决项均以"12 DOF 肢体驱动"为前提</td><td>对刚体运动型方案不适用。本报告 D1 按"表现力语义"打分、V7 按"P0 场景是否成立"判定，并把口径缺陷作为 C-1 提交 spec 修订（详见 00 页）。</td></tr>
+  </table>
+</section>
+
+<footer>
+  方案 01 · 转台展示版 ｜ 数据来源：r1 spec v1.0 / structure r1 定稿 / hardware r1 v1.0 / control r1 v1.0 ｜ 汇总版本 v1.0 · 2026-12-26<br>
+  本页所有成本为量产 BOM 估算（人民币），不含打印折旧与工时；所有尺寸单位 mm；噪声均为 A 计权、正前方 1 m、背景 ≤25 dBA。
+</footer>
+</div>
+</body>
+</html>

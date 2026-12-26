@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方案 05 · 极简入门版 — FigureDrive 候选方向</title>
+<style>
+:root{--ink:#161a1d;--mut:#5d6a73;--line:#dde3e8;--soft:#f7f9fb;--acc:#0b5c8a;--warnbg:#fff8e6;--bad:#a12622;--good:#1c6b3c;}
+*{box-sizing:border-box}
+body{margin:0;background:#eceff2;color:var(--ink);font:15.5px/1.78 "Noto Sans CJK SC","Source Han Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;}
+.page{max-width:1040px;margin:0 auto;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px 28px;background:#151a1e;font-size:12.5px}
+nav a{color:#c9d6df;text-decoration:none;padding:3px 10px;border:1px solid #2e3a42;border-radius:999px}
+nav a:hover{background:#243039;color:#fff}
+nav a.on{background:#0b5c8a;border-color:#0b5c8a;color:#fff}
+header{padding:28px 28px 22px;border-bottom:3px solid #161a1d}
+.kicker{font-size:12px;letter-spacing:.16em;color:var(--mut)}
+h1{margin:6px 0 8px;font-size:29px;line-height:1.32}
+.lead{margin:0;color:#37424a}
+.stamp{display:inline-block;margin-top:14px;padding:5px 14px;border-radius:3px;font-size:13px;font-weight:700;letter-spacing:.1em}
+.s-rec{background:var(--good);color:#fff}.s-alt{background:var(--acc);color:#fff}.s-out{background:#8d9298;color:#fff}
+section{padding:24px 28px;border-bottom:1px solid var(--line)}
+h2{font-size:19px;margin:0 0 14px;padding-left:11px;border-left:4px solid var(--acc)}
+h3{font-size:15px;margin:18px 0 8px}
+p{margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 4px}
+th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:700;font-size:13px;color:#2c3a42}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{font-weight:700;background:#f2f6f9;border-top:2px solid #b9c6cf}
+.fig{margin:12px 0 0;border:1px solid var(--line);background:#fbfcfd;padding:10px}
+.fig img{max-width:100%;height:auto;display:block;margin:0 auto}
+.cap{font-size:12.5px;color:var(--mut);margin-top:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);padding:12px 14px;background:#fcfdfe}
+.card b{display:block;font-size:12.5px;color:var(--mut);font-weight:600;margin-bottom:2px}
+.note{background:var(--warnbg);border-left:4px solid #d99a1a;padding:10px 14px;font-size:14px;margin:12px 0;color:#4a3a1a}
+.note b{color:#7a4b00}
+.bad{color:var(--bad);font-weight:600}.good{color:var(--good);font-weight:600}
+.bar{height:8px;background:#e6ebef;border-radius:4px;overflow:hidden;min-width:70px;margin-top:5px}
+.bar i{display:block;height:100%;background:var(--acc)}
+.ok,.mid,.no{display:inline-block;padding:1px 7px;border-radius:3px;font-size:12px;white-space:nowrap}
+.ok{background:#e6f5ec;color:#1c6b3c}.mid{background:#eef3f7;color:#4a5a66}.no{background:#fbeaea;color:#a12622}
+ul{margin:6px 0 6px 20px;padding:0}li{margin:4px 0}
+footer{padding:20px 28px;background:#151a1e;color:#93a3ae;font-size:12.5px;line-height:1.7}
+.two{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="page">
+<nav>
+  <a href="00-对比与推荐.html">00 对比与推荐</a>
+  <a href="01-转台展示版.html">01 转台展示版</a>
+  <a href="02-转台加机械臂.html">02 转台＋机械臂</a>
+  <a href="03-多轴机械臂版.html">03 多轴机械臂</a>
+  <a href="04-外骨骼版.html">04 外骨骼贴身</a>
+  <a class="on" href="05-极简入门版.html">05 极简入门</a>
+</nav>
+
+<header>
+  <div class="kicker">FIGURE DRIVE · 候选方向 05 / 05</div>
+  <h1>极简入门版：2–3 轴，只为验证「音乐 → 动作」这条软件链路</h1>
+  <p class="lead">D 极简式：J1 连续回转 ＋ J2 俯仰 ±12°（可选 J3 立柱横滚）。MG996R/MG90S 开环 PWM 舵机 ＋ ESP32-C3，6–8 个打印件，¥253，占地 Ø140。<b>它不是一个产品，是一次实验。</b></p>
+  <div class="stamp s-out">淘汰 · 保留为阶段 0 验证样机</div>
+  <p class="cap" style="margin-top:10px">S = 66.0（五者第二高，但结构极不均衡：D2/D3 满分、D1/D4 极低）。<b>若按"交付给用户的产品"判定，它同时命中 V3（噪声 &gt;55 dBA 无充分缓解）与 V4（无硬件急停）→ 必须淘汰</b>。作为内部验证样机不受否决项约束。</p>
+</header>
+
+<section>
+  <h2>1 结构形态与自由度</h2>
+  <div class="two">
+    <div>
+      <table>
+        <tr><th style="width:26%">项</th><th>值</th></tr>
+        <tr><td>耦合模式</td><td><b>C2 机架外置</b>（最简形态：立柱托板 ＋ 扎带，人偶整体随之转/点）</td></tr>
+        <tr><td>自由度</td><td><b>2</b>：J1 连续回转（减速齿轮）＋ J2 俯仰 ±12°；<b>可选 J3</b> 立柱小幅横滚 → 3</td></tr>
+        <tr><td>执行器</td><td>MG996R（J1，连续旋转改装）＋ MG90S ×2（J2/J3）—— 普通 PWM，无位置回读</td></tr>
+        <tr><td>底座 / 总高</td><td>Ø140 / ≈260 mm</td></tr>
+        <tr><td>整机质量</td><td>0.6 kg</td></tr>
+        <tr><td>负载</td><td>150 g（1/12）舒适；300 g（1/10）只能慢速、±8°</td></tr>
+        <tr><td>刚度</td><td>单立柱悬臂 76 mm，塑料件即可；抖动主要来自舵机背隙</td></tr>
+        <tr><td>材料 / 零件</td><td>PLA/PETG 0.35 kg；<b>6–8 个打印件</b>，螺丝刀＋热熔胶即可装配（≤30 min）</td></tr>
+        <tr><td>手办固定</td><td>立柱顶部 L 型托板 ＋ 橡皮筋/扎带或单颗 M3 从背后固定，<b>无快换</b></td></tr>
+      </table>
+    </div>
+    <div class="fig">
+      <img src="assets/struct-minimal.png" alt="D 极简 2 轴结构示意：占地 Ø140、高 260、J1 连续回转、J2 俯仰 ±12°">
+      <div class="cap">图 05-A　结构示意（复用 r1 <code>structure/img/option-d.png</code>）：J1 连续回转（减速齿轮）＋ J2 俯仰 ±12°，占地 Ø140、高 260。</div>
+    </div>
+  </div>
+  <div class="note"><b>它验证什么、不验证什么：</b>验证<b>"音频 → 节拍 → 动作帧 → 舵机"这条软件链路是否成立</b>，以及"人偶在桌面尺度上被转动时，旁观者是否真的觉得它在跟拍"。<b>不验证</b>观感上限、不验证 1/10 承载、不验证精度、不验证噪声——这些它一项都过不了。</div>
+</section>
+
+<section>
+  <h2>2 执行器与主控配置</h2>
+  <table>
+    <tr><th style="width:16%">关节</th><th style="width:22%">执行器</th><th class="n">力矩</th><th class="n">速度</th><th>关键限制</th></tr>
+    <tr><td>J1 回转</td><td>MG996R（改连续）＋ 减速齿轮</td><td class="n">0.94 N·m</td><td class="n">0.17 s/60°</td><td>连续旋转 → 无绝对角度，只能靠时间积分，<b>位置不可复现</b></td></tr>
+    <tr><td>J2 俯仰</td><td>MG90S ×1</td><td class="n">0.22 N·m</td><td class="n">0.10 s/60°</td><td>±12°，1/10 时需降到 ±8° 并限速</td></tr>
+    <tr><td>J3 横滚（选）</td><td>MG90S ×1</td><td class="n">0.22 N·m</td><td class="n">0.10 s/60°</td><td>±8°</td></tr>
+    <tr><td colspan="5"><b>主控：</b>ESP32-C3（¥22，Wi-Fi ＋ BLE，够跑 PWA 与节拍触发）；<b>驱动：</b>PWM 直出，50 Hz，无需驱动板；<b>电源：</b>5 V/3 A 适配器；<b>传感：</b>无（无位置回读、无 IMU、无电流采样）。</td></tr>
+  </table>
+  <div class="note"><b>最大的技术缺陷不是"便宜"，是"开环"：</b>PWM 舵机没有位置回读，也没有加减速曲线，动作只能靠"给一个脉宽、等它自己到位"。结果是 ① 每次上电姿态不一致；② 多轴无法插补，动作呈阶梯状（r1 结构评审 R2-7 已记录）；③ 堵转时不知道，容易烧舵机。<b>这三条决定了它永远只能是样机。</b></div>
+</section>
+
+<section>
+  <h2>3 控制架构：最小可用（端侧自走，可选伴侣）</h2>
+  <table>
+    <tr><th style="width:22%">层</th><th>职责</th><th style="width:24%">本方案的做法</th></tr>
+    <tr><td>端侧</td><td>节拍检测 ＋ 动作触发 ＋ PWM 输出</td><td>6 段带通 ＋ 包络微分 ＋ 自适应阈值；只做"整拍触发预设摆动"，<b>不做插补、不做曲目编排</b></td></tr>
+    <tr><td>伴侣（可选）</td><td>离线 BPM 分析 ＋ 节拍时钟下发</td><td>因为只有 2 轴，伴侣的价值仅剩"把 BPM 测准"，UI 用浏览器页面</td></tr>
+    <tr><td>协议</td><td>WebSocket JSON（无二进制帧）</td><td>频率 ≤20 Hz，够 2 轴用；不实现 P2 二进制帧</td></tr>
+    <tr><td>安全</td><td>无硬件急停、无电流检测</td><td>只在软件层限速；<b>这是它不能作为交付品的直接原因（V4）</b></td></tr>
+  </table>
+  <div class="fig">
+    <img src="assets/diag-topology.svg" alt="上位机 / App / 语音接口拓扑与 L1 帧结构">
+    <div class="cap">图 05-B　系统框图（复用 r1 <code>interface-topology.svg</code>）。本方案只用到其中最左一段（音频源 → 特征提取 → 主控 → 执行器），L1 二进制帧与 12 节点总线<b>都不实现</b>。</div>
+  </div>
+  <div class="note"><b>为什么还值得做：</b>控制层的四层舞蹈生成（L0 基础律动 / L1 强调 / L2 编排库 / L3 过渡）与预测调度（<code>下发时刻 = 拍点 − 机械延迟</code>）是<b>与机构无关</b>的软件资产。用 ¥253 的 2 轴样机先把这套逻辑跑通、把 <code>.fdm.json</code> 格式与校验器验证一遍，比在 ¥1,055 的整机上调试便宜 4 倍，而且失败了不心疼。</div>
+</section>
+
+<section>
+  <h2>4 BOM 与量产估算</h2>
+  <table>
+    <tr><th style="width:24%">科目</th><th>明细</th><th class="n" style="width:14%">金额 ¥</th></tr>
+    <tr><td>结构件</td><td>PETG/PLA 0.35 kg、轴承/转盘、线材</td><td class="n">35</td></tr>
+    <tr><td>手办固定</td><td>L 型托板、扎带、硅胶垫（无快换、无适配件体系）</td><td class="n">15</td></tr>
+    <tr><td>执行器</td><td>MG996R ×1（¥25）＋ MG90S ×2（¥12）</td><td class="n">49</td></tr>
+    <tr><td>主控</td><td>ESP32-C3</td><td class="n">22</td></tr>
+    <tr><td>音频输入</td><td>I²S 麦克风 ¥12 ＋ 3.5 mm line-in 前级 ¥12</td><td class="n">24</td></tr>
+    <tr><td>电源</td><td>5 V/3 A 认证适配器 ＋ 降压</td><td class="n">28</td></tr>
+    <tr><td>PCB / 接插件 / 线束</td><td>洞洞板或简单 2 层板、杜邦线、端子</td><td class="n">25</td></tr>
+    <tr><td>安全件</td><td>保险丝（急停列为选配，样机不装）</td><td class="n">18</td></tr>
+    <tr><td>外壳 / 包装</td><td>简化外壳、防静电袋</td><td class="n">22</td></tr>
+    <tr><td>杂项与损耗</td><td>—</td><td class="n">15</td></tr>
+    <tr class="total"><td>合计</td><td>区间 ¥230–330</td><td class="n">253</td></tr>
+  </table>
+  <div class="grid">
+    <div class="card"><b>与 r1 结构 ¥125 的差额</b>r1 的 ¥125 只含 2 只舵机 ＋ ESP8266 ＋ 5 V 电源 ＋ 打印件 ＋ 五金。补齐"能测"的部分：第三个舵机 ¥12、音频输入 ¥24、PCB 与线束 ¥25、保险 ¥18、外壳 ¥22、损耗 ¥15 → <b>¥253</b>。仍然是最低。</div>
+    <div class="card"><b>量产估算：不需要</b>本方案不建议量产。若真要做"教育套件"变体，注塑 ＋ 批量舵机后 BOM 可到 ¥160–190，零售 ¥399–475，但那时它已经不是 FigureDrive，而是另一款产品。</div>
+  </div>
+</section>
+
+<section>
+  <h2>5 尺寸与占用 / 噪声</h2>
+  <div class="two">
+    <div>
+      <table>
+        <tr><th>项</th><th class="n">本方案</th><th class="n">spec</th><th>判定</th></tr>
+        <tr><td>底座投影</td><td class="n">Ø140</td><td class="n">≤300×300</td><td><span class="ok">达标</span></td></tr>
+        <tr><td>含包络占用</td><td class="n">Ø160</td><td class="n">≤400×400</td><td><span class="ok">达标</span></td></tr>
+        <tr><td>整机高度</td><td class="n">260</td><td class="n">≤450</td><td><span class="ok">达标</span></td></tr>
+        <tr><td>整机质量</td><td class="n">0.6 kg</td><td class="n">≤3 kg</td><td><span class="ok">达标</span></td></tr>
+        <tr><td>1/10 承载</td><td class="n">降至 ±8°</td><td class="n">两档都要适配</td><td><span class="no">部分达标</span></td></tr>
+      </table>
+      <table>
+        <tr><th>工况（@1 m）</th><th class="n">本方案</th><th class="n">spec</th><th>判定</th></tr>
+        <tr><td>怠速</td><td class="n">42–46</td><td class="n">≤35</td><td><span class="no">超 7–11 dB</span></td></tr>
+        <tr><td>保持姿势</td><td class="n">48–53</td><td class="n">≤45</td><td><span class="no">超 3–8 dB</span></td></tr>
+        <tr><td>跳舞</td><td class="n"><b>52–58</b></td><td class="n">≤50</td><td><span class="no">超 2–8 dB</span></td></tr>
+        <tr><td>瞬时峰值</td><td class="n"><b>≈60</b></td><td class="n">≤55</td><td><span class="no">超 5 dB</span></td></tr>
+      </table>
+    </div>
+    <div class="card" style="background:#fdf7f7;border-color:#e3b9b9">
+      <b style="color:#a12622">失败点：整张噪声表全红</b>
+      <p>普通 PWM 舵机在 r1 hardware 的实测区间是<b>动作 55–62 dB(A) @0.5 m</b>，换算到 1 m 为 49–56；spec A-02 又指出 1 m 处微型数字舵机跳舞即 45–52。普通 PWM 比数字舵机再高 5–6 dB → <b>52–58 dBA@1 m，峰值 ≈60</b>。</p>
+      <p>这条直接命中<b>否决项 V3</b>（&gt;55 dBA 且缓解路径有限——没有减振结构、没有 S 曲线、没有力矩上限可调）。</p>
+      <p class="cap" style="margin-bottom:0">注：作为<b>实验室样机</b>可在无人环境下运行，不受 V3 约束；一旦作为商品交付给"桌面、曲间安静"的用户场景，就不成立。</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>6 功能覆盖</h2>
+  <table>
+    <tr><th style="width:16%">优先级</th><th style="width:22%">场景</th><th style="width:12%">覆盖</th><th>说明</th></tr>
+    <tr><td>P0 主场景</td><td>随音乐跳舞</td><td><span class="mid">勉强（15%）</span></td><td>只能"转 ＋ 点头/摇头"，靠节奏感硬撑；开环无插补 → 阶梯状抖动。旁观者第一反应通常是"这东西在转"，而不是"它在跳舞"。</td></tr>
+    <tr><td>P1</td><td>摆姿势</td><td><span class="no">不覆盖</span></td><td>无位置回读 → 无法复现同一个角度；连续旋转的 J1 连绝对角度都没有。</td></tr>
+    <tr><td>P2</td><td>App / 网页</td><td><span class="mid">部分</span></td><td>能连、能播放/停止、能调速度；不能拖关节滑杆（没有角度语义）。</td></tr>
+    <tr><td>P3</td><td>语音</td><td><span class="no">不覆盖</span></td><td>ESP32-C3 内存与算力都不足跑 WakeNet ＋ PWA ＋ 运动环；无 I²S 双路。</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>7 七维打分</h2>
+  <table>
+    <tr><th style="width:17%">维度</th><th class="n" style="width:7%">权重</th><th class="n" style="width:6%">分</th><th class="n" style="width:9%">加权</th><th style="width:7%">证据</th><th>依据（对照锚点）</th></tr>
+    <tr><td>D1 跳舞表现力</td><td class="n">25%</td><td class="n">2</td><td class="n">50</td><td>L3</td><td>锚点 2 的语义是"关节运动有明显抽动、缺少腰部动作"——本方案两条全中（开环阶梯 ＋ 只有转与点头）。字面 DOF 计数会得 1，本报告按语义给 2（见 00 页 C-1）。</td></tr>
+    <tr><td>D2 成本</td><td class="n">20%</td><td class="n">5</td><td class="n">100</td><td>L3</td><td>¥253 ≤ ¥650，满分。这是五方案里唯一在成本维度拿满分的。</td></tr>
+    <tr><td>D3 结构复杂度</td><td class="n">15%</td><td class="n">5</td><td class="n">75</td><td>L2</td><td>6–8 个打印件、紧固件 &lt;20、装配 ≤30 min、无攻丝无切割，全部优于 5 分线。</td></tr>
+    <tr><td>D4 姿势精度</td><td class="n">15%</td><td class="n">2</td><td class="n">30</td><td>L3</td><td>无位置回读、J1 无绝对角度 → 重复定位 ≤±2.5° 且每次上电姿态不一致（锚点 2："摆拍时需人工微调"）。</td></tr>
+    <tr><td>D5 开发工作量</td><td class="n">10%</td><td class="n">4</td><td class="n">40</td><td>L4</td><td>8 人周：机械 2 / 固件 2 / 控制 2 / 上位机 2。落在 7–10 周档。</td></tr>
+    <tr><td>D6 扩展性</td><td class="n">10%</td><td class="n">2</td><td class="n">20</td><td>L3</td><td>架构锁定 2–3 DOF，扩展需重做结构与固件；无快换、无 rig 体系 → 锚点 2。</td></tr>
+    <tr><td>D7 风险</td><td class="n">5%</td><td class="n">3</td><td class="n">15</td><td>L3</td><td>1 项高风险（噪声超 spec 5–8 dB，缓解手段有限）＋ 无硬件急停（V4）。作为样机可接受，作为商品不可接受。</td></tr>
+    <tr class="total"><td>合计</td><td class="n">100%</td><td class="n">—</td><td class="n">330</td><td>—</td><td><b>S = 330 / 5 = 66.0 → 备选下限（但被 V3/V4 否决）</b></td></tr>
+  </table>
+  <div class="grid">
+    <div class="card"><b>分数条</b>
+      D1 表现力 2 <div class="bar"><i style="width:40%"></i></div>
+      D2 成本 5 <div class="bar"><i style="width:100%"></i></div>
+      D3 结构 5 <div class="bar"><i style="width:100%"></i></div>
+      D4 精度 2 <div class="bar"><i style="width:40%"></i></div>
+      D5 工作量 4 <div class="bar"><i style="width:80%"></i></div>
+      D6 扩展 2 <div class="bar"><i style="width:40%"></i></div>
+      D7 风险 3 <div class="bar"><i style="width:60%"></i></div>
+    </div>
+    <div class="card"><b>结论与反转条件</b>
+      <span class="bad">淘汰</span>（S=66 <b>但命中 V3 ＋ V4</b>，按 criteria §5 优先级"先过硬指标，再算综合分"，否决项优先于分数）。<br>
+      <b>它的正确定位是阶段 0 工具</b>：用 ¥253 和 8 人周把软件链路跑通，然后整套代码迁到方案 01 的硬件上（canonical 姿态模型与 <code>.fdm.json</code> 格式本就与机构无关）。<br>
+      反转条件①：若把"噪声"与"急停"补齐（换数字舵机 ＋ 加急停 ＋ 减振座，+¥120），BOM 到 ¥373，D7 升 4，但 D1/D4 仍不会改善 → 依旧淘汰。<br>
+      反转条件②：若目标改成"¥300 级的手办转台玩具"（不做跳舞），它是唯一可行形态——但那是另一个产品。
+    </div>
+  </div>
+  <div class="note"><b>证据等级分布：</b>L2 15% / L3 70% / L4 15%。噪声数值来自 r1 hardware 的实测区间换算（L3），但"整机峰值 ≈60"是叠加推断，需实测。</div>
+</section>
+
+<section>
+  <h2>8 关键风险</h2>
+  <table>
+    <tr><th style="width:26%">风险</th><th style="width:8%">等级</th><th>说明</th></tr>
+    <tr><td>噪声 52–58 dBA 超 50（峰值 ≈60）</td><td><span class="no">否决级</span></td><td>普通 PWM 舵机齿轮精度低、无 S 曲线、无力矩上限可调，缓解路径只剩"加隔音罩"与"离远点"，都不成立 → <b>V3</b>。</td></tr>
+    <tr><td>无硬件急停</td><td><span class="no">否决级</span></td><td>只有软件停机，按 spec §2.7 与 criteria V4，"软件停止不算" → <b>V4</b>。</td></tr>
+    <tr><td>带不动 1/10 快抖</td><td><span class="mid">中</span></td><td>MG90S 0.22 N·m，1/10 在 3 Hz/±20° 下需 0.88 N·m。只能慢速小角度使用。</td></tr>
+    <tr><td>开环无回读 → 观感"卡顿"</td><td><span class="mid">中</span></td><td>无法做多轴插补与轨迹平滑；这是"看起来不像跳舞"的直接原因，不是调参能解决的。</td></tr>
+    <tr><td>堵转不知道 → 烧舵机</td><td><span class="mid">中</span></td><td>无电流采样；堵转 2–3 s 即可能烧毁塑料齿或线圈。</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>9 适合谁</h2>
+  <div class="grid">
+    <div class="card"><b>适合</b>
+      <ul>
+        <li><b>本项目团队自己</b>——这是它唯一的正确用户。阶段 0 用它把"音乐 → 节拍 → 动作帧 → 舵机"跑通，验证软件链路与动作文件格式。</li>
+        <li>想花最少的钱先确认"这个想法值不值得做"的个人开发者（¥253，一个周末能装完）。</li>
+        <li>教学/演示场景：2 轴机构能直观展示"节拍检测 + 运动控制"的原理。</li>
+      </ul>
+    </div>
+    <div class="card"><b>不适合</b>
+      <ul>
+        <li>任何真实用户：噪声、急停、精度三项都不达标，交付即投诉。</li>
+        <li>1/10 玩家：带不动。</li>
+        <li>想拍视频的人：观感"像玩具在转"，发出去不会有人问"哪里买"。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>10 数字口径与冲突登记</h2>
+  <table>
+    <tr><th style="width:18%">冲突编号</th><th style="width:28%">r1 原文</th><th>本报告处理</th></tr>
+    <tr><td>C-r 成本</td><td>structure r1：D ≈¥125（100–170）</td><td>¥125 只含 2 只舵机、ESP8266、5 V 电源、打印件、五金。<b>不含音频输入、PCB 与线束、保险、外壳、损耗</b>——而"验证音乐链路"恰恰必须有音频输入。补齐后 <b>¥253</b>。</td></tr>
+    <tr><td>C-s 噪声</td><td>structure r1 未给 D 的噪声；hardware r1：普通 PWM 舵机 55–62 dB(A) @0.5 m</td><td>按 spec 的 1 m 口径换算（−6 dB）得 49–56，再按"普通 PWM 比数字舵机高 5–6 dB"上调 → <b>52–58，峰值 ≈60</b>。这是五方案中唯一明确超 V3 线的。</td></tr>
+    <tr><td>C-t 主控</td><td>structure r1：ESP8266 或 ESP32-C3（¥22）；control r1：ESP32-S3</td><td>取 ESP32-C3（¥22，有 Wi-Fi ＋ BLE ＋ I²S）。若换 S3 则 +¥33，BOM 到 ¥286，仍最低，但没必要——本方案跑不动语音。</td></tr>
+    <tr><td>C-u 定位</td><td>structure r1："D 值得先做一台（¥125），用来验证随音乐驱动的软件链路"</td><td><b>一致</b>。本报告只是把"验证"这件事做完整（补音频输入与安全件），并把它的否决项说清楚，避免被误当成"入门产品"。 </td></tr>
+  </table>
+</section>
+
+<footer>
+  方案 05 · 极简入门版 ｜ 数据来源：r1 spec v1.0 / structure r1 定稿 / hardware r1 v1.0 / control r1 v1.0 ｜ 汇总版本 v1.0 · 2026-12-26<br>
+  所有成本为 BOM 估算（人民币）；尺寸单位 mm；噪声为 A 计权、正前方 1 m、背景 ≤25 dBA。
+</footer>
+</div>
+</body>
+</html>

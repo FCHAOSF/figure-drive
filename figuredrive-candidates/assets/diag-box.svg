@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1150" width="1000" height="1150" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <style>
+      .t   { font-size: 14px; fill: #1a1a1a; }
+      .ts  { font-size: 11px; fill: #333; }
+      .tt  { font-size: 20px; font-weight: 700; fill: #111; }
+      .dim { font-size: 11px; fill: #7a3b00; }
+      .zn  { font-size: 12px; font-weight: 700; fill: #0b4f6c; }
+      .note{ font-size: 12px; fill: #333; }
+      .lead{ font-size: 12px; fill: #8a1c1c; }
+    </style>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#7a3b00"/>
+    </marker>
+    <marker id="arB" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0b4f6c"/>
+    </marker>
+    <marker id="arR" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a1c1c"/>
+    </marker>
+    <pattern id="hatch" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#b34d00" stroke-width="2" opacity="0.5"/>
+    </pattern>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 L0 0 0 40" fill="none" stroke="#dfe6ea" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1000" height="1150" fill="#ffffff"/>
+  <text class="tt" x="40" y="46">FigureDrive 控制盒布局 · 均衡档 B · v1.0</text>
+  <text class="ts" x="40" y="68">外廓 200 × 150 × 65 mm（PETG，壁厚 2.4）· 内部净空 195×145×60 · 比例 4 px/mm · 单位 mm</text>
+
+  <!-- ============ 面板 A：俯视图 ============ -->
+  <text class="t" x="40" y="104" font-weight="700">A · 俯视图（顶盖打开）</text>
+
+  <!-- 外廓 -->
+  <rect x="90" y="120" width="800" height="600" fill="#f7f9fa" stroke="#233" stroke-width="2.5"/>
+  <rect x="100" y="130" width="780" height="580" fill="url(#grid)" stroke="#9bb" stroke-width="1"/>
+
+  <!-- 区域底色 -->
+  <rect x="112" y="244" width="322" height="192" fill="#fff3e6" stroke="#e0a468" stroke-dasharray="5 4"/>
+  <rect x="448" y="244" width="196" height="192" fill="#eaf4ff" stroke="#79a9d1" stroke-dasharray="5 4"/>
+  <rect x="658" y="244" width="222" height="192" fill="#eefbf0" stroke="#77b98a" stroke-dasharray="5 4"/>
+  <rect x="112" y="446" width="768" height="36" fill="url(#hatch)" stroke="#b34d00"/>
+
+  <!-- 后侧入口区 -->
+  <rect x="118" y="132" width="86" height="44" rx="3" fill="#dcdcdc" stroke="#333"/>
+  <text class="ts" x="124" y="152">DC 12V</text>
+  <text class="ts" x="124" y="168">Ø5.5/2.1</text>
+
+  <rect x="214" y="132" width="52" height="44" rx="3" fill="#f3d9a4" stroke="#333"/>
+  <text class="ts" x="220" y="152">保险丝</text>
+  <text class="ts" x="220" y="168">5A</text>
+
+  <rect x="276" y="132" width="66" height="44" rx="3" fill="#cfe3cf" stroke="#333"/>
+  <text class="ts" x="282" y="152">主开关</text>
+  <text class="ts" x="282" y="168">10A</text>
+
+  <!-- 风扇 -->
+  <rect x="660" y="136" width="160" height="160" fill="#e8eef2" stroke="#456" stroke-width="1.6"/>
+  <circle cx="740" cy="216" r="62" fill="none" stroke="#456" stroke-width="1.2"/>
+  <circle cx="740" cy="216" r="16" fill="#c9d6de" stroke="#456"/>
+  <text class="ts" x="700" y="300">风扇 40×40</text>
+  <text class="ts" x="700" y="314">5V · 5 CFM · 温控</text>
+
+  <!-- 电源入口保护 -->
+  <rect x="300" y="256" width="120" height="86" rx="4" fill="#fff" stroke="#e0a468" stroke-width="1.8"/>
+  <text class="ts" x="308" y="276" font-weight="700">输入保护</text>
+  <text class="ts" x="308" y="294">PMOS 防反接</text>
+  <text class="ts" x="308" y="310">SMAJ15A TVS</text>
+  <text class="ts" x="308" y="326">软启动 RC 100ms</text>
+
+  <!-- 电容组 -->
+  <circle cx="170" cy="300" r="30" fill="#dbe9f4" stroke="#456" stroke-width="1.6"/>
+  <text class="ts" x="152" y="305">2200µF</text>
+  <circle cx="240" cy="300" r="30" fill="#dbe9f4" stroke="#456" stroke-width="1.6"/>
+  <text class="ts" x="222" y="305">2200µF</text>
+
+  <!-- 配电板 -->
+  <rect x="120" y="352" width="300" height="70" rx="3" fill="#f2f2f2" stroke="#333" stroke-width="1.6"/>
+  <text class="ts" x="130" y="372" font-weight="700">12V 配电板（2 层 PCB 100×18）</text>
+  <text class="ts" x="130" y="390">XT30 输入 → 6 组 2A 自恢复保险 → 3P 端子</text>
+  <text class="ts" x="130" y="406">分流电阻 5mΩ（INA226）· 星形接地点 ★</text>
+  <text class="ts" x="352" y="414" font-size="15" fill="#b34d00">★</text>
+
+  <!-- DC-DC -->
+  <rect x="458" y="258" width="176" height="74" rx="3" fill="#fff" stroke="#79a9d1" stroke-width="1.8"/>
+  <text class="ts" x="466" y="278" font-weight="700">12→5V DC-DC 5A</text>
+  <text class="ts" x="466" y="296">XL4015 · 效率 88%</text>
+  <text class="ts" x="466" y="312">输出 5V/2.5A（逻辑+风扇）</text>
+
+  <rect x="458" y="352" width="176" height="60" rx="3" fill="#fff" stroke="#79a9d1" stroke-width="1.8"/>
+  <text class="ts" x="466" y="372" font-weight="700">5→3.3V LDO 800mA</text>
+  <text class="ts" x="466" y="390">主控 / IMU / 电平缓冲</text>
+
+  <!-- 主控 -->
+  <rect x="672" y="258" width="196" height="96" rx="3" fill="#fff" stroke="#77b98a" stroke-width="1.8"/>
+  <text class="ts" x="680" y="278" font-weight="700">ESP32-S3-DevKitC-1</text>
+  <text class="ts" x="680" y="296">N16R8 · 双核 240MHz</text>
+  <text class="ts" x="680" y="312">Core0 100Hz 运动环</text>
+  <text class="ts" x="680" y="328">Core1 Wi-Fi/BLE/I²S</text>
+  <text class="ts" x="680" y="344">74HC126 半双工 UART</text>
+
+  <!-- IMU -->
+  <rect x="700" y="382" width="120" height="46" rx="3" fill="#fff" stroke="#77b98a" stroke-width="1.6"/>
+  <text class="ts" x="708" y="400" font-weight="700">QMI8658 IMU</text>
+  <text class="ts" x="708" y="418">I²C 0x6B · 独立 3.3V</text>
+
+  <!-- 走线槽 -->
+  <text class="ts" x="120" y="470" fill="#7a3b00">走线槽 40×9：下层 18–20AWG 功率 / 上层 22AWG 信号 / 层间 2mm</text>
+
+  <!-- 顶盖投影：急停/灯/复位 -->
+  <circle cx="250" cy="536" r="44" fill="none" stroke="#8a1c1c" stroke-width="2" stroke-dasharray="6 5"/>
+  <circle cx="250" cy="536" r="26" fill="#f2d7d7" stroke="#8a1c1c"/>
+  <text class="ts" x="234" y="540" fill="#8a1c1c">急停</text>
+  <text class="ts" x="196" y="596" fill="#8a1c1c">Ø22 顶盖开孔</text>
+
+  <circle cx="340" cy="536" r="12" fill="#ffe9a8" stroke="#8a7a1c"/>
+  <text class="ts" x="358" y="540">状态灯（导光柱 Ø4）</text>
+  <rect x="466" y="524" width="24" height="24" rx="3" fill="#ddd" stroke="#555"/>
+  <text class="ts" x="496" y="540">复位 Ø3</text>
+
+  <!-- 接口区 -->
+  <rect x="118" y="600" width="180" height="66" rx="3" fill="#fff" stroke="#456" stroke-width="1.6"/>
+  <text class="ts" x="126" y="620" font-weight="700">总线口 1 · 6×3P</text>
+  <text class="ts" x="126" y="638">ID1–6 · JST-XH 3P</text>
+  <text class="ts" x="126" y="654">锁扣朝外，防误插</text>
+
+  <rect x="312" y="600" width="180" height="66" rx="3" fill="#fff" stroke="#456" stroke-width="1.6"/>
+  <text class="ts" x="320" y="620" font-weight="700">总线口 2 · 6×3P</text>
+  <text class="ts" x="320" y="638">ID7–12 · JST-XH 3P</text>
+  <text class="ts" x="320" y="654">链末端 120Ω 终端</text>
+
+  <rect x="512" y="612" width="96" height="40" rx="3" fill="#eef" stroke="#456" stroke-width="1.4"/>
+  <text class="ts" x="520" y="632">USB-C</text>
+  <text class="ts" x="520" y="646">烧录/CDC</text>
+
+  <rect x="622" y="612" width="130" height="40" rx="3" fill="#f6f6f6" stroke="#456" stroke-width="1.4"/>
+  <text class="ts" x="630" y="632">UART 调试 4P</text>
+  <text class="ts" x="630" y="646">TX/RX/GND/3V3</text>
+
+  <rect x="766" y="612" width="54" height="40" rx="3" fill="#f6f6f6" stroke="#456" stroke-width="1.4"/>
+  <text class="ts" x="774" y="632">NTC</text>
+  <text class="ts" x="774" y="646">盒温</text>
+
+  <!-- 出线箭头 -->
+  <line x1="208" y1="666" x2="208" y2="706" stroke="#0b4f6c" stroke-width="2" marker-end="url(#arB)"/>
+  <line x1="402" y1="666" x2="402" y2="706" stroke="#0b4f6c" stroke-width="2" marker-end="url(#arB)"/>
+  <text class="ts" x="140" y="700" fill="#0b4f6c">→ 手办 1</text>
+  <text class="ts" x="292" y="702" fill="#0b4f6c">→ 手办 2</text>
+
+  <!-- 尺寸线 -->
+  <line x1="90" y1="96" x2="890" y2="96" stroke="#7a3b00" stroke-width="1" marker-start="url(#ar)" marker-end="url(#ar)"/>
+  <text class="dim" x="460" y="90">200 mm</text>
+  <line x1="62" y1="120" x2="62" y2="720" stroke="#7a3b00" stroke-width="1" marker-start="url(#ar)" marker-end="url(#ar)"/>
+  <text class="dim" x="30" y="425" transform="rotate(-90 30,425)">150 mm</text>
+
+  <!-- 风道 -->
+  <path d="M170,700 L170,660 M170,700 L330,700" stroke="none"/>
+  <path d="M300,740 C420,742 520,735 600,700" fill="none" stroke="#2f8fd0" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arB)" opacity="0.85"/>
+  <text class="ts" x="330" y="760" fill="#2f8fd0">进风（前下栅格 ≥600mm²）→ 越过主控/DC-DC → 后上排风</text>
+
+  <!-- ============ 面板 B：侧视图 ============ -->
+  <text class="t" x="40" y="812" font-weight="700">B · 侧视图：功率/信号分层</text>
+
+  <rect x="90" y="826" width="800" height="260" fill="#fbfbfb" stroke="#233" stroke-width="2.5"/>
+  <!-- 顶盖 -->
+  <rect x="90" y="826" width="800" height="12" fill="#cbd5da" stroke="#233"/>
+  <!-- 信号层 -->
+  <rect x="100" y="878" width="780" height="76" fill="#eefbf0" stroke="#77b98a"/>
+  <text class="ts" x="112" y="902" font-weight="700">信号层 0–30mm：22AWG 信号 / I²C / UART</text>
+  <text class="ts" x="112" y="922">IMU 距 12V 母线 ≥30mm，其下 PCB 开槽断流</text>
+  <!-- 隔板 -->
+  <rect x="100" y="954" width="780" height="8" fill="#cbd5da" stroke="#456"/>
+  <!-- 功率层 -->
+  <rect x="100" y="962" width="780" height="76" fill="#fff3e6" stroke="#e0a468"/>
+  <text class="ts" x="112" y="986" font-weight="700">功率层：18–20AWG 12V 母线 / 舵机线，长度 ≤120mm</text>
+  <text class="ts" x="112" y="1006">星形单点接地 ★ 位于本层左端（电源负极）</text>
+  <!-- 底板 -->
+  <rect x="90" y="1038" width="800" height="10" fill="#9aa7ae" stroke="#233"/>
+
+  <!-- 急停剖面（移到右上方，避开标题） -->
+  <rect x="430" y="790" width="88" height="38" rx="4" fill="#f2d7d7" stroke="#8a1c1c" stroke-width="1.6"/>
+  <text class="ts" x="440" y="814" fill="#8a1c1c">急停 NC</text>
+  <line x1="474" y1="828" x2="474" y2="878" stroke="#8a1c1c" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <text class="ts" x="482" y="858" fill="#8a1c1c">串入 12V 母线（只切电机电）</text>
+
+  <!-- 风扇剖面 -->
+  <rect x="660" y="836" width="40" height="120" fill="#e8eef2" stroke="#456"/>
+  <text class="ts" x="706" y="880">风扇（朝外吹）</text>
+  <text class="ts" x="706" y="896">排风，负压减少积尘</text>
+
+  <!-- 通风栅 -->
+  <line x1="90" y1="1000" x2="90" y2="1036" stroke="#2f8fd0" stroke-width="3"/>
+  <text class="ts" x="40" y="1026" fill="#2f8fd0">进风栅</text>
+
+  <!-- 尺寸 -->
+  <line x1="90" y1="784" x2="890" y2="784" stroke="#7a3b00" stroke-width="1" marker-start="url(#ar)" marker-end="url(#ar)"/>
+  <text class="dim" x="460" y="778">200 mm</text>
+  <line x1="912" y1="826" x2="912" y2="1048" stroke="#7a3b00" stroke-width="1" marker-start="url(#ar)" marker-end="url(#ar)"/>
+  <text class="dim" x="918" y="942">65 mm</text>
+
+  <!-- ============ 图例 ============ -->
+  <text class="t" x="40" y="1104" font-weight="700">图例/约定</text>
+  <rect x="40" y="1116" width="14" height="10" fill="#fff3e6" stroke="#e0a468"/><text class="note" x="60" y="1126">功率区</text>
+  <rect x="130" y="1116" width="14" height="10" fill="#eaf4ff" stroke="#79a9d1"/><text class="note" x="150" y="1126">转换区</text>
+  <rect x="220" y="1116" width="14" height="10" fill="#eefbf0" stroke="#77b98a"/><text class="note" x="240" y="1126">逻辑区</text>
+  <rect x="310" y="1116" width="14" height="10" fill="url(#hatch)" stroke="#b34d00"/><text class="note" x="330" y="1126">走线槽</text>
+  <text class="note" x="420" y="1126">★ 星形接地点　　◆ 顶盖开孔投影用虚线　　→ 气流方向用蓝色虚线</text>
+</svg>

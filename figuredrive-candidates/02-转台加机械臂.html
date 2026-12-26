@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方案 02 · 转台＋可换机械臂 — FigureDrive 候选方向</title>
+<style>
+:root{--ink:#161a1d;--mut:#5d6a73;--line:#dde3e8;--soft:#f7f9fb;--acc:#0b5c8a;--warnbg:#fff8e6;--bad:#a12622;--good:#1c6b3c;}
+*{box-sizing:border-box}
+body{margin:0;background:#eceff2;color:var(--ink);font:15.5px/1.78 "Noto Sans CJK SC","Source Han Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;}
+.page{max-width:1040px;margin:0 auto;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px 28px;background:#151a1e;font-size:12.5px}
+nav a{color:#c9d6df;text-decoration:none;padding:3px 10px;border:1px solid #2e3a42;border-radius:999px}
+nav a:hover{background:#243039;color:#fff}
+nav a.on{background:#0b5c8a;border-color:#0b5c8a;color:#fff}
+header{padding:28px 28px 22px;border-bottom:3px solid #161a1d}
+.kicker{font-size:12px;letter-spacing:.16em;color:var(--mut)}
+h1{margin:6px 0 8px;font-size:29px;line-height:1.32}
+.lead{margin:0;color:#37424a}
+.stamp{display:inline-block;margin-top:14px;padding:5px 14px;border-radius:3px;font-size:13px;font-weight:700;letter-spacing:.1em}
+.s-rec{background:var(--good);color:#fff}.s-alt{background:var(--acc);color:#fff}.s-out{background:#8d9298;color:#fff}
+section{padding:24px 28px;border-bottom:1px solid var(--line)}
+h2{font-size:19px;margin:0 0 14px;padding-left:11px;border-left:4px solid var(--acc)}
+h3{font-size:15px;margin:18px 0 8px}
+p{margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 4px}
+th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:700;font-size:13px;color:#2c3a42}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{font-weight:700;background:#f2f6f9;border-top:2px solid #b9c6cf}
+.fig{margin:12px 0 0;border:1px solid var(--line);background:#fbfcfd;padding:10px}
+.fig img{max-width:100%;height:auto;display:block;margin:0 auto}
+.cap{font-size:12.5px;color:var(--mut);margin-top:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);padding:12px 14px;background:#fcfdfe}
+.card b{display:block;font-size:12.5px;color:var(--mut);font-weight:600;margin-bottom:2px}
+.note{background:var(--warnbg);border-left:4px solid #d99a1a;padding:10px 14px;font-size:14px;margin:12px 0;color:#4a3a1a}
+.note b{color:#7a4b00}
+.bad{color:var(--bad);font-weight:600}.good{color:var(--good);font-weight:600}
+.bar{height:8px;background:#e6ebef;border-radius:4px;overflow:hidden;min-width:70px;margin-top:5px}
+.bar i{display:block;height:100%;background:var(--acc)}
+.ok,.mid,.no{display:inline-block;padding:1px 7px;border-radius:3px;font-size:12px;white-space:nowrap}
+.ok{background:#e6f5ec;color:#1c6b3c}.mid{background:#eef3f7;color:#4a5a66}.no{background:#fbeaea;color:#a12622}
+ul{margin:6px 0 6px 20px;padding:0}li{margin:4px 0}
+footer{padding:20px 28px;background:#151a1e;color:#93a3ae;font-size:12.5px;line-height:1.7}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.stage{display:inline-block;background:#eef3f7;color:#3a4a55;font-size:12px;padding:1px 8px;border-radius:3px;margin-right:6px}
+</style>
+</head>
+<body>
+<div class="page">
+<nav>
+  <a href="00-对比与推荐.html">00 对比与推荐</a>
+  <a href="01-转台展示版.html">01 转台展示版</a>
+  <a class="on" href="02-转台加机械臂.html">02 转台＋机械臂</a>
+  <a href="03-多轴机械臂版.html">03 多轴机械臂</a>
+  <a href="04-外骨骼版.html">04 外骨骼贴身</a>
+  <a href="05-极简入门版.html">05 极简入门</a>
+</nav>
+
+<header>
+  <div class="kicker">FIGURE DRIVE · 候选方向 02 / 05</div>
+  <h1>转台 ＋ 可换机械臂：先卖底座，再卖"平移与抱起"</h1>
+  <p class="lead">同一底盘（C 转台 3 轴）＋ I-HEAD 快换头：默认装倾斜台（= 方案 01），可加装 A 5 轴串联臂变成 8 DOF 形态。一次到位 ¥1,473；两段式累计 ¥1,619。表现力最高，代价是成本、装配与"末端抖动"。</p>
+  <div class="stamp s-alt">备选 · 12 个月内目标形态</div>
+  <p class="cap" style="margin-top:10px">S = 68.0（原文口径，备选下限）；修正 D2 口径后 S′ = 72.0，仍为备选。与推荐（方案 01，S′=78）差 6 分，差距主要来自成本与开发量。</p>
+</header>
+
+<section>
+  <h2>1 两段式形态与自由度</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr">
+    <div class="fig" style="margin:0">
+      <img src="assets/struct-turntable.png" alt="阶段一：C 转台 3 轴，底盘 Ø200，台面高 145">
+      <div class="cap">图 02-A　<span class="stage">阶段一</span>转台 3 轴（复用 r1 <code>option-c.png</code>）：Ø200 底盘、台面 145 mm、±150° 回转。</div>
+    </div>
+    <div class="fig" style="margin:0">
+      <img src="assets/struct-arm5.png" alt="阶段二：A 5 轴串联机械臂，伸出 250，总高 450">
+      <div class="cap">图 02-B　<span class="stage">阶段二</span>5 轴串联臂（复用 r1 <code>option-a.png</code>）：J2 肩 → J3 肘 → J4/J5 腕，伸出 250 mm，总高 ≈450 mm。</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:22%">项</th><th style="width:26%">阶段一：转台头</th><th>阶段二：换装 5 轴臂头</th></tr>
+    <tr><td>耦合模式</td><td><b>C2 机架外置</b>，手办整体刚体运动</td><td><b>C2 机架外置 ＋ 末端连杆</b>：手办被法兰托举/夹持，整体随臂平移</td></tr>
+    <tr><td>自由度</td><td>3（±150° / ±15° / ±15°）＋ 2 上臂助推</td><td>3（转台沿用）＋ 5（J1 偏航 ±180°、J2 肩、J3 肘、J4 腕俯仰、J5 腕横滚）= <b>8</b>；J6 腕偏航可选</td></tr>
+    <tr><td>可达空间</td><td>回转 Ø240，倾斜 ±15°</td><td>底座 Ø160 上臂展 250 mm，全部展开包络 380×340；末端线速度固件限 ≤0.6 m/s</td></tr>
+    <tr><td>整机高度</td><td>345 mm（含 1/10）</td><td><b>≈450 mm</b>（需把肩高压到 100 mm 走"低位横伸"姿态才勉强合规）</td></tr>
+    <tr><td>整机质量</td><td>2.4 kg</td><td>3.2 kg（臂头 1.2 kg 可拆，分体搬运每件 &lt;3 kg）</td></tr>
+    <tr><td>刚度</td><td>末端抖动 &lt;0.5 mm</td><td>5 关节背隙 0.3–0.5°/关节 → 末端累计 2.5°，连杆截面需 40×12 或换 20×20 铝方管</td></tr>
+    <tr><td>换头时间</td><td>—</td><td>4×M3 ＋ 1/4"-20 ＋ 4 pin 弹簧针，≈2 min，<b>不需要重新标定关节角</b></td></tr>
+  </table>
+  <div class="note"><b>这不是"两个方案拼起来"，而是一条真的升级路径：</b>r1 结构把 I-HEAD（4×M3 节距 32×32、中心 1/4"-20、2×Ø4 防呆销、4 pin 弹簧针）做成了 C 与 A 共用的头接口，所以底盘、电源、固件、夹具、标定流程在阶段二全部复用——<b>只换头，不换机器</b>。这是本方案唯一比"直接做 5 轴臂（方案 03）"更划算的地方。</div>
+</section>
+
+<section>
+  <h2>2 执行器与主控配置</h2>
+  <table>
+    <tr><th>关节</th><th>执行器</th><th class="n">标称力矩</th><th>用途 / 备注</th></tr>
+    <tr><td>J1 转台偏航</td><td>总线舵机 20 kg·cm</td><td class="n">≈2.0 N·m</td><td>阶段二变成"机械臂底座偏航"，负载增大 → 建议同款 30 kg·cm（+¥15）</td></tr>
+    <tr><td>J2/J3 倾斜</td><td>总线舵机 30 kg·cm ×2</td><td class="n">≈2.9 N·m</td><td>仅阶段一使用；阶段二拆下随倾斜台一起入库</td></tr>
+    <tr><td>助推 J4/J5</td><td>SCS0009 ×2</td><td class="n">0.15 N·m</td><td>阶段一使用；阶段二闲置</td></tr>
+    <tr><td>臂 A · J1 肩偏航</td><td>总线舵机 30 kg·cm</td><td class="n">≈2.9 N·m</td><td>绕竖直轴，承担整个臂 ＋ 手办的转动惯量</td></tr>
+    <tr><td>臂 A · J2 肩俯仰</td><td>总线舵机 30 kg·cm</td><td class="n">≈2.9 N·m</td><td>250 mm 力臂下末端最抖的一轴</td></tr>
+    <tr><td>臂 A · J3 肘</td><td>总线舵机 30 kg·cm</td><td class="n">≈2.9 N·m</td><td>—</td></tr>
+    <tr><td>臂 A · J4 腕俯仰 / J5 腕横滚</td><td>总线舵机 30 kg·cm ×2</td><td class="n">≈2.9 N·m</td><td>横滚用于补偿肩+肘+腕的俯仰角，保持法兰水平</td></tr>
+    <tr><td colspan="4"><b>主控：</b>与方案 01 同一块 ESP32-S3（N16R8），仅换 rig profile 与节点表；<b>电源在阶段二升级为 12 V/8 A</b>（5 只 30 kg·cm 同时启动峰值 4–5 A）。<b>安全：</b>末端线速度 ≤0.6 m/s 的固件限幅 ＋ 头部 IMU ＋ 每轴电流限幅（防甩飞）。</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>3 控制架构：混合 ＋ 双臂 IK 映射</h2>
+  <p>控制层沿用 canonical 姿态模型：动作库只认 16 个语义关节，<code>mapper</code> 段决定"直驱 / IK / 索长"。本方案两种头共用同一份动作库——转台头是 <code>direct</code>（1:1 查表），臂头是 <code>arm_ik</code>（4 DOF 解析解，只解位置不解朝向）。</p>
+  <table>
+    <tr><th style="width:22%">层</th><th>职责</th><th style="width:20%">指标</th></tr>
+    <tr><td>端侧运动环</td><td>100 Hz 采样→限幅→安全→映射→帧；IK 闭式解 &lt;10 µs/次</td><td>p95 指令下发 ≤2 ms</td></tr>
+    <tr><td>端侧安全</td><td>软限位留 3°、堵转 &gt;900 mA/120 ms 回退 2°、IMU 倾角 &gt;45° 卸力、末端限速</td><td>无 &gt;5° 突跳</td></tr>
+    <tr><td>伴侣音乐分析</td><td>STFT ＋ 谱通量 ＋ DP 节拍跟踪；输出 beat_clock</td><td>BPM 误差 ≤1，相位 ≤80 ms</td></tr>
+    <tr><td>伴侣编舞</td><td>四层叠加；臂模式下 L2 编排库改用"平移/绕圈"专用片段</td><td>时间缩放 ±12%</td></tr>
+    <tr><td>IK 边界</td><td>不可达（ρ&gt;ρmax）输出夹紧解 ＋ <code>IK_REACH_CLAMPED</code>，不报错不停机</td><td>实测残差 120.5 mm@ρ=400</td></tr>
+  </table>
+  <div class="fig">
+    <img src="assets/diag-wiring.svg" alt="供电链、母线、接地、急停与舵机菊花链">
+    <div class="cap">图 02-C　系统框图（复用 r1 <code>wiring-block-diagram.svg</code>）。<b>阶段二节点映射：</b>ID1 转台偏航、ID2–ID6 臂 J1–J5 共 6–8 个节点（图中 ID7–ID12 空位）；电源按 12 V/8 A 配置，与图中一致。</div>
+  </div>
+  <div class="note"><b>为什么臂模式必须限速：</b>250 mm 悬臂下人偶头部线速度与末端角速度成正比。r1 结构评审 R2-5 记录：末端速度大是人偶被甩出的首要原因，因此把"末端线速度 ≤0.6 m/s"写成固件与结构的接口约定，而不是靠编排时注意。</div>
+</section>
+
+<section>
+  <h2>4 BOM 与量产估算</h2>
+  <p class="cap" style="margin-top:0">口径：量产 BOM（小批量 100 台），人民币，不含打印折旧与工时。臂头套件不含主控与配电板（复用底座）。</p>
+  <h3>4.1 一次到位（底座 ＋ 臂头）</h3>
+  <table>
+    <tr><th style="width:24%">科目</th><th>明细</th><th class="n" style="width:14%">金额 ¥</th></tr>
+    <tr><td>底座（= 方案 01 减助推）</td><td>结构 168 ＋ 适配件 95 ＋ 3 轴舵机 165 ＋ 主控音频 82 ＋ 电源 73 ＋ 配电 98 ＋ 安全 50 ＋ 外壳包装 78 ＋ 附加 45 ＋ 损耗 55 ＝ 909</td><td class="n">909</td></tr>
+    <tr><td>臂头 · 执行器</td><td>30 kg·cm 总线舵机 ×5（¥60）</td><td class="n">300</td></tr>
+    <tr><td>臂头 · 结构</td><td>PETG 1.2 kg ¥84、20×20 铝方管 ×2 ¥40、紧固件/热熔螺母 ¥35、配重钢板 ¥20</td><td class="n">179</td></tr>
+    <tr><td>臂头 · 快换与电气</td><td>I-HEAD 快换座 ＋ 4 pin 弹簧针 ¥30</td><td class="n">30</td></tr>
+    <tr><td>臂头 · 线束</td><td>臂内过线（无中空轴，只能外挂）＋ 缠绕管 ＋ 应力释放 ¥35</td><td class="n">35</td></tr>
+    <tr><td>电源升级</td><td>12 V/6 A → 12 V/8 A 差价</td><td class="n">20</td></tr>
+    <tr class="total"><td>合计</td><td>区间 ¥1,350–1,620</td><td class="n">1,473</td></tr>
+  </table>
+  <h3>4.2 两段式购买（先转台、后加臂）</h3>
+  <table>
+    <tr><th>阶段</th><th>内容</th><th class="n">支出 ¥</th><th class="n">累计 ¥</th></tr>
+    <tr><td>阶段一</td><td>整套转台展示版（含 2 轴助推）</td><td class="n">1,055</td><td class="n">1,055</td></tr>
+    <tr><td>阶段二</td><td>臂头套件（含电源升级）</td><td class="n">564</td><td class="n">1,619</td></tr>
+    <tr class="total"><td colspan="2">两段式比一次到位多花</td><td class="n">+146</td><td class="n">1,619</td></tr>
+  </table>
+  <div class="note"><b>两段式的隐藏成本：</b>阶段一买的"2 轴上臂助推（¥146）"在换臂头后完全闲置。所以两段式只对"已经买了转台版的老用户"划算；新用户直接上一次到位（¥1,473）更省。这个 ¥146 是升级路线必须公开讲清楚的一点，不能当作"无损升级"宣传。</div>
+  <div class="grid">
+    <div class="card"><b>与 r1 结构 A ¥615 的差额</b>r1 的 ¥615 只含 5 舵机 ＋ 底座轴承 ＋ 电源 ＋ 主控 ＋ 打印件 ＋ 五金 ＋ 快换座 ＋ 配重，未含：适配件 ¥95、配电与线束（臂内过线更长）¥98、传感与安全 ¥50、外壳包装 ¥78、损耗 ¥55、12 V/8 A 升级 ¥20。补齐后臂头 ＋ 底座为 ¥1,473。</div>
+    <div class="card"><b>量产估算</b>臂头结构件注塑化后降 ¥50–70；30 kg·cm 舵机批量 15% 降；稳态 BOM 目标 ¥1,250–1,380，零售 ¥2,500–3,450（BOM×2.0–2.5），已接近 spec C 档（¥1,800–3,500）下限。</div>
+  </div>
+</section>
+
+<section>
+  <h2>5 尺寸与占用 / 噪声</h2>
+  <div class="two">
+    <div>
+      <table>
+        <tr><th>项</th><th class="n">阶段一</th><th class="n">阶段二</th><th class="n">spec</th></tr>
+        <tr><td>底座投影</td><td class="n">Ø200</td><td class="n">Ø200</td><td class="n">≤300×300</td></tr>
+        <tr><td>含包络占用</td><td class="n">Ø240</td><td class="n"><b>380×340</b></td><td class="n">≤400×400</td></tr>
+        <tr><td>整机高度</td><td class="n">345</td><td class="n"><b>450</b></td><td class="n">≤450</td></tr>
+        <tr><td>整机质量</td><td class="n">2.4 kg</td><td class="n">3.2 kg</td><td class="n">≤3 kg</td></tr>
+        <tr><td>收纳态</td><td class="n">Ø240×200</td><td class="n">拆臂后 Ø240×200</td><td class="n">≤300×300×200</td></tr>
+      </table>
+      <table>
+        <tr><th>工况（@1 m）</th><th class="n">转台模式</th><th class="n">臂模式</th><th class="n">spec</th></tr>
+        <tr><td>怠速</td><td class="n">≤35</td><td class="n">≤38</td><td class="n">≤35</td></tr>
+        <tr><td>保持姿势</td><td class="n">41–45</td><td class="n">44–48</td><td class="n">≤45</td></tr>
+        <tr><td>跳舞</td><td class="n">43–48</td><td class="n"><b>47–54</b></td><td class="n">≤50</td></tr>
+        <tr><td>瞬时峰值</td><td class="n">≤52</td><td class="n"><b>≤56</b></td><td class="n">≤55</td></tr>
+      </table>
+    </div>
+    <div class="fig">
+      <img src="assets/diag-box.svg" alt="控制盒布局">
+      <div class="cap">图 02-D　控制盒布局（复用 r1 <code>control-box-layout.svg</code>）。臂模式下盒体位置不动，仅出线改为朝臂根方向；线束到末端需 1 处应力释放。</div>
+    </div>
+  </div>
+  <div class="note"><b>三处贴线/超标，必须写进方案书：</b>① 高度 450 mm ＝ spec 上限，<b>零余量</b>（r1 结构自设目标 420 mm，被突破），任何加高都违规；② 质量 3.2 kg &gt; 收纳态 3 kg，靠"臂头可拆"规避；③ 臂模式跳舞 47–54 dBA 超过 50 dBA，峰值 56 超过 55，属"部分达标"，必须有明确缓解（限速 ＋ S 曲线 ＋ 减振垫 ＋ 观众距离 &gt;1 m）才能不触发 V3 否决。</div>
+</section>
+
+<section>
+  <h2>6 功能覆盖</h2>
+  <table>
+    <tr><th style="width:16%">优先级</th><th style="width:22%">场景</th><th style="width:12%">覆盖</th><th>说明</th></tr>
+    <tr><td>P0 主场景</td><td>随音乐跳舞</td><td><span class="ok">完整＋增强</span></td><td>两种头都可用：转台模式做"转/倾/摆"，臂模式加"平移、绕圈、把 1/10 抱起来再放下"。五方案里编排上限并列最高。</td></tr>
+    <tr><td>P1</td><td>摆姿势</td><td><span class="mid">部分（约 50%）</span></td><td>臂头能摆"整条手臂的空间朝向 ＋ 人偶整体位姿"，但仍<b>决定不了手办肘角、腕角</b>（单点夹持，肘角被摩擦拖着走）。要真正逐关节摆姿势只能走方案 04。</td></tr>
+    <tr><td>P2</td><td>App / 网页</td><td><span class="ok">完整</span></td><td>同一套 PWA；换头后 App 自动按 <code>caps</code> 切换关节表与滑杆。</td></tr>
+    <tr><td>P3</td><td>语音</td><td><span class="ok">完整</span></td><td>"抱起来""转个圈"这类臂模式专属命令词可加进本地意图表。</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>7 七维打分</h2>
+  <table>
+    <tr><th style="width:17%">维度</th><th class="n" style="width:7%">权重</th><th class="n" style="width:6%">分</th><th class="n" style="width:9%">加权</th><th style="width:7%">证据</th><th>依据（对照锚点）</th></tr>
+    <tr><td>D1 跳舞表现力</td><td class="n">25%</td><td class="n">5</td><td class="n">125</td><td>L2</td><td>8 DOF ＋ 转台，唯一同时具备"转体 ＋ 平移 ＋ 抱起"；锚点 5 要求"≥16 DOF 且含转台"是按肢体驱动写的，本方案按"表现维度"达到同等上限（见 00 页 C-1）。</td></tr>
+    <tr><td>D2 成本</td><td class="n">20%</td><td class="n">2</td><td class="n">40</td><td>L3</td><td>¥1,473 落在"¥1,101–1,600"档 ＝ 2 分；同时 &gt;¥1,000 定位红线，两条规则同向。</td></tr>
+    <tr><td>D3 结构复杂度</td><td class="n">15%</td><td class="n">3</td><td class="n">45</td><td>L2</td><td>≈40 个打印件（转台 12 ＋ 臂 28），装配 ≤3 h，需少量标准件改造（铝方管切割）。</td></tr>
+    <tr><td>D4 姿势精度</td><td class="n">15%</td><td class="n">3</td><td class="n">45</td><td>L2</td><td>转台模式 ≤±1.0°；臂模式末端背隙累积 2.5° → 混合取 3（规格基线档）。</td></tr>
+    <tr><td>D5 开发工作量</td><td class="n">10%</td><td class="n">2</td><td class="n">20</td><td>L4</td><td>24 人周：方案 01 的 15 周 ＋ 臂头机械 4 / 固件 2 / IK 与限速 3。落在 17–24 周档。</td></tr>
+    <tr><td>D6 扩展性</td><td class="n">10%</td><td class="n">5</td><td class="n">50</td><td>L3</td><td>同一底盘换头（转台↔臂）；总线加 ID 即扩 DOF；协议开放可被第三方上位机驱动；换 1/12↔1/10 只换鞋板。</td></tr>
+    <tr><td>D7 风险</td><td class="n">5%</td><td class="n">3</td><td class="n">15</td><td>L3</td><td>1 项高风险（末端甩飞，缓解需验证：限速 ＋ IMU ＋ 电流限幅）＋ 2 项中风险（末端振动、超重超高的贴线）。</td></tr>
+    <tr class="total"><td>合计</td><td class="n">100%</td><td class="n">—</td><td class="n">340</td><td>—</td><td><b>S = 340 / 5 = 68.0 → 备选</b>；修正 D2 口径后 S′ = 72.0 → 备选</td></tr>
+  </table>
+  <div class="grid">
+    <div class="card"><b>分数条</b>
+      D1 表现力 5 <div class="bar"><i style="width:100%"></i></div>
+      D2 成本 2 <div class="bar"><i style="width:40%"></i></div>
+      D3 结构 3 <div class="bar"><i style="width:60%"></i></div>
+      D4 精度 3 <div class="bar"><i style="width:60%"></i></div>
+      D5 工作量 2 <div class="bar"><i style="width:40%"></i></div>
+      D6 扩展 5 <div class="bar"><i style="width:100%"></i></div>
+      D7 风险 3 <div class="bar"><i style="width:60%"></i></div>
+    </div>
+    <div class="card"><b>结论与反转条件</b>
+      <span class="good">备选</span>（S=68 / S′=72），定位为<b>方案 01 的 12 个月升级形态</b>。<br>
+      反转条件①：<b>对 D1 权重不敏感</b>——本方案只在 D1 与 D6 上领先（＋1、＋1），在 D2–D5 上共落后 4 分（权重 60%）。要让本方案反超，D1 权重需超过约 55%，不现实。<br>
+      反转条件②：若"对面天花板构图"（只看半身）成为主场景，平移的价值归零，本方案 ¥342 的溢价全部白付。<br>
+      反转条件③：若末端背隙实测 &gt;3°，D4 掉到 2，S′ 降到 69，与方案 03 同档——那就该直接做方案 03 省下转台的钱。
+    </div>
+  </div>
+  <div class="note"><b>证据等级分布：</b>L2 50% / L3 40% / L4 10%。D5 为 L4 但不在 8 折范围；L4 占比 10% &lt; 40%，不标记低置信。<b>待验证项：</b>末端背隙累积（需 5 关节串联实测）、末端甩飞阈值（需加速度计）、45° 以上倾角时的连杆挠度。</div>
+</section>
+
+<section>
+  <h2>8 关键风险</h2>
+  <table>
+    <tr><th style="width:24%">风险</th><th style="width:8%">等级</th><th>缓解手段</th></tr>
+    <tr><td>人偶被甩出（末端速度大）</td><td><span class="no">高</span></td><td>固件限末端线速度 ≤0.6 m/s；头部 IMU 检脱落；每轴电流限幅；法兰夹持力 3–5 N ＋ 防脱挡边。r1 结构评审 R2-5 明确列为严重项。</td></tr>
+    <tr><td>末端振动被放大（250 mm 悬臂）</td><td><span class="no">高</span></td><td>连杆截面提到 40×12（挠度 5.8→1.3 mm）；受弯件可换 20×20 铝方管；配乐重低音段落限速。</td></tr>
+    <tr><td>整机 450 mm 零余量 ＋ 3.2 kg 超重</td><td><span class="mid">中</span></td><td>强制"低位横伸"姿态（肩高 100 mm）；臂头可拆分体搬运；包装标注"需 2 次搬运"。</td></tr>
+    <tr><td>臂模式噪声 47–54 dBA 超 50</td><td><span class="mid">中</span></td><td>S 曲线 ＋ 5 个 30 kg·cm 舵机降力矩到 40% ＋ 底座减振垫；曲间自动回"低功率保持"。</td></tr>
+    <tr><td>升级后助推模块闲置（¥146 沉没）</td><td><span class="mid">中</span></td><td>销售页明确"助推模块不含在臂头升级路径内"；老用户可选择把助推留作第二台转台使用。</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>9 适合谁</h2>
+  <div class="grid">
+    <div class="card"><b>适合</b>
+      <ul>
+        <li>小工作室 / 自媒体：需要"能平移、能抱起、能绕圈"的镜头语言，且愿意接受 ¥1,500 级成本与 3 h 装配。</li>
+        <li>已经买了转台版、想升级而不换机的老用户（阶段二 ¥564 套件）。</li>
+        <li>喜欢"一台机器两种形态"的硬核 DIY 玩家：I-HEAD 接口开放，可自己画第三种头。</li>
+      </ul>
+    </div>
+    <div class="card"><b>不适合</b>
+      <ul>
+        <li>个人玩家首台：¥1,473 已接近 spec C 档下限，超出"便宜、开箱即用"的诉求。</li>
+        <li>桌面空间紧张的用户：380×340 的包络会吃掉键盘/显示器之间的全部空位。</li>
+        <li>只需要"摆 pose 拍照"的用户：臂模式仍决定不了肘角腕角，性价比不如方案 01。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>10 数字口径与冲突登记</h2>
+  <table>
+    <tr><th style="width:18%">冲突编号</th><th style="width:28%">r1 原文</th><th>本报告处理</th></tr>
+    <tr><td>C-f 成本</td><td>structure r1：A 臂 ≈¥615（550–780）、C 转台 ≈¥396</td><td>两者都是"机构 ＋ 基础电控"的散件粗成本且互有重叠（各自都算了一套电源与主控）。本报告去重后按"底座 ＋ 臂头"两块计：<b>909 ＋ 564 ＝ 1,473</b>。</td></tr>
+    <tr><td>C-g 高度</td><td>structure r1：A 总高 ≈450 mm，"超出 420 目标"</td><td>420 是结构自设目标，spec §2.2 是 ≤450。<b>以 spec 为准</b>：450 mm 合规但零余量，记缺陷。</td></tr>
+    <tr><td>C-h 质量</td><td>structure r1 未给 A 的整机质量；spec 收纳态 ≤3 kg</td><td>按 2.4 kg 底座 ＋ 1.2 kg 臂头估算 = 3.2 kg → <b>超 0.2 kg</b>，用"臂头可拆"规避，记缺陷。</td></tr>
+    <tr><td>C-i DOF</td><td>structure r1：A = 5（J6 可选）；C = 3</td><td>本方案为"两形态"，不把 3 与 5 相加当一台机器的 DOF：<b>阶段一 3＋2，阶段二 3＋5＝8</b>（转台偏航被臂的 J1 复用为同一轴）。</td></tr>
+    <tr><td>C-e 评分口径</td><td>evaluation-criteria D1 锚点以"≥16 DOF 且含转台"为 5 分</td><td>本方案 8 个执行器轴，字面不到 16；但表现维度（转/倾/平移/抱起/双臂朝向）已与该锚点等效，按语义给 5。口径缺陷见 00 页 C-1。</td></tr>
+  </table>
+</section>
+
+<footer>
+  方案 02 · 转台＋可换机械臂 ｜ 数据来源：r1 spec v1.0 / structure r1 定稿 / hardware r1 v1.0 / control r1 v1.0 ｜ 汇总版本 v1.0 · 2026-12-26<br>
+  本页所有成本为量产 BOM 估算（人民币），不含打印折旧与工时；尺寸单位 mm；噪声为 A 计权、正前方 1 m、背景 ≤25 dBA。
+</footer>
+</div>
+</body>
+</html>
