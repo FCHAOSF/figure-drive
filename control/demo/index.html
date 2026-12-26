@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FigureDrive · 外骨骼 + 转台 控制效果仿真</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>FigureDrive <span>04 外骨骼 + 可旋转底盘 · 控制侧仿真</span></h1>
+    <div class="tabs">
+      <button class="tab on" data-mode="pose">摆姿势</button>
+      <button class="tab" data-mode="dance">跳舞 30s</button>
+      <button class="tab" data-mode="safe">安全降级</button>
+    </div>
+    <div class="pill" id="statusPill">就绪</div>
+  </header>
+
+  <main>
+    <div id="stageWrap">
+      <canvas id="stage"></canvas>
+      <div class="hud" id="hudTL"><b id="hTitle">展示站姿</b><br><span id="hSub">13 DOF · 12 关节 + 转台</span></div>
+      <div class="hud" id="hudTR">
+        <div class="big" id="hClock">0.00s</div>
+        <div id="hBeat">—</div>
+      </div>
+      <div class="transport">
+        <button id="btnPlay" title="播放/暂停">▶</button>
+        <button id="btnReset" title="回到开头">⏮</button>
+        <input type="range" id="scrub" min="0" max="30000" value="0" step="10">
+        <div class="txt" id="tTxt">0.00 / 30.00 s</div>
+        <label class="chk"><input type="checkbox" id="cbGhost" checked>目标虚影</label>
+        <label class="chk"><input type="checkbox" id="cbTurn" checked>转台标记</label>
+        <label class="chk"><input type="checkbox" id="cbAudio" checked>音频</label>
+        <div class="seg" id="speedSeg">
+          <button data-sp="0.5">0.5×</button>
+          <button data-sp="1" class="on">1×</button>
+          <button data-sp="2">2×</button>
+        </div>
+      </div>
+      <audio id="aud" src="../data/beat_test_112bpm.wav" preload="auto"></audio>
+    </div>
+
+    <aside>
+      <div class="ptabs">
+        <button class="on" data-panel="joints">关节</button>
+        <button data-panel="sync">同步</button>
+        <button data-panel="safe">降级</button>
+        <button data-panel="iface">接口</button>
+      </div>
+      <div class="pbody" id="panel-joints">
+        <div class="sec">
+          <h3>13 关节指令角（含软限位窗）</h3>
+          <div id="jointList"></div>
+        </div>
+        <div class="sec">
+          <h3>转身分工 turn 分配器</h3>
+          <div class="turnbar"><i class="w" id="tbW" style="width:50%"></i><i class="b" id="tbB" style="width:0%"></i></div>
+          <div class="legend"><span><i style="background:var(--waist)"></i>腰 yaw <b id="nW">0°</b></span>
+            <span><i style="background:var(--base)"></i>转台 <b id="nB">0°</b></span>
+            <span>合成 <b id="nT">0°</b></span></div>
+          <div class="kv"><span>分配模式</span><b id="turnMode">waist_only</b></div>
+          <div class="note" style="margin-top:6px">≤30° 全给腰；30–180° 腰锁 30°、余量交转台；>180° 拒绝并报 E01。滞环 3°。</div>
+        </div>
+        <div class="sec">
+          <h3>当前姿势校验</h3>
+          <div id="poseCheck" class="note">—</div>
+        </div>
+      </div>
+
+      <div class="pbody hide" id="panel-sync">
+        <div class="sec">
+          <h3>音画同步误差（动作峰值 − 拍点）</h3>
+          <div class="hist"><span class="lab">反应式 p50</span><span class="track"><i id="hN50" style="background:#e05c5c;width:0"></i></span><span class="num" id="vN50">—</span></div>
+          <div class="hist"><span class="lab">反应式 p95</span><span class="track"><i id="hN95" style="background:#b33a3a;width:0"></i></span><span class="num" id="vN95">—</span></div>
+          <div class="hist"><span class="lab">预测式 p50</span><span class="track"><i id="hP50" style="background:#43aa8b;width:0"></i></span><span class="num" id="vP50">—</span></div>
+          <div class="hist"><span class="lab">预测式 p95</span><span class="track"><i id="hP95" style="background:#2f7d66;width:0"></i></span><span class="num" id="vP95">—</span></div>
+          <div class="kv"><span>V4 门槛</span><b>p95 ≤ 120 ms</b></div>
+        </div>
+        <div class="sec">
+          <h3>逐拍误差（当前播放位置高亮）</h3>
+          <div class="beats" id="beatStrip"></div>
+          <div class="kv" style="margin-top:8px"><span>本拍：反应式 / 预测式</span><b id="curBeatErr">— / —</b></div>
+          <div class="kv"><span>节拍相位</span><b id="curPhase">—</b></div>
+        </div>
+        <div class="sec">
+          <h3>节拍检测（离线 / 上位机）</h3>
+          <div class="kv"><span>BPM 真值 / 检测</span><b id="bpmKV">—</b></div>
+          <div class="kv"><span>拍点 F1（±70ms）</span><b id="f1KV">—</b></div>
+          <div class="kv"><span>相位偏差</span><b id="phKV">—</b></div>
+          <div class="note" style="margin-top:6px">112 BPM 合成打击乐，14 小节 = 30.000 s；谱通量 + 谐波梳 + Ellis DP。</div>
+        </div>
+        <div class="sec">
+          <h3>动作库匹配（2 小节窗口）</h3>
+          <div id="winList"></div>
+        </div>
+      </div>
+
+      <div class="pbody hide" id="panel-safe">
+        <div class="sec">
+          <h3>剧本</h3>
+          <div class="seg" id="safeSeg">
+            <button class="on" data-sf="stall">① 关节受阻</button>
+            <button data-sf="loss">② 丢包</button>
+            <button data-sf="link">③ 断连</button>
+          </div>
+        </div>
+        <div class="sec">
+          <h3 id="safeTitle">关节受阻</h3>
+          <div class="chartBox"><svg class="mini" id="safeChart" viewBox="0 0 300 140" preserveAspectRatio="none"></svg></div>
+          <div id="safeKV"></div>
+        </div>
+        <div class="sec">
+          <h3>判定阈值（固件）</h3>
+          <div class="note">电流 &gt;900 mA 持续 120 ms → 回退 2° + 降速 50%；位置误差 &gt;5° 持续 80 ms → 快通道。
+            任何失败路径走限速插值，单帧突跳 &lt;5°。</div>
+        </div>
+      </div>
+
+      <div class="pbody hide" id="panel-iface">
+        <div class="sec">
+          <h3>文件</h3>
+          <div class="note">
+            <code>fd.rig/1.1</code> 13 关节定义 · <code>fd.poses/1</code> 姿态 · <code>fd.clips/1</code> 动作库 ·
+            <code>fd.dance/1</code> 30 s 舞蹈（100 Hz × 13 轨）
+          </div>
+        </div>
+        <div class="sec">
+          <h3>SET_TARGET 帧（小端，13 关节）</h3>
+          <div class="note" style="font-family:ui-monospace,monospace;font-size:10.5px;line-height:1.75">
+            magic u16 0x4644 · ver u8 · type u8<br>
+            seq u16 · t_ms u32 · n u8 · flags u8<br>
+            crc u16 (CCITT, 覆盖 0..11 与 14..尾)<br>
+            j[0..12] i16 × 100（0.01°）<br>
+            <b style="color:var(--acc2)">13 × 2 + 14 = 40 byte / 帧 @100 Hz = 4.0 KB/s</b>
+          </div>
+        </div>
+        <div class="sec">
+          <h3>上位机 → 端侧</h3>
+          <div class="note">
+            <code>{"op":"pose.set","id":"greet_wave","fade_ms":200}</code><br>
+            <code>{"op":"dance.start","mode":"auto","intensity":0.8}</code><br>
+            <code>{"op":"beat_clock","bpm":112.0,"next_beat_ms":1840,"bar_phase":2,"conf":0.92}</code>
+          </div>
+        </div>
+        <div class="sec">
+          <h3>端侧 → 上位机</h3>
+          <div class="note">
+            <code>STATUS</code> 25 Hz：state / err_flags / beat_phase / temp / i_bus / q_actual / seq_ack。
+            注意 PWM 舵机无回读时 <code>q_actual</code> 是目标回显。
+          </div>
+        </div>
+        <div class="sec">
+          <h3>完整说明</h3>
+          <div class="note">见 <a href="../report.md" style="color:var(--acc)">report.md</a>（含待实测假设清单）。</div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <span>FD-G2-A · 1/10（190–230 mm） · 13 DOF · 100 Hz</span>
+    <span><a href="../report.md">report.md</a></span>
+    <span><a href="../data/rig_FD-G2-A.json">rig</a> · <a href="../data/poses_resolved.json">poses</a> · <a href="../data/dance_30s.json">dance</a> · <a href="../data/failsafe-events.json">failsafe</a></span>
+    <span style="margin-left:auto">拖动旋转 · 滚轮缩放</span>
+  </footer>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

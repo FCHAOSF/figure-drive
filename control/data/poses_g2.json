@@ -1,0 +1,90 @@
+{
+  "schema": "fd.poses/1",
+  "rig_profile": "FD-G2-A",
+  "note": "增量语义：未写的关节取 home。yaw 段声明整体朝向意图，由 turn 分配器拆分（动作文件不直接写 base_yaw）。",
+  "poses": [
+    {
+      "id": "stand_neutral",
+      "label": "展示站姿 / 待机",
+      "tags": ["idle", "base"],
+      "joints": { "sh_L_roll": 6, "sh_R_roll": -6, "elbow_L": 6, "elbow_R": 6 },
+      "yaw": { "mode": "total_yaw", "value": 0 }
+    },
+    {
+      "id": "greet_wave",
+      "label": "举手打招呼",
+      "tags": ["greet", "wave"],
+      "joints": {
+        "spine_pitch": 3,
+        "head_yaw": -12, "head_pitch": -6,
+        "sh_R_pitch": 145, "sh_R_roll": -22, "elbow_R": 30, "wrist_R": 40,
+        "sh_L_roll": 10, "elbow_L": 12
+      },
+      "yaw": { "mode": "total_yaw", "value": 15 }
+    },
+    {
+      "id": "think",
+      "label": "托腮思考",
+      "tags": ["pose", "idle"],
+      "joints": {
+        "spine_pitch": 8,
+        "head_pitch": 12, "head_yaw": 10,
+        "sh_R_pitch": 42, "sh_R_roll": -8, "elbow_R": 118, "wrist_R": -20,
+        "sh_L_pitch": -8, "sh_L_roll": 20, "elbow_L": 60
+      },
+      "yaw": { "mode": "total_yaw", "value": -8 }
+    },
+    {
+      "id": "bow",
+      "label": "鞠躬致意（按压软限位）",
+      "tags": ["greet", "pose"],
+      "joints": {
+        "spine_pitch": 14, "head_pitch": 24,
+        "sh_L_pitch": -18, "sh_L_roll": 8, "elbow_L": 10,
+        "sh_R_pitch": -18, "sh_R_roll": -8, "elbow_R": 10
+      },
+      "yaw": { "mode": "total_yaw", "value": 0 }
+    },
+    {
+      "id": "look_back",
+      "label": "侧身回望（需转台参与）",
+      "tags": ["pose", "turn"],
+      "joints": {
+        "spine_pitch": 4, "head_yaw": -38, "head_pitch": -4,
+        "sh_L_pitch": 18, "sh_L_roll": 14, "elbow_L": 34,
+        "sh_R_pitch": 12, "sh_R_roll": -16, "elbow_R": 46
+      },
+      "yaw": { "mode": "total_yaw", "value": 78 }
+    },
+    {
+      "id": "turn_showcase",
+      "label": "谢幕转身亮相（需转台主导）",
+      "tags": ["pose", "turn", "showcase"],
+      "joints": {
+        "spine_pitch": -4,
+        "head_yaw": 20, "head_pitch": -12,
+        "sh_L_pitch": 88, "sh_L_roll": 40, "elbow_L": 18, "wrist_L": 20,
+        "sh_R_pitch": 88, "sh_R_roll": -40, "elbow_R": 18, "wrist_R": -20
+      },
+      "yaw": { "mode": "total_yaw", "value": 140 }
+    },
+    {
+      "id": "BAD_out_of_limit",
+      "label": "【反例】超硬限位",
+      "tags": ["invalid", "demo"],
+      "joints": { "spine_yaw": 40, "head_pitch": -40, "elbow_L": 150, "wrist_R": 60 },
+      "yaw": { "mode": "torso_yaw", "value": 40 }
+    },
+    {
+      "id": "BAD_fold_into_head",
+      "label": "【反例】抬臂折肘撞头（各关节均在限位内）",
+      "tags": ["invalid", "demo"],
+      "note": "肩 pitch=120° + 肘 135° 时手到头部球面只剩 12.9mm < 22mm。v2 的 13 DOF 布局里双手间距恒 ≥48mm（无肩 yaw、roll 单向），r1 的 hands_cross 反例不再成立，碰撞主线改为手-头与前臂-躯干。",
+      "joints": {
+        "sh_L_pitch": 120, "sh_L_roll": 0, "elbow_L": 135,
+        "sh_R_pitch": 120, "sh_R_roll": 0, "elbow_R": 135
+      },
+      "yaw": { "mode": "total_yaw", "value": 0 }
+    }
+  ]
+}

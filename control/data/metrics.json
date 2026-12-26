@@ -1,0 +1,182 @@
+{
+ "rig": "FD-G2-A (13 DOF, 1/10 190-230mm)",
+ "pose": {
+  "poses": 8,
+  "pass": 5,
+  "warn": 1,
+  "fail": 2,
+  "needs_turntable": [
+   "look_back",
+   "turn_showcase"
+  ],
+  "verdict": {
+   "stand_neutral": "PASS",
+   "greet_wave": "PASS",
+   "think": "PASS",
+   "bow": "WARN",
+   "look_back": "PASS",
+   "turn_showcase": "PASS",
+   "BAD_out_of_limit": "FAIL",
+   "BAD_fold_into_head": "FAIL"
+  },
+  "bow_soft_limit": [
+   "spine_pitch",
+   "sh_L_pitch",
+   "sh_R_pitch"
+  ]
+ },
+ "beat": {
+  "bpm_true": 112.0,
+  "bpm_detected": 112.25,
+  "bpm_error": 0.25,
+  "beat_f1": 0.991,
+  "phase_offset_ms": -8.17,
+  "beats": 55
+ },
+ "dance": {
+  "frames": 3000,
+  "fps": 100,
+  "windows": [
+   "sway_soft",
+   "groove_arm",
+   "groove_arm",
+   "pump_up",
+   "pump_up",
+   "accent_sync",
+   "pump_up"
+  ],
+  "clamp_hits": 0,
+  "rate_limit_frames": {
+   "sh_L_pitch": 431,
+   "sh_R_pitch": 343
+  },
+  "limit_shape_error_deg": {
+   "sh_L_pitch": {
+    "mean_deg": 0.45,
+    "max_deg": 10.718
+   },
+   "sh_R_pitch": {
+    "mean_deg": 0.393,
+    "max_deg": 10.718
+   }
+  },
+  "sync": {
+   "naive": {
+    "p50": 92.8875672937977,
+    "p95": 107.90218327746769,
+    "mean": 93.83873814624955,
+    "abs_p50": 92.8875672937977,
+    "abs_p95": 107.90218327746769
+   },
+   "predictive": {
+    "p50": 9.300470578045974,
+    "p95": 25.58195341037031,
+    "mean": 9.977846423534206,
+    "abs_p50": 9.428496345075473,
+    "abs_p95": 25.58195341037031
+   }
+  }
+ },
+ "tracking": {
+  "no_ff": {
+   "rms": 1.064,
+   "p50": 0.523,
+   "p95": 2.448,
+   "max": 3.62,
+   "mean": 0.748
+  },
+  "with_ff": {
+   "rms": 0.454,
+   "p50": 0.177,
+   "p95": 1.124,
+   "max": 2.336,
+   "mean": 0.275
+  },
+  "tau_ms": 19.0
+ },
+ "failsafe": {
+  "stall": {
+   "detect_current_t": 2.3000000000000003,
+   "detect_error_t": 2.23,
+   "max_err_current_detector": 19.0,
+   "max_err_error_detector": 10.71,
+   "t_block": 2.0,
+   "max_err_before_detect_deg": 10.71,
+   "max_err_deg": 10.71,
+   "max_current_ma": 1020.0
+  },
+  "packet_loss": {
+   "loss_rate": 0.11166666666666666,
+   "max_step_deg": 2.4,
+   "worst_joint": "wrist_L",
+   "p95_deg": 2.89,
+   "max_deg": 9.93,
+   "with_headroom_p95_deg": 2.89,
+   "with_headroom_max_deg": 9.93,
+   "headroom_scale": {
+    "sh_L_pitch": 0.85,
+    "sh_R_pitch": 0.85
+   }
+  },
+  "link_lost": {
+   "max_step_deg": 1.8,
+   "events": [
+    {
+     "name": "STREAM_STALL",
+     "t": 2.14,
+     "note": "实时帧断流 150ms，保持最后目标"
+    },
+    {
+     "name": "RAMP_HOME",
+     "t": 2.49,
+     "note": "断流 500ms，600ms 内线性回 home（≤60°/s）"
+    },
+    {
+     "name": "SAFE_HOLD",
+     "t": 3.66,
+     "note": "已回 home，进入 SAFE_HOLD"
+    }
+   ]
+  }
+ },
+ "sync_13node": {
+  "max_v_total": 76.0,
+  "p95_v_total": 52.0,
+  "misalign_2frame_max_deg": 1.52,
+  "misalign_2frame_p95_deg": 1.04,
+  "single_frame_deg": 0.0,
+  "limit_deg": 2.0
+ },
+ "quantization": {
+  "50Hz": {
+   "spine_yaw": 1.8,
+   "spine_pitch": 1.8,
+   "head_yaw": 2.4,
+   "head_pitch": 2.4,
+   "sh_L_pitch": 1.8,
+   "sh_L_roll": 1.8,
+   "elbow_L": 2.4,
+   "wrist_L": 2.4,
+   "sh_R_pitch": 1.8,
+   "sh_R_roll": 1.8,
+   "elbow_R": 2.4,
+   "wrist_R": 2.4,
+   "base_yaw": 1.8
+  },
+  "100Hz": {
+   "spine_yaw": 0.9,
+   "spine_pitch": 0.9,
+   "head_yaw": 1.2,
+   "head_pitch": 1.2,
+   "sh_L_pitch": 0.9,
+   "sh_L_roll": 0.9,
+   "elbow_L": 1.2,
+   "wrist_L": 1.2,
+   "sh_R_pitch": 0.9,
+   "sh_R_roll": 0.9,
+   "elbow_R": 1.2,
+   "wrist_R": 1.2,
+   "base_yaw": 0.9
+  }
+ }
+}
