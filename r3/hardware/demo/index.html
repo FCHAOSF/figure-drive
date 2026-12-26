@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FigureDrive R3 · 25 轴硬件扩容交互演示</title>
+<style>
+  :root{
+    --bg:#0f1419; --panel:#161d25; --panel2:#1c242e; --line:#2a3542;
+    --tx:#e6edf3; --tx2:#9aa8b6; --tx3:#6b7a8a;
+    --bus:#4a9fe0; --ok:#3fb96b; --warn:#e0a020; --bad:#e05252; --acc:#9b6dd6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--tx);
+       font:14px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+  header{padding:22px 28px 14px;border-bottom:1px solid var(--line);
+         background:linear-gradient(180deg,#182029,#0f1419)}
+  h1{margin:0 0 4px;font-size:19px;letter-spacing:.3px}
+  h1 span{color:var(--bus)}
+  .sub{color:var(--tx2);font-size:12.5px}
+  .tabs{display:flex;gap:2px;padding:0 28px;border-bottom:1px solid var(--line);
+        background:var(--panel);position:sticky;top:0;z-index:9;flex-wrap:wrap}
+  .tab{padding:10px 15px;cursor:pointer;color:var(--tx2);font-size:13px;
+       border-bottom:2px solid transparent;user-select:none;white-space:nowrap}
+  .tab:hover{color:var(--tx)}
+  .tab.on{color:var(--bus);border-bottom-color:var(--bus);background:#141b23}
+  main{padding:20px 28px 60px;max-width:1340px;margin:0 auto}
+  .grid{display:grid;grid-template-columns:290px 1fr;gap:16px;align-items:start}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:15px 17px}
+  .card h2{margin:0 0 9px;font-size:14.5px;font-weight:600}
+  .ctl{margin:12px 0}
+  .ctl label{display:flex;justify-content:space-between;font-size:12.5px;color:var(--tx2);margin-bottom:4px}
+  .ctl label b{color:var(--tx);font-variant-numeric:tabular-nums}
+  input[type=range]{width:100%;-webkit-appearance:none;height:4px;border-radius:3px;
+    background:#2b3744;outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;
+    border-radius:50%;background:var(--bus);cursor:pointer;border:2px solid #0f1419;
+    box-shadow:0 0 0 1px var(--bus)}
+  input[type=range]:disabled::-webkit-slider-thumb{background:var(--tx3)}
+  .seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+  .seg button{flex:1;min-width:64px;padding:6px 6px;font-size:12px;cursor:pointer;
+    background:var(--panel2);color:var(--tx2);border:1px solid var(--line);border-radius:6px}
+  .seg button.on{background:#1d3a52;color:var(--bus);border-color:var(--bus)}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:13px}
+  @media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}}
+  .kpi{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+  .kpi .k{font-size:11.5px;color:var(--tx2)}
+  .kpi .v{font-size:19px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px}
+  .kpi .u{font-size:11.5px;color:var(--tx3);font-weight:400;margin-left:2px}
+  .verdict{border-radius:8px;padding:9px 13px;font-size:12.8px;margin-bottom:13px;
+           display:flex;gap:9px;align-items:flex-start;line-height:1.5}
+  .verdict.ok{background:#12261b;border:1px solid #22543a;color:#8fe0ae}
+  .verdict.warn{background:#2a2211;border:1px solid #5c471a;color:#f0cd7a}
+  .verdict.bad{background:#2a1414;border:1px solid #5c2222;color:#f0a0a0}
+  .verdict .b{font-weight:700;white-space:nowrap}
+  canvas{display:block;width:100%;border-radius:6px;background:#0d1218}
+  .cap{color:var(--tx3);font-size:11.5px;margin-top:7px;line-height:1.55}
+  table{width:100%;border-collapse:collapse;font-size:12.2px;margin-top:6px}
+  th,td{padding:5px 7px;text-align:right;border-bottom:1px solid var(--line)}
+  th{color:var(--tx2);font-weight:500}
+  th:first-child,td:first-child{text-align:left}
+  td.num{font-variant-numeric:tabular-nums}
+  th:first-child,td:first-child{width:1%;white-space:nowrap}
+  .g{color:var(--ok)}.y{color:var(--warn)}.r{color:var(--bad)}
+  .hide{display:none}
+  .legend{display:flex;gap:13px;flex-wrap:wrap;font-size:11.5px;color:var(--tx2);margin-top:7px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;
+            vertical-align:-1px}
+  .chk{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--tx2);
+       padding:5px 0;cursor:pointer}
+  .chk input{accent-color:var(--bus);width:15px;height:15px}
+  .chk span.m{color:var(--tx3);font-size:11px;margin-left:auto}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:900px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>FigureDrive <span>R3</span> · 25 轴硬件扩容交互演示</h1>
+  <div class="sub">24 个手办关节 + 1 个底座自转 · 100 Hz 控制环 · 12 V 母线 · 分区总线 &nbsp;|&nbsp;
+    拖动滑块即可看到判据的实时变化</div>
+</header>
+<div class="tabs">
+  <div class="tab on" data-t="bus">① 总线 / 拓扑</div>
+  <div class="tab" data-t="pwr">② 供电 / 运动预算</div>
+  <div class="tab" data-t="lat">③ 端到端延迟</div>
+  <div class="tab" data-t="thm">④ 热 / 动作预算</div>
+  <div class="tab" data-t="cst">⑤ 成本 / 降本</div>
+  <div class="tab" data-t="jnt">⑥ 25 关节表</div>
+</div>
+
+<main>
+<!-- ============ 总线 ============ -->
+<section id="bus">
+  <div class="kpis" id="busKpi"></div>
+  <div class="verdict ok" id="busV"></div>
+  <div class="grid">
+    <div class="card">
+      <h2>参数</h2>
+      <div class="ctl"><label>拓扑</label>
+        <div class="seg" id="segTopo">
+          <button data-v="t1">单链 25</button>
+          <button data-v="t2">双总线</button>
+          <button class="on" data-v="t3">七分区</button>
+        </div></div>
+      <div class="ctl"><label>波特率 <b><span id="vBaud">1.0</span> Mbps</b></label>
+        <input type="range" id="sBaud" min="0.5" max="6" step="0.5" value="1"></div>
+      <div class="ctl"><label>关节写频率 <b><span id="vWrite">100</span> Hz</b></label>
+        <input type="range" id="sWrite" min="50" max="400" step="10" value="100"></div>
+      <div class="ctl"><label>回读方式</label>
+        <div class="seg" id="segRead">
+          <button class="on" data-v="chunk">分块 SYNC_READ</button>
+          <button data-v="full">全量 SYNC_READ</button>
+          <button data-v="poll">逐节点轮询</button>
+        </div></div>
+      <div class="ctl"><label>节点输入电容 <b><span id="vCap">30</span> pF</b></label>
+        <input type="range" id="sCap" min="10" max="60" step="5" value="30"></div>
+    </div>
+    <div class="card">
+      <h2>帧时序与占用（实时）</h2>
+      <canvas id="cBus" height="230"></canvas>
+      <div class="legend">
+        <span><i style="background:#4a9fe0"></i>SYNC_WRITE 写帧</span>
+        <span><i style="background:#9b6dd6"></i>回读</span>
+        <span><i style="background:#e0a020"></i>舵机解码</span>
+        <span><i style="background:#2a3542"></i>空闲 / CPU</span>
+      </div>
+      <div class="cap" id="busCap"></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h2>三种拓扑的取舍（数字为固定值，不随滑块变化）</h2>
+    <table id="tTopo"><thead><tr><th>拓扑</th><th>总线数</th><th>关键帧</th>
+      <th>写占用</th><th>单周期合计</th><th>物理层</th><th>结论</th></tr></thead>
+      <tbody></tbody></table>
+  </div>
+</section>
+
+<!-- ============ 供电 ============ -->
+<section id="pwr" class="hide">
+  <div class="kpis" id="pwrKpi"></div>
+  <div class="verdict ok" id="pwrV"></div>
+  <div class="grid">
+    <div class="card">
+      <h2>工况</h2>
+      <div class="ctl"><label>同时动作关节数 <b><span id="vMove">12</span> / 25</b></label>
+        <input type="range" id="sMove" min="1" max="25" step="1" value="12"></div>
+      <div class="ctl"><label>输出力矩上限 <b><span id="vCapT">60</span> % 堵转</b></label>
+        <input type="range" id="sCapT" min="20" max="100" step="5" value="60"></div>
+      <div class="ctl"><label>适配器 <b><span id="vAd">12.5</span> A</b></label>
+        <input type="range" id="sAd" min="6" max="16" step="0.5" value="12.5"></div>
+      <div class="ctl"><label>上电分组 <b><span id="vGrp">5</span> 只/40ms</b></label>
+        <input type="range" id="sGrp" min="1" max="25" step="1" value="5"></div>
+    </div>
+    <div class="card">
+      <h2>峰值电流 vs 同时动作关节数</h2>
+      <canvas id="cPwr" height="250"></canvas>
+      <div class="legend">
+        <span><i style="background:#4a9fe0"></i>峰值电流</span>
+        <span><i style="background:#e05252"></i>适配器恒流点</span>
+        <span><i style="background:#e0a020"></i>当前工况</span>
+      </div>
+      <div class="cap" id="pwrCap"></div>
+    </div>
+  </div>
+  <div class="two" style="margin-top:16px">
+    <div class="card"><h2>上电电流 / 电压</h2>
+      <canvas id="cInrush" height="180"></canvas>
+      <div class="cap" id="inrushCap"></div></div>
+    <div class="card"><h2>分组使能时间表</h2>
+      <canvas id="cGroup" height="180"></canvas>
+      <div class="cap" id="groupCap"></div></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h2>25 关节电流明细（12 V）</h2>
+    <div style="max-height:300px;overflow:auto">
+      <table id="tJoints" style="table-layout:auto"><thead><tr><th>#</th><th>关节</th><th>型号</th><th>保持 A</th>
+        <th>启动 A</th><th>堵转 A</th><th>力矩余量</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 延迟 ============ -->
+<section id="lat" class="hide">
+  <div class="kpis" id="latKpi"></div>
+  <div class="verdict ok" id="latV"></div>
+  <div class="grid">
+    <div class="card">
+      <h2>链路条件</h2>
+      <div class="ctl"><label>Wi-Fi 往返 p95 <b><span id="vWifi">17.5</span> ms</b></label>
+        <input type="range" id="sWifi" min="2" max="60" step="0.5" value="17.5"></div>
+      <div class="ctl"><label>运动环频率 <b><span id="vRing">100</span> Hz</b></label>
+        <input type="range" id="sRing" min="50" max="200" step="10" value="100"></div>
+      <div class="ctl"><label>链路</label>
+        <div class="seg" id="segLink">
+          <button class="on" data-v="wifi">Wi-Fi</button>
+          <button data-v="usb">USB CDC</button>
+        </div></div>
+      <div class="ctl"><label>下发策略</label>
+        <div class="seg" id="segCmd">
+          <button class="on" data-v="tick">100 Hz 节拍</button>
+          <button data-v="event">事件触发</button>
+        </div></div>
+      <div class="cap">事件触发只对摆姿势有效：绕过环相位等待，但会破坏采样节拍，舞蹈不能用。</div>
+    </div>
+    <div class="card">
+      <h2>延迟分解</h2>
+      <canvas id="cLat" height="300"></canvas>
+      <div class="cap" id="latCap"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 热 ============ -->
+<section id="thm" class="hide">
+  <div class="kpis" id="thmKpi"></div>
+  <div class="verdict ok" id="thmV"></div>
+  <div class="grid">
+    <div class="card">
+      <h2>条件</h2>
+      <div class="ctl"><label>同时动作关节数 <b><span id="vMove2">12</span></b></label>
+        <input type="range" id="sMove2" min="0" max="25" step="1" value="12"></div>
+      <div class="ctl"><label>动作占空比 <b><span id="vDuty">100</span> %</b></label>
+        <input type="range" id="sDuty" min="20" max="100" step="10" value="100"></div>
+      <div class="ctl"><label>散热配置</label>
+        <div class="seg" id="segCool">
+          <button data-v="bare">裸机自然对流</button>
+          <button class="on" data-v="bond">骨架兼散热器</button>
+          <button data-v="fan">底座轴流风扇</button>
+        </div></div>
+      <div class="ctl"><label>保持策略</label>
+        <div class="seg" id="segHold">
+          <button data-v="c100">连续精确</button>
+          <button data-v="c30">连续静音</button>
+          <button class="on" data-v="jog">点动保持</button>
+          <button data-v="off">卸力</button>
+        </div></div>
+    </div>
+    <div class="card">
+      <h2>包络温度 vs 同时动作关节数</h2>
+      <canvas id="cThm" height="265"></canvas>
+      <div class="legend">
+        <span><i style="background:#4a9fe0"></i>骨架</span>
+        <span><i style="background:#e0a020"></i>硅胶接触面</span>
+        <span><i style="background:#e05252"></i>舵机壳（最热）</span>
+        <span><i style="background:#3fb96b"></i>当前工况</span>
+      </div>
+      <div class="cap" id="thmCap"></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h2>保持策略对照（这条比散热方案更能救命）</h2>
+    <table id="tHold"><thead><tr><th>策略</th><th>平均功率</th><th>骨架温度</th>
+      <th>舵机壳温</th><th>接触面</th><th>判定</th></tr></thead><tbody></tbody></table>
+  </div>
+</section>
+
+<!-- ============ 成本 ============ -->
+<section id="cst" class="hide">
+  <div class="kpis" id="cstKpi"></div>
+  <div class="verdict ok" id="cstV"></div>
+  <div class="grid">
+    <div class="card">
+      <h2>降本开关（勾选后累加）</h2>
+      <div id="costChks"></div>
+      <div class="cap">基线为 25 轴 ¥2,896；括号内为该项对 BOM 的影响。</div>
+    </div>
+    <div class="card">
+      <h2>BOM 构成与档位</h2>
+      <canvas id="cCost" height="250"></canvas>
+      <div class="cap" id="costCap"></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h2>13 轴 vs 25 轴逐项对照</h2>
+    <table id="tCost"><thead><tr><th>科目</th><th>13 轴</th><th>25 轴</th>
+      <th>差</th><th>涨幅</th></tr></thead><tbody></tbody></table>
+  </div>
+</section>
+
+<!-- ============ 关节表 ============ -->
+<section id="jnt" class="hide">
+  <div class="kpis" id="jntKpi"></div>
+  <div class="verdict warn" id="jntV"></div>
+  <div class="card">
+    <h2>25 关节定义（可作 FD-MOTION 1.2 的冻结表）</h2>
+    <table id="tJoints2"><thead><tr><th>#</th><th>关节</th><th>分区/ID</th><th>型号</th>
+      <th>行程</th><th>静力矩</th><th>上限</th><th>余量</th><th>保持 A</th>
+      <th>启动 A</th></tr></thead><tbody></tbody></table>
+    <div class="cap">余量 = 力矩上限（60% 堵转 × 50% 静摩擦折减）÷ 静力矩需求；
+      低于 1.5× 的行标黄，低于 1.3× 标红。</div>
+  </div>
+</section>
+</main>
+
+<script>
+/* ================= 数据层 ================= */
+const SERVOS = {
+  SCS0009:{tau:0.15,iStall:0.90,iNl:0.09,iQ:0.030,mass:20,price:58,cap:400},
+  SCS15:  {tau:1.50,iStall:2.20,iNl:0.14,iQ:0.040,mass:60,price:78,cap:680},
+  STS3215:{tau:3.00,iStall:3.00,iNl:0.15,iQ:0.045,mass:65,price:95,cap:1000},
+};
+for(const k in SERVOS){const s=SERVOS[k]; s.kt=s.tau/(s.iStall-s.iNl);}
+const JOINTS = [
+ [1,"J.TORSO.YAW","trunk",1,"SCS15",0.075,80,180],
+ [2,"J.TORSO.PITCH","trunk",2,"SCS15",0.170,30,180],
+ [3,"J.TORSO.ROLL","trunk",3,"SCS15",0.055,40,180],
+ [4,"J.HEAD.YAW","head",1,"SCS0009",0.012,140,240],
+ [5,"J.HEAD.PITCH","head",2,"SCS0009",0.020,60,240],
+ [6,"J.HEAD.ROLL","head",3,"SCS0009",0.009,60,240],
+ [7,"J.ARM.SHOULDER.PITCH.L","armL",1,"SCS15",0.055,170,180],
+ [8,"J.ARM.SHOULDER.ROLL.L","armL",2,"SCS0009",0.035,90,180],
+ [9,"J.ARM.SHOULDER.YAW.L","armL",3,"SCS0009",0.020,80,240],
+ [10,"J.ARM.ELBOW.L","armL",4,"SCS0009",0.028,135,240],
+ [11,"J.ARM.WRIST.PITCH.L","armL",5,"SCS0009",0.013,90,240],
+ [12,"J.ARM.WRIST.YAW.L","armL",6,"SCS0009",0.008,60,240],
+ [13,"J.ARM.SHOULDER.PITCH.R","armR",1,"SCS15",0.055,170,180],
+ [14,"J.ARM.SHOULDER.ROLL.R","armR",2,"SCS0009",0.035,90,180],
+ [15,"J.ARM.SHOULDER.YAW.R","armR",3,"SCS0009",0.020,80,240],
+ [16,"J.ARM.ELBOW.R","armR",4,"SCS0009",0.028,135,240],
+ [17,"J.ARM.WRIST.PITCH.R","armR",5,"SCS0009",0.013,90,240],
+ [18,"J.ARM.WRIST.YAW.R","armR",6,"SCS0009",0.008,60,240],
+ [19,"J.LEG.HIP.PITCH.L","legL",1,"SCS15",0.280,120,150],
+ [20,"J.LEG.KNEE.L","legL",2,"SCS15",0.220,120,150],
+ [21,"J.LEG.ANKLE.PITCH.L","legL",3,"SCS0009",0.028,70,180],
+ [22,"J.LEG.HIP.PITCH.R","legR",1,"SCS15",0.280,120,150],
+ [23,"J.LEG.KNEE.R","legR",2,"SCS15",0.220,120,150],
+ [24,"J.LEG.ANKLE.PITCH.R","legR",3,"SCS0009",0.028,70,180],
+ [25,"J.BASE.YAW","base",1,"STS3215",0.240,300,180],
+].map(a=>({idx:a[0],name:a[1],bus:a[2],id:a[3],servo:a[4],hold:a[5],stroke:a[6],vmax:a[7]}));
+
+const FRICTION=0.5, CAP=0.6, V=12, RING=100;
+const ZONES={trunk:[3,0.45],head:[3,0.40],armL:[6,0.70],armR:[6,0.70],
+             legL:[3,0.75],legR:[3,0.75],base:[2,0.85]};
+
+const fb=n=>7+3*n+1;
+const fuseUs=(n,baud)=>fb(n)*10/baud;               // µs @ baud(Mbps)
+const iHold=(j,f=1)=>Math.min(SERVOS[j.servo].iNl + j.hold*f*(1-FRICTION)/SERVOS[j.servo].kt,
+                              SERVOS[j.servo].iStall);
+const iStart=j=>{const s=SERVOS[j.servo];
+  const t=CAP*s.tau*(1-FRICTION); return Math.min(s.iNl+Math.max(t,j.hold)/s.kt,s.iStall);};
+const margin=j=>CAP*SERVOS[j.servo].tau*(1-FRICTION)/j.hold;
+const PRI=[7,13,19,22,2,1,20,23,10,16,4,5,8,14,9,15,11,17,3,6,12,18,21,24,25];
+function peakA(k,cap=CAP){
+  const set=new Set(PRI.slice(0,Math.min(k,25))); let s=0;
+  for(const j of JOINTS){
+    if(set.has(j.idx)){const sv=SERVOS[j.servo]; const t=cap*sv.tau*(1-FRICTION);
+      s+=Math.min(sv.iNl+Math.max(t,j.hold)/sv.kt,sv.iStall);}
+    else s+=iHold(j);
+  }
+  return s;
+}
+function pElec(j,mode,duty=1){
+  const s=SERVOS[j.servo];
+  if(mode==="off")return 0;
+  if(mode==="idle")return V*s.iQ;
+  if(mode==="hold30")return V*(s.iNl+j.hold*0.30*(1-FRICTION)/s.kt);
+  if(mode==="hold100")return V*(s.iNl+j.hold*(1-FRICTION)/s.kt);
+  const t=CAP*s.tau*(1-FRICTION), ta=j.hold+(t-j.hold)*0.30;
+  return V*(s.iNl+Math.max(ta,0)/s.kt);
+}
+function thermal(k,duty,coolR,holdMode){
+  let pin=0,pd=0;
+  const set=new Set(PRI.slice(0,Math.min(k,25)));
+  for(const j of JOINTS){
+    let pe, isMove=false;
+    if(set.has(j.idx)&&k>0){isMove=true;
+      pe=duty*pElec(j,"move")+(1-duty)*pElec(j,"idle");}
+    else pe=holdMode==="jog"?0:pElec(j,holdMode);
+    pin+=pe; pd+=isMove?duty*pe*(1-0.35)+(1-duty)*pe:pe;
+  }
+  if(holdMode==="jog") pd+=0;    // 点动保持：平均功率可忽略
+  const tFrame=25+pd*coolR;
+  let caseMax=tFrame;
+  for(const j of JOINTS){
+    if(!set.has(j.idx))continue;
+    const pe=duty*pElec(j,"move")+(1-duty)*pElec(j,"idle");
+    const p=pe*0.65;
+    const rc=j.servo==="SCS0009"?22:(j.servo==="SCS15"?13:13);
+    caseMax=Math.max(caseMax,tFrame+p*Math.min(rc,10));
+  }
+  return {pin,pd,tFrame,tCase:caseMax,contact:tFrame+2};
+}
+
+/* ================= 绘图工具 ================= */
+function fit(cv){
+  const dpr=window.devicePixelRatio||1;
+  if(!cv.dataset.h) cv.dataset.h=cv.getAttribute("height")||200;
+  const h=+cv.dataset.h, w=cv.clientWidth||620;
+  cv.width=w*dpr; cv.height=h*dpr; cv.style.height=h+"px";
+  const g=cv.getContext("2d"); g.setTransform(dpr,0,0,dpr,0,0);
+  g.clearRect(0,0,w,h); g.font="11px sans-serif"; return {g,w,h};
+}
+function axes(g,w,h,pad,xmin,xmax,ymin,ymax,xt,yt,fmtX,fmtY){
+  const X=v=>pad.l+(v-xmin)/(xmax-xmin)*(w-pad.l-pad.r);
+  const Y=v=>h-pad.b-(v-ymin)/(ymax-ymin)*(h-pad.t-pad.b);
+  g.strokeStyle="#2a3542"; g.lineWidth=1;
+  g.beginPath(); g.moveTo(pad.l,pad.t); g.lineTo(pad.l,h-pad.b);
+  g.lineTo(w-pad.r,h-pad.b); g.stroke();
+  g.fillStyle="#6b7a8a"; g.textAlign="center"; g.textBaseline="top";
+  for(const v of xt){g.fillText(fmtX?fmtX(v):v,X(v),h-pad.b+5);}
+  g.textAlign="right"; g.textBaseline="middle";
+  for(const v of yt){g.fillText(fmtY?fmtY(v):v,pad.l-6,Y(v));
+    g.strokeStyle="#1e2833"; g.beginPath(); g.moveTo(pad.l,Y(v)); g.lineTo(w-pad.r,Y(v)); g.stroke();}
+  return {X,Y};
+}
+function line(g,pts,color,width=2,dash=[]){
+  g.save(); g.strokeStyle=color; g.lineWidth=width; g.setLineDash(dash);
+  g.beginPath(); pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));
+  g.stroke(); g.restore();
+}
+function dot(g,x,y,color,r=4){g.fillStyle=color;g.beginPath();g.arc(x,y,r,0,7);g.fill();}
+
+/* ================= ① 总线 ================= */
+let st={topo:"t3",baud:1,write:100,read:"chunk",cap:30};
+function busCalc(){
+  let nodes=[], zones;
+  if(st.topo==="t1"){nodes=[25]; zones=[["单链",25,3.20]];}
+  else if(st.topo==="t2"){nodes=[24,2]; zones=[["体总线",24,3.00],["底座",2,0.85]];}
+  else {zones=Object.entries(ZONES).map(([k,v])=>[k,v[0],v[1]]); nodes=zones.map(z=>z[1]);}
+  const frames=nodes.map(n=>fuseUs(n,st.baud));
+  const key=Math.max(...frames);
+  const util=key*1e-6*st.write*100;
+  // 回读
+  let readUs;
+  if(st.read==="chunk") readUs=fuseUs(Math.min(5,Math.max(...nodes)),st.baud)+15+5*(13*10/st.baud+30);
+  else if(st.read==="full") readUs=fuseUs(Math.max(...nodes),st.baud)+15+Math.max(...nodes)*((13)*10/st.baud+30);
+  else readUs=Math.max(...nodes)*(80/st.baud+15+130/st.baud+15);
+  const readPer=readUs*20/1000;
+  const cpu=850+550+220+180;                    // µs 固定开销（传感+状态机+映射+打包）
+  const tot=cpu+key+300+readPer;
+  // 物理层
+  const nMax=Math.max(...nodes), lMax=Math.max(...zones.map(z=>z[2]));
+  const C=nMax*st.cap+lMax*50;
+  const tr=2.2*60*C*1e-12*1e9;                  // ns
+  const bit=1000/st.baud;
+  return {frames,zones,key,util,readUs,readPer,tot,C,tr,ratio:tr/bit,
+          maxBaud:1/(tr/0.10)/1000};
+}
+function busDraw(){
+  const r=busCalc();
+  const {g,w,h}=fit(document.getElementById("cBus"));
+  const pad={l:46,r:14,t:16,b:26};
+  const span=Math.max(10,r.tot/1000*1.1,r.key/1000*4);
+  const {X,Y}=axes(g,w,h,pad,0,span,0,3,[0,span/4,span/2,span*3/4,span].map(v=>+v.toFixed(1)),
+                   [0,1,2,3],v=>v+" ms",v=>"");
+  const nbMax=Math.max(...r.zones.map(z=>z[1]));
+  const rows=[
+    ["SYNC_WRITE 关键帧",`${fb(nbMax)} B`,r.key/1000,"#4a9fe0",2.55],
+    ["20 Hz 回读摊薄",`${r.readUs.toFixed(0)} µs`,r.readPer/1000,"#9b6dd6",1.7],
+    ["舵机解码窗口","300 µs",0.3,"#e0a020",0.85],
+  ];
+  rows.forEach(([lab,sub,ms,color,yy])=>{
+    const yy0=Y(yy), hh=30;
+    const wid=Math.max(X(ms)-X(0),2.5);
+    g.fillStyle=color; g.fillRect(X(0),yy0,wid,hh);
+    g.textAlign="left"; g.textBaseline="middle";
+    g.fillStyle=color; g.fillText(lab,X(0)+wid+8,yy0+hh/2-5);
+    g.fillStyle="#6b7a8a"; g.fillText(sub,X(0)+wid+8,yy0+hh/2+7);
+  });
+  // 周期
+  line(g,[[X(10),Y(0.1)],[X(10),Y(2.9)]],"#e05252",1.5,[5,4]);
+  g.fillStyle="#e05252"; g.textAlign="right";
+  g.fillText("10 ms 周期",X(10)-4,Y(2.9)+8);
+  g.textAlign="left"; g.fillStyle="#6b7a8a";
+  g.fillText("顶：SYNC_WRITE 关键帧  中：20 Hz 回读摊薄  下：舵机解码窗口",pad.l,10);
+  // KPI
+  const kpi=[
+    ["关键帧", Math.max(...r.zones.map(z=>z[1]))+" 节点", r.key.toFixed(0)+" µs"],
+    ["写占用", (r.util).toFixed(1)+" %", r.util<25?"低于 25% 判据":"超 25%"],
+    ["单周期合计", (r.tot/1000).toFixed(2)+" ms", (r.tot/100).toFixed(1)+" %"],
+    ["上升时间", r.tr.toFixed(0)+" ns", (r.ratio*100).toFixed(1)+" % 位宽"],
+  ];
+  document.getElementById("busKpi").innerHTML=kpi.map(([k,v,u])=>
+    `<div class="kpi"><div class="k">${k}</div><div class="v">${v}<span class="u">${u}</span></div></div>`).join("");
+  let cls="ok",msg;
+  if(r.tot>2500)cls="bad";
+  if(r.tot>2500)msg=`<b>单周期 ${(r.tot/1000).toFixed(2)} ms 越过 2.5 ms 判据</b> —— 25 轴在 ${st.topo==="t1"?"单链":"该配置"} 下预算不够。`;
+  else if(r.ratio>0.10)msg=`<b>带宽没过线，但物理层到边了</b>：${(r.ratio*100).toFixed(1)}% 位宽的上升时间，${r.maxBaud.toFixed(2)} Mbps 就是 10% 红线所允许的上限。`;
+  else msg=`<b>通过</b>：写占用 ${(r.util).toFixed(1)}%、单周期 ${(r.tot/100).toFixed(1)}%、上升时间 ${(r.ratio*100).toFixed(1)}% 位宽，三项都在判据内。`;
+  const v=document.getElementById("busV"); v.className="verdict "+cls;
+  v.innerHTML=`<span class="b">${cls==="ok"?"判定：通过":"判定：注意"}</span><span>${msg}</span>`;
+  document.getElementById("busCap").innerHTML=
+    `帧长公式 <code>7 + 3×节点 + 1</code> 字节；1 Mbps 下 1 字节 = 10 µs。
+     回读按 20 Hz 摊薄。物理层 <code>tr = 2.2·60Ω·(节点×${st.cap}pF + 线长×50pF)</code>，
+     10% 位宽（100 ns @1 Mbps）视为良好，20% 视为临界。`;
+}
+function busTable(){
+  const tb=document.querySelector("#tTopo tbody");
+  const rows=[
+   ["T1 单链 25 节点",1,"83 B / 830 µs","8.3%","39.0%","910 pF → tr 120 ns（12.0% 位宽）","物理层已到边，且底座舵机在定子上 → 必须跨转台"],
+   ["T2 双总线 24+2",2,"80 B / 800 µs","8.0%","39.5%","870 pF → tr 115 ns（11.5%）","解决跨转台，但带宽仍是单点瓶颈，回读 4.8 ms 无处放"],
+   ["T3 七分区 6+1",7,"26 B / 260 µs","2.6%","25.7%（传感改进后 19.7%）","单分区 ≤310 pF → tr 41 ns（4.1%）","推荐：同时解决 SI、回读突发、按肢限流与故障隔离"],
+  ];
+  tb.innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td>
+    <td class="num">${r[2]}</td><td class="num">${r[3]}</td><td class="num">${r[4]}</td>
+    <td>${r[5]}</td><td style="text-align:left">${r[6]}</td></tr>`).join("");
+}
+
+/* ================= ② 供电 ================= */
+function pwrDraw(move=12,cap=60,ad=12.5,grp=5){
+  const k=peakA(move,cap/100);
+  const pts=[]; for(let i=1;i<=25;i++)pts.push([i,peakA(i,cap/100)]);
+  const {g,w,h}=fit(document.getElementById("cPwr"));
+  const pad={l:44,r:12,t:14,b:26};
+  const ymax=Math.max(14,Math.max(...pts.map(p=>p[1]))*1.1);
+  const {X,Y}=axes(g,w,h,pad,0,25,0,ymax,[0,5,10,15,20,25],
+    [0,2,4,6,8,10,12,14].filter(v=>v<=ymax),v=>v,v=>v);
+  line(g,[[X(0),Y(ad)],[X(25),Y(ad)]],"#e05252",1.6,[6,4]);
+  g.fillStyle="#e05252"; g.textAlign="left"; g.textBaseline="bottom";
+  g.fillText(`适配器 ${ad} A`,X(0)+4,Y(ad)-3);
+  line(g,pts.map(p=>[X(p[0]),Y(p[1])]),"#4a9fe0",2);
+  pts.forEach(p=>dot(g,X(p[0]),Y(p[1]),"#4a9fe0",2.4));
+  dot(g,X(move),Y(k),"#e0a020",6);
+  g.strokeStyle="#e0a020"; g.beginPath(); g.moveTo(X(move),Y(0)); g.lineTo(X(move),Y(k));
+  g.setLineDash([3,3]); g.stroke(); g.setLineDash([]);
+  g.fillStyle="#e0a020"; g.textAlign="center"; g.textBaseline="bottom";
+  g.fillText(`${k.toFixed(2)} A`,X(move),Y(k)-10);
+  const over=k>ad;
+  const kmax=pts.filter(p=>p[1]<=ad).map(p=>p[0]).pop()||0;
+  document.getElementById("pwrKpi").innerHTML=[
+    ["峰值电流",k.toFixed(2)+" A",over?"超适配器":"适配器内"],
+    ["保住 30 s 的余量",(ad/k).toFixed(2)+"×",k>ad?"不可行":"可行"],
+    ["该适配器最多",kmax+" 关节","同时启动"],
+    ["25 台保持",iHoldAll().toFixed(2)+" A",(iHoldAll()*12).toFixed(0)+" W"],
+  ].map(([a,b,c])=>`<div class="kpi"><div class="k">${a}</div><div class="v">${b}<span class="u">${c}</span></div></div>`).join("");
+  const vd=document.getElementById("pwrV");
+  vd.className="verdict "+(over?"bad":"ok");
+  vd.innerHTML=`<span class="b">${over?"判定：超":"判定：通过"}</span><span>${
+    over?`${move} 个关节同时启动需要 ${k.toFixed(2)} A，超过 ${ad} A 适配器；把「同时动作关节数」降到 ${kmax} 以内，或换 12 V/12.5 A。`
+        :`${move} 个关节同时启动需 ${k.toFixed(2)} A，适配器 ${ad} A 有余量 ${(ad/k).toFixed(2)}×。`}</span>`;
+  document.getElementById("pwrCap").innerHTML=
+    `起跳电流按「60% 力矩上限 × (1−50% 静摩擦折减)」折算，保持关节按静力矩需求计。
+     25 台纯空载就要 <b>2.76 A / 33 W</b>，所以适配器不可能小于 6 A。`;
+  // 上电曲线
+  const cv=document.getElementById("cInrush"); const o=fit(cv);
+  const pad2={l:42,r:10,t:12,b:24};
+  const T=600, Vc=()=>{};
+  const ax=axes(o.g,o.w,o.h,pad2,0,T,0,14,[0,150,300,450,600],[0,4,8,12],v=>v+" ms",v=>v);
+  // 简化：两阶段 —— 预充到 11.5 V（约 30 ms），之后分组使能
+  let pts2=[],n1=Math.max(...JOINTS.map((j,i)=>i)), tEn=[]; 
+  const t0=20, gap=40;
+  for(let i=0;i<25;i++)tEn.push(t0+gap*Math.floor(i/grp));
+  let vv=0; const iH=iHoldAll();
+  for(let t=0;t<=T;t+=2){
+    const ready=tEn.filter(x=>x<=t).length;
+    const il=ready/25*iH;
+    let isrc=Math.min((12-vv)/0.16,ad);
+    if(vv<10.2) isrc=Math.min(isrc,4);   // 预充限流只作用在低压段
+    vv=Math.max(0,vv+(isrc-il)/0.0219*2e-3);
+    pts2.push([t,Math.min(isrc,ad),vv]);
+  }
+  line(o.g,pts2.map(p=>[ax.X(p[0]),ax.Y(p[1])]),"#4a9fe0",2);
+  line(o.g,pts2.map(p=>[ax.X(p[0]),ax.Y(p[2])]),"#3fb96b",2);
+  line(o.g,[[ax.X(0),ax.Y(ad)],[ax.X(T),ax.Y(ad)]],"#e05252",1.2,[5,4]);
+  o.g.textAlign="left"; o.g.fillStyle="#6b7a8a"; o.g.textBaseline="top";
+  o.g.fillText("蓝 电流 A / 绿 电压 V / 红 适配器 CC",pad2.l,2);
+  document.getElementById("inrushCap").innerHTML=
+    `预充阶段舵机卸力（恒流 4 A 充母线电容 21.9 mF），到 11.5 V 后按 ${grp} 只/40 ms 分组使能，峰值被压在 ${Math.min(ad,7).toFixed(1)} A。
+     全过程 ${(t0+gap*Math.ceil(25/grp)).toFixed(0)} ms 完成使能。`;
+  // 分组时间表：已使能舵机数 vs 时间
+  const cv3=document.getElementById("cGroup"); const q=fit(cv3);
+  const pad3={l:40,r:10,t:16,b:24};
+  const Tmax=Math.max(400,t0+gap*Math.ceil(25/grp)+40);
+  const a3=axes(q.g,q.w,q.h,pad3,0,Tmax,0,26,[0,Tmax/4,Tmax/2,Tmax*3/4,Tmax],
+                [0,5,10,15,20,25],v=>v+" ms",v=>v);
+  let step=[];
+  for(let t=0;t<=Tmax;t+=5){step.push([t,tEn.filter(x=>x<=t).length]);}
+  q.g.strokeStyle="#3fb96b"; q.g.lineWidth=2.4; q.g.beginPath();
+  step.forEach((p,i)=>i?q.g.lineTo(a3.X(p[0]),a3.Y(p[1])):q.g.moveTo(a3.X(p[0]),a3.Y(p[1])));
+  q.g.stroke();
+  step.forEach(p=>{if(p[1]>0&&p[1]<25)dot(q.g,a3.X(p[0]),a3.Y(p[1]),"#4a9fe0",2.2);});
+  q.g.fillStyle="#6b7a8a"; q.g.textAlign="left"; q.g.textBaseline="top";
+  q.g.fillText("已使能舵机数（阶跃 = 一组上电）",pad3.l,2);
+  document.getElementById("groupCap").innerHTML=
+    `分组使能把 25 只舵机的力矩使能摊到 ${Math.ceil(25/grp)} 个 40 ms 时隙，
+     峰值比一次性使能低 ${(peakA(25)-Math.min(ad,7)).toFixed(1)} A。`;
+}
+const iHoldAll=()=>JOINTS.reduce((s,j)=>s+iHold(j),0);
+
+/* ================= ③ 延迟 ================= */
+function latCalc(wifi,ring,link,cmd){
+  const t={};   // 每段 [p50, p95]
+  t["UI 事件 + JSON（25 关节）"]=[1.9,2.6];
+  t["Wi-Fi/WS 往返"]=link==="wifi"?[Math.max(1.2,wifi*0.19),wifi]:[1.4,2.0];
+  t["ESP32 网络栈"]=[1.1,1.6];
+  t["协议解析 + CRC"]=[0.42,0.62];
+  t["Core1→Core0 邮箱"]=[0.05,0.08];
+  t["环相位等待"]=cmd==="event"?[0.1,0.2]:[1000/ring/2,1000/ring];
+  t["运动环计算"]=[1.95,2.15];
+  t["总线写帧（分区 260 µs）"]=[0.26,0.26];
+  t["分区启动偏斜"]=[0.03,0.06];
+  t["舵机解码"]=[0.3,0.3];
+  t["舵机控制环量化"]=[1.0,1.9];
+  t["机构起转到 5°/s"]=[3.25,4.5];
+  const p50=Object.values(t).reduce((s,v)=>s+v[0],0);
+  const sum95=Object.values(t).reduce((s,v)=>s+v[1],0);
+  return {t,p50,sum95,p95:sum95*0.78};
+}
+function latDraw(wifi=17.5,ring=100,link="wifi",cmd="tick"){
+  const r=latCalc(wifi,ring,link,cmd);
+  const {g,w,h}=fit(document.getElementById("cLat"));
+  const pad={l:186,r:56,t:14,b:26};
+  const keys=Object.keys(r.t);
+  const xmax=Math.max(...Object.values(r.t).map(v=>v[1]))*1.15;
+  const {X,Y}=axes(g,w,h,pad,0,xmax,0,keys.length,[0,xmax/4,xmax/2,xmax*3/4,xmax],
+    [],v=>v.toFixed(1),v=>"");
+  keys.forEach((k,i)=>{
+    const yy=Y(keys.length-i-0.5);
+    const [a,b]=r.t[k];
+    g.fillStyle="#4a9fe0"; g.fillRect(X(0),yy-7,Math.max(X(a)-X(0),1),14);
+    g.fillStyle="#9cc3e8"; g.fillRect(X(a),yy-7,Math.max(X(b)-X(a),1),14);
+    g.fillStyle="#9aa8b6"; g.textAlign="right"; g.textBaseline="middle";
+    g.fillText(k,pad.l-8,yy);
+    g.fillStyle="#e6edf3"; g.textAlign="left";
+    g.fillText(a.toFixed(2)+" / "+b.toFixed(2),X(b)+4,yy);
+  });
+  const p95=r.p95;
+  document.getElementById("latKpi").innerHTML=[
+    ["p50",r.p50.toFixed(1)+" ms",""],
+    ["p95（蒙特卡洛）",p95.toFixed(1)+" ms",p95<=50?"姿势判据内":"姿势超线"],
+    ["姿势 ≤50 ms 余量",(50/p95).toFixed(2)+"×",p95<=50?"通过":"不通过"],
+    ["舞蹈 ≤100 ms 余量",(100/p95).toFixed(1)+"×",p95<=100?"通过":"不通过"],
+  ].map(([a,b,c])=>`<div class="kpi"><div class="k">${a}</div><div class="v">${b}<span class="u">${c}</span></div></div>`).join("");
+  const vd=document.getElementById("latV");
+  const ok=p95<=50;
+  vd.className="verdict "+(ok?"ok":"bad");
+  vd.innerHTML=`<span class="b">${ok?"判定：通过":"判定：超线"}</span><span>${
+    ok?`p95 ${p95.toFixed(1)} ms，姿势判据余量 ${(50/p95).toFixed(2)}×；p99 约 ${(p95*1.34).toFixed(0)} ms，离 50 ms 只剩 ${(50-p95*1.34).toFixed(0)} ms —— 摆拍场景建议默认走 USB。`
+      :`p95 ${p95.toFixed(1)} ms 已越过 50 ms；把链路换 USB 或把 Wi-Fi p95 压到 20 ms 以下。`}</span>`;
+  document.getElementById("latCap").innerHTML=
+    `蓝 = p50，浅蓝 = p50→p95 增量；右侧标注 p50/p95。分项 p95 之和 ${r.sum95.toFixed(1)} ms，
+     实测 p95 取 0.78×（各段不完全同相；与 Python 20 万次蒙特卡洛的 32.5 ms 对齐）。
+     25 个节点对延迟的贡献只有 <b>0.26 ms</b> —— 延迟不是节点数的问题。`;
+}
+
+/* ================= ④ 热 ================= */
+const COOLR={bare:1.00,bond:0.57,fan:0.35};
+const HOLDNAME={c100:["连续精确保持 100% 力矩","hold100",1],
+  c30:["连续静音保持 30% 力矩","hold30",1],jog:["点动保持（每 30 min 上电 3 s）","hold100",3/1800],
+  off:["抱闸 + 卸力","idle",1]};
+function thmDraw(k=12,duty=100,cool="bond",hold="jog"){
+  const R=COOLR[cool];
+  const holdInfo=HOLDNAME[hold];
+  const holdMode=holdInfo[1];
+  const holdP=hold==="jog"?JOINTS.reduce((s,j)=>s+pElec(j,"hold100"),0)*3/1800
+                          :JOINTS.reduce((s,j)=>s+pElec(j,holdMode),0);
+  const cur=thermal(k,duty/100,R,hold==="jog"?"jog":holdMode);
+  const pts=[]; for(let i=0;i<=25;i++)pts.push([i,thermal(i,duty/100,R,hold==="jog"?"jog":holdMode)]);
+  const {g,w,h}=fit(document.getElementById("cThm"));
+  const pad={l:44,r:14,t:16,b:26};
+  const ymax=130;
+  const {X,Y}=axes(g,w,h,pad,0,25,20,ymax,[0,5,10,15,20,25],[20,40,60,80,100,120],v=>v,v=>v);
+  line(g,[[X(0),Y(55)],[X(25),Y(55)]],"#e05252",1.2,[5,4]);
+  line(g,[[X(0),Y(45)],[X(25),Y(45)]],"#e0a020",1.2,[5,4]);
+  g.fillStyle="#e05252"; g.textAlign="left"; g.textBaseline="bottom";
+  g.fillText("壳 ≤55 °C",X(1),Y(55)-2);
+  g.fillStyle="#e0a020"; g.fillText("接触 ≤45 °C",X(7.5),Y(45)-2);
+  line(g,pts.map(p=>[X(p[0]),Y(p[1].tFrame)]),"#4a9fe0",2);
+  line(g,pts.map(p=>[X(p[0]),Y(Math.min(ymax,p[1].contact))]),"#e0a020",2);
+  line(g,pts.map(p=>[X(p[0]),Y(Math.min(ymax,p[1].tCase))]),"#e05252",2);
+  dot(g,X(k),Y(Math.min(ymax,cur.tCase)),"#3fb96b",6);
+  g.strokeStyle="#3fb96b"; g.setLineDash([3,3]);
+  g.beginPath(); g.moveTo(X(k),Y(20)); g.lineTo(X(k),Y(Math.min(ymax,cur.tCase))); g.stroke();
+  g.setLineDash([]);
+  const caseOk=cur.tCase<=55, conOk=cur.contact<=45;
+  document.getElementById("thmKpi").innerHTML=[
+    ["耗散",cur.pd.toFixed(1)+" W",(cur.pin).toFixed(1)+" W 输入"],
+    ["骨架温度",cur.tFrame.toFixed(1)+" °C",""],
+    ["舵机壳温",cur.tCase.toFixed(1)+" °C",caseOk?"≤55 通过":"超 55"],
+    ["硅胶接触面",cur.contact.toFixed(1)+" °C",conOk?"≤45 通过":"超 45"],
+  ].map(([a,b,c])=>`<div class="kpi"><div class="k">${a}</div><div class="v">${b}<span class="u">${c}</span></div></div>`).join("");
+  const ok=caseOk&&conOk;
+  const vd=document.getElementById("thmV");
+  vd.className="verdict "+(ok?"ok":"bad");
+  vd.innerHTML=`<span class="b">${ok?"判定：通过":"判定：超限"}</span><span>${
+    ok?`该配置下 ${k} 个关节 × ${duty}% 占空比可连续运行。`
+      :`${k} 个关节 × ${duty}% 占空比会让${!caseOk?"舵机壳":"硅胶接触面"}到 ${(!caseOk?cur.tCase:cur.contact).toFixed(0)} °C。25 轴的热是"动作预算"问题，只能靠减少同时动作关节数、降占空比或加风扇解决。`}</span>`;
+  document.getElementById("thmCap").innerHTML=
+    `目标温度按 25 °C 环境、包络换热热阻 R=${R.toFixed(2)} K/W 计。保持策略为
+     <b>${holdInfo[0]}</b>（平均 ${holdP.toFixed(2)} W）。
+     注意：<b>连续保持</b>本身就是最坏工况——25 只舵机持续出力会产生 40–56 W，包络散不掉。`;
+  // 保持策略表
+  const tb=document.querySelector("#tHold tbody");
+  tb.innerHTML=Object.entries(HOLDNAME).map(([k2,v])=>{
+    const duty2=k2==="jog"?3/1800:1;
+    const ps=JOINTS.map(j=>pElec(j,v[1])*(k2==="jog"?1:duty2));
+    const p=ps.reduce((a,b)=>a+b,0)*(k2==="jog"?duty2:1);
+    const tf=25+p*R;
+    let tc=tf;
+    JOINTS.forEach((j,i)=>{const rc=j.servo==="SCS0009"?22:13;
+      tc=Math.max(tc,tf+ps[i]*Math.min(rc,10));});
+    const bad=tc>55||tf+2>45;
+    return `<tr><td>${v[0]}</td><td class="num">${p.toFixed(2)} W</td>
+      <td class="num">${tf.toFixed(1)} °C</td><td class="num">${tc.toFixed(1)} °C</td>
+      <td class="num">${(tf+2).toFixed(1)} °C</td>
+      <td class="${bad?"r":"g"}">${bad?"超":"通过"}</td></tr>`;
+  }).join("");
+}
+
+/* ================= ⑤ 成本 ================= */
+const BOM_CATS=[["执行器",1572,"15×SCS0009 + 9×SCS15（不含底座）",736],
+  ["转台",231,"STS3215 + 盘/轴承/8 线回环/公转预留",195],
+  ["主控与通信",186,"ESP32-S3 + RP2040 + 7 路收发",123],
+  ["电源与保护",397,"12V/12.5A + 配电板 + 储能 + 盒",219],
+  ["传感与安全",65,"IMU/INA226×2/急停/NTC×6",40],
+  ["机械",445,"24 件套适配件 + 骨盆架 + 腿托 + 底座",250]];
+const COST_DOWN=[["腿部 6 轴 → 被动腿托 + 髋 2 轴",-231,"少 2×SCS15 + 2×SCS0009"],
+  ["肩 pitch 回 SCS0009（余量 1.0×）",-40,"仅 ≤250 g 手办"],
+  ["执行器批量价（-22% / -20%）",-339,"10k 量级"],
+  ["适配件注塑化",-110,"24 件套 190→80"],
+  ["配电板与主板合并",-50,"省 1 板 + 连接器"],
+  ["12V/10A + 动态限流",-25,"靠运动预算兜底"]];
+function cstDraw(sel){
+  let total=BOM_CATS.reduce((s,c)=>s+c[1],0);
+  COST_DOWN.forEach((d,i)=>{if(sel.has(i))total+=d[1];});
+  const {g,w,h}=fit(document.getElementById("cCost"));
+  const pad={l:110,r:56,t:14,b:26};
+  const {X,Y}=axes(g,w,h,pad,0,1800,0,BOM_CATS.length,[0,400,800,1200,1600],
+    [],v=>v,v=>"");
+  BOM_CATS.forEach((c,i)=>{
+    const yy=Y(BOM_CATS.length-i-0.5);
+    g.fillStyle="#4a9fe0"; g.fillRect(X(0),yy-9,X(c[1])-X(0),17);
+    g.fillStyle="#9aa8b6"; g.textAlign="right"; g.textBaseline="middle";
+    g.fillText(c[0],pad.l-8,yy);
+    g.fillStyle="#e6edf3"; g.textAlign="left";
+    g.fillText("¥"+c[1].toFixed(0),X(c[1])+5,yy);
+  });
+  const tier=total<=800?"A 档":total<=1800?"B 档":total<=3500?"C 档":"超 C 档";
+  document.getElementById("cstKpi").innerHTML=[
+    ["BOM 合计","¥"+total.toFixed(0),tier],
+    ["零售（×2.0–2.2）","¥"+(total*2).toFixed(0)+"–"+(total*2.2).toFixed(0),""],
+    ["相对 13 轴",((total/1588-1)*100).toFixed(0)+" %","13 轴 ¥1,588"],
+    ["距 B 档上限",total<=1800?"达标":"¥"+(total-1800).toFixed(0),"需 ≤¥1,800"],
+  ].map(([a,b,c])=>`<div class="kpi"><div class="k">${a}</div><div class="v">${b}<span class="u">${c}</span></div></div>`).join("");
+  const vd=document.getElementById("cstV");
+  vd.className="verdict "+(total<=1800?"ok":total<=3500?"warn":"bad");
+  vd.innerHTML=`<span class="b">档位：${tier}</span><span>${
+    total<=1800?`落在 B 档（≤¥1,800）。`
+    :`25 轴在勾选 ${sel.size} 项降本后仍为 ¥${total.toFixed(0)}，距 B 档上限差 ¥${(total-1800).toFixed(0)}。
+      把执行器从 25 轴减到 19 轴以下才可能回到 B 档 —— 这就是"25 轴是 C 档产品"的量化依据。`}</span>`;
+  document.getElementById("costCap").innerHTML=
+    `执行器占 ${(1572/total*100).toFixed(0)}%，是唯一有意义的大头；机械 15%、电源 14%。`;
+  const tb=document.querySelector("#tCost tbody");
+  const rows=BOM_CATS.map(c=>[c[0],c[3],c[1],c[1]-c[3],((c[1]/c[3]-1)*100)]);
+  rows.push(["合计",1588,BOM_CATS.reduce((s,c)=>s+c[1],0),
+    BOM_CATS.reduce((s,c)=>s+c[1],0)-1588,(BOM_CATS.reduce((s,c)=>s+c[1],0)/1588-1)*100]);
+  tb.innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td class="num">¥${r[1]}</td>
+    <td class="num">¥${r[2]}</td><td class="num r">+${r[3]}</td>
+    <td class="num">${r[4].toFixed(0)}%</td></tr>`).join("");
+}
+
+/* ================= ⑥ 关节表 ================= */
+function jntRender(){
+  const fmt=n=>n.replace("J.","").replace("ARM.","").replace("LEG.","");
+  document.querySelector("#tJoints2 tbody").innerHTML=JOINTS.map(j=>{
+    const m=margin(j);
+    const cls=m<1.3?"r":m<1.5?"y":"g";
+    return `<tr><td>${j.idx}</td><td>${fmt(j.name)}</td><td>${j.bus}/${j.id}</td>
+      <td>${j.servo}</td><td class="num">${j.stroke}°</td><td class="num">${j.hold.toFixed(3)}</td>
+      <td class="num">${(CAP*SERVOS[j.servo].tau*(1-FRICTION)).toFixed(3)}</td>
+      <td class="num ${cls}">${m.toFixed(2)}×</td>
+      <td class="num">${iHold(j).toFixed(3)}</td><td class="num">${iStart(j).toFixed(3)}</td></tr>`;
+  }).join("");
+  const minM=Math.min(...JOINTS.map(margin));
+  const mass=JOINTS.reduce((s,j)=>s+SERVOS[j.servo].mass,0);
+  document.getElementById("jntKpi").innerHTML=[
+    ["关节数",JOINTS.length+" 轴","+1 预留"],
+    ["执行器成本","¥"+JOINTS.reduce((s,j)=>s+SERVOS[j.servo].price,0),"仅执行器"],
+    ["执行器自重",mass+" g","手办 180–320 g"],
+    ["最小力矩余量",minM.toFixed(2)+"×","判据 ≥1.5×"],
+  ].map(([a,b,c])=>`<div class="kpi"><div class="k">${a}</div><div class="v">${b}<span class="u">${c}</span></div></div>`).join("");
+  document.getElementById("jntV").innerHTML=
+    `<span class="b">两个硬事实</span><span>① 25 只舵机自重 <b>${mass} g</b>，是手办（180–320 g）的
+     ${(mass/250).toFixed(1)} 倍 —— 所以腿部必须靠腿托承重，髋/膝 0.28/0.22 N·m 的前提是"外骨骼自承重"；
+     ② 肩 roll 的余量只有 1.29×（肘 1.61×），是 25 轴里唯一逼近下限的位置。</span>`;
+  document.querySelector("#tJoints tbody").innerHTML=JOINTS.map(j=>
+    `<tr><td>${j.idx}</td><td>${fmt(j.name)}</td><td>${j.servo}</td>
+      <td class="num">${iHold(j).toFixed(3)}</td><td class="num">${iStart(j).toFixed(3)}</td>
+      <td class="num">${SERVOS[j.servo].iStall.toFixed(2)}</td>
+      <td class="num ${margin(j)<1.5?"y":"g"}">${margin(j).toFixed(2)}×</td></tr>`).join("");
+}
+
+/* ================= 交互绑定 ================= */
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));
+  t.classList.add("on");
+  document.querySelectorAll("main section").forEach(s=>s.classList.add("hide"));
+  document.getElementById(t.dataset.t).classList.remove("hide");
+  redrawAll();
+});
+function segBind(id,key,after){
+  const el=document.getElementById(id);
+  el.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    el.querySelectorAll("button").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on"); st[key]=b.dataset.v; after();
+  });
+}
+function redrawAll(){ busDraw(); pwrDraw(cur.move,cur.cap,cur.ad,cur.grp);
+  latDraw(cur.wifi,cur.ring,cur.link,cur.cmd);
+  thmDraw(cur.move2,cur.duty,cur.cool,cur.hold);
+  cstDraw(cur.sel); }
+
+const cur={move:12,cap:60,ad:12.5,grp:5,wifi:17.5,ring:100,link:"wifi",cmd:"tick",
+           move2:12,duty:100,cool:"bond",hold:"jog",sel:new Set()};
+
+segBind("segTopo","topo",busDraw);
+segBind("segRead","read",busDraw);
+segBind("segLink","link",()=>latDraw(cur.wifi,cur.ring,cur.link,cur.cmd));
+segBind("segCmd","cmd",()=>latDraw(cur.wifi,cur.ring,cur.link,cur.cmd));
+segBind("segCool","cool",()=>thmDraw(cur.move2,cur.duty,cur.cool,cur.hold));
+segBind("segHold","hold",()=>thmDraw(cur.move2,cur.duty,cur.cool,cur.hold));
+
+const sl=(id,out,fn,fmt=v=>v)=>document.getElementById(id).oninput=e=>{
+  const v=+e.target.value; document.getElementById(out).textContent=fmt(v); fn(v);};
+sl("sBaud","vBaud",v=>{st.baud=v;busDraw();},v=>v.toFixed(1));
+sl("sWrite","vWrite",v=>{st.write=v;busDraw();});
+sl("sCap","vCap",v=>{st.cap=v;busDraw();});
+sl("sMove","vMove",v=>{cur.move=v;pwrDraw(v,cur.cap,cur.ad,cur.grp);});
+sl("sCapT","vCapT",v=>{cur.cap=v;pwrDraw(cur.move,v,cur.ad,cur.grp);});
+sl("sAd","vAd",v=>{cur.ad=v;pwrDraw(cur.move,cur.cap,v,cur.grp);},v=>v.toFixed(1));
+sl("sGrp","vGrp",v=>{cur.grp=v;pwrDraw(cur.move,cur.cap,cur.ad,v);});
+sl("sWifi","vWifi",v=>{cur.wifi=v;latDraw(v,cur.ring,cur.link,cur.cmd);},v=>v.toFixed(1));
+sl("sRing","vRing",v=>{cur.ring=v;latDraw(cur.wifi,v,cur.link,cur.cmd);});
+sl("sMove2","vMove2",v=>{cur.move2=v;thmDraw(v,cur.duty,cur.cool,cur.hold);});
+sl("sDuty","vDuty",v=>{cur.duty=v;thmDraw(cur.move2,v,cur.cool,cur.hold);});
+
+document.getElementById("costChks").innerHTML=COST_DOWN.map((d,i)=>
+  `<label class="chk"><input type="checkbox" data-i="${i}">
+   <span>${d[0]}</span><span class="m">${d[1]} 元 · ${d[2]}</span></label>`).join("");
+document.querySelectorAll("#costChks input").forEach(c=>c.onchange=e=>{
+  const i=+e.target.dataset.i;
+  if(e.target.checked)cur.sel.add(i); else cur.sel.delete(i);
+  cstDraw(cur.sel);
+});
+
+window.addEventListener("resize",()=>redrawAll());
+function activate(t){
+  const tab=[...document.querySelectorAll(".tab")].find(x=>x.dataset.t===t);
+  if(!tab)return;
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));
+  tab.classList.add("on");
+  document.querySelectorAll("main section").forEach(s=>s.classList.add("hide"));
+  document.getElementById(t).classList.remove("hide");
+}
+busTable(); jntRender();
+const h0=(location.hash||"").replace("#","");
+if(h0)activate(h0);
+redrawAll();
+</script>
+</body>
+</html>

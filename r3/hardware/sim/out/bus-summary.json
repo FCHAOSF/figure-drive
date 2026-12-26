@@ -1,0 +1,196 @@
+{
+  "frame_report": {
+    "zone": [
+      {
+        "zone": "trunk",
+        "nodes": 3,
+        "length_m": 0.45,
+        "frame_bytes": 17,
+        "frame_bits": 170,
+        "frame_us": 170.0,
+        "write_util_pct": 1.7,
+        "cross_turntable": "否",
+        "desc": "控制器 → 躯干三轴（含配电枢纽）"
+      },
+      {
+        "zone": "head",
+        "nodes": 3,
+        "length_m": 0.4,
+        "frame_bytes": 17,
+        "frame_bits": 170,
+        "frame_us": 170.0,
+        "write_util_pct": 1.7,
+        "cross_turntable": "否",
+        "desc": "躯干枢纽 → 颈 → 头三轴"
+      },
+      {
+        "zone": "armL",
+        "nodes": 6,
+        "length_m": 0.7,
+        "frame_bytes": 26,
+        "frame_bits": 260,
+        "frame_us": 260.0,
+        "write_util_pct": 2.6,
+        "cross_turntable": "否",
+        "desc": "躯干枢纽 → 左肩 → 肘 → 腕"
+      },
+      {
+        "zone": "armR",
+        "nodes": 6,
+        "length_m": 0.7,
+        "frame_bytes": 26,
+        "frame_bits": 260,
+        "frame_us": 260.0,
+        "write_util_pct": 2.6,
+        "cross_turntable": "否",
+        "desc": "躯干枢纽 → 右肩 → 肘 → 腕"
+      },
+      {
+        "zone": "legL",
+        "nodes": 3,
+        "length_m": 0.75,
+        "frame_bytes": 17,
+        "frame_bits": 170,
+        "frame_us": 170.0,
+        "write_util_pct": 1.7,
+        "cross_turntable": "否",
+        "desc": "骨盆枢纽 → 左髋 → 膝 → 踝"
+      },
+      {
+        "zone": "legR",
+        "nodes": 3,
+        "length_m": 0.75,
+        "frame_bytes": 17,
+        "frame_bits": 170,
+        "frame_us": 170.0,
+        "write_util_pct": 1.7,
+        "cross_turntable": "否",
+        "desc": "骨盆枢纽 → 右髋 → 膝 → 踝"
+      },
+      {
+        "zone": "base",
+        "nodes": 2,
+        "length_m": 0.85,
+        "frame_bytes": 14,
+        "frame_bits": 140,
+        "frame_us": 140.0,
+        "write_util_pct": 1.4,
+        "cross_turntable": "是",
+        "desc": "定子侧：底座自转 + 公转预留；信号经中空轴回环"
+      }
+    ],
+    "topo": {
+      "T1": {
+        "label": "T1 单菊花链 25 节点",
+        "per_cycle_us": 830.0,
+        "n_bus": 1,
+        "critical_frame_us": 830.0,
+        "util_pct": 8.3
+      },
+      "T2": {
+        "label": "T2 双总线（24 + 2）",
+        "per_cycle_us": 940.0,
+        "n_bus": 2,
+        "critical_frame_us": 800.0,
+        "util_pct": 8.0
+      },
+      "T3": {
+        "label": "T3 七分区（6 体 + 1 底座）",
+        "per_cycle_us": 260.0,
+        "n_bus": 7,
+        "critical_frame_us": 260.0,
+        "util_pct": 2.6,
+        "sum_util_pct": 13.4
+      }
+    }
+  },
+  "readback_chunk_us": 1045,
+  "readback_per_cycle_us": 209,
+  "cycle_total_us": 2569,
+  "cycle_total_pct": 25.7,
+  "cycle_opt_pct": 19.7,
+  "t1_cycle_total_pct": 39.0,
+  "max_baud": [
+    {
+      "topology": "T1 单链 25 节点 / 3.2 m",
+      "baud_10pct_mbps": 0.83,
+      "baud_20pct_mbps": 1.67
+    },
+    {
+      "topology": "T2 体总线 24 节点 / 3.0 m",
+      "baud_10pct_mbps": 0.87,
+      "baud_20pct_mbps": 1.74
+    },
+    {
+      "topology": "T3 单分区 6 节点 / 0.70 m",
+      "baud_10pct_mbps": 3.52,
+      "baud_20pct_mbps": 7.05
+    }
+  ],
+  "skew": [
+    {
+      "topology": "T1 单链 25 节点",
+      "skew_immediate_us": 720.0,
+      "skew_latched_us": 0.0,
+      "skew_deg_at_180dps": 129.6,
+      "cross_bus_skew_us": 60.0,
+      "cross_bus_skew_deg": 10.8
+    },
+    {
+      "topology": "T2 体总线 24 节点",
+      "skew_immediate_us": 690.0,
+      "skew_latched_us": 0.0,
+      "skew_deg_at_180dps": 124.2,
+      "cross_bus_skew_us": 60.0,
+      "cross_bus_skew_deg": 10.8
+    },
+    {
+      "topology": "T3 分区 ≤6 节点",
+      "skew_immediate_us": 150.0,
+      "skew_latched_us": 0.0,
+      "skew_deg_at_180dps": 27.0,
+      "cross_bus_skew_us": 60.0,
+      "cross_bus_skew_deg": 10.8
+    },
+    {
+      "topology": "T3 底座 2 节点",
+      "skew_immediate_us": 30.0,
+      "skew_latched_us": 0.0,
+      "skew_deg_at_180dps": 5.4,
+      "cross_bus_skew_us": 60.0,
+      "cross_bus_skew_deg": 10.8
+    }
+  ],
+  "phy_at_1m": {
+    "T1": {
+      "c_pf": 910.0,
+      "r_eq": 60.0,
+      "tr_ns": 120.11999999999999,
+      "bit_ns": 1000.0,
+      "tr_ratio": 0.12012,
+      "i_drive_ma": 55.0,
+      "t_prop_ns": 16.0,
+      "electrically_short": true
+    },
+    "T2": {
+      "c_pf": 870.0,
+      "r_eq": 60.0,
+      "tr_ns": 114.84,
+      "bit_ns": 1000.0,
+      "tr_ratio": 0.11484000000000001,
+      "i_drive_ma": 55.0,
+      "t_prop_ns": 14.999999999999998,
+      "electrically_short": true
+    },
+    "T3": {
+      "c_pf": 215.0,
+      "r_eq": 60.0,
+      "tr_ns": 28.38,
+      "bit_ns": 1000.0,
+      "tr_ratio": 0.028380000000000002,
+      "i_drive_ma": 55.0,
+      "t_prop_ns": 3.5,
+      "electrically_short": true
+    }
+  }
+}

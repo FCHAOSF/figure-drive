@@ -1,0 +1,681 @@
+{
+  "joints": [
+    {
+      "idx": 1,
+      "joint": "J.TORSO.YAW",
+      "servo": "SCS15",
+      "bus": "trunk",
+      "id": 1,
+      "limb": "torso",
+      "hold_tau": 0.0375,
+      "cap_tau": 0.45,
+      "margin": 6.0,
+      "i_hold": 0.192,
+      "i_start": 0.758,
+      "i_stall": 2.2,
+      "start_hold_ratio": 3.96
+    },
+    {
+      "idx": 2,
+      "joint": "J.TORSO.PITCH",
+      "servo": "SCS15",
+      "bus": "trunk",
+      "id": 2,
+      "limb": "torso",
+      "hold_tau": 0.085,
+      "cap_tau": 0.45,
+      "margin": 2.65,
+      "i_hold": 0.257,
+      "i_start": 0.758,
+      "i_stall": 2.2,
+      "start_hold_ratio": 2.95
+    },
+    {
+      "idx": 3,
+      "joint": "J.TORSO.ROLL",
+      "servo": "SCS15",
+      "bus": "trunk",
+      "id": 3,
+      "limb": "torso",
+      "hold_tau": 0.0275,
+      "cap_tau": 0.45,
+      "margin": 8.18,
+      "i_hold": 0.178,
+      "i_start": 0.758,
+      "i_stall": 2.2,
+      "start_hold_ratio": 4.26
+    },
+    {
+      "idx": 4,
+      "joint": "J.HEAD.YAW",
+      "servo": "SCS0009",
+      "bus": "head",
+      "id": 1,
+      "limb": "head",
+      "hold_tau": 0.006,
+      "cap_tau": 0.045,
+      "margin": 3.75,
+      "i_hold": 0.122,
+      "i_start": 0.333,
+      "i_stall": 0.9,
+      "start_hold_ratio": 2.72
+    },
+    {
+      "idx": 5,
+      "joint": "J.HEAD.PITCH",
+      "servo": "SCS0009",
+      "bus": "head",
+      "id": 2,
+      "limb": "head",
+      "hold_tau": 0.01,
+      "cap_tau": 0.045,
+      "margin": 2.25,
+      "i_hold": 0.144,
+      "i_start": 0.333,
+      "i_stall": 0.9,
+      "start_hold_ratio": 2.31
+    },
+    {
+      "idx": 6,
+      "joint": "J.HEAD.ROLL",
+      "servo": "SCS0009",
+      "bus": "head",
+      "id": 3,
+      "limb": "head",
+      "hold_tau": 0.0045,
+      "cap_tau": 0.045,
+      "margin": 5.0,
+      "i_hold": 0.114,
+      "i_start": 0.333,
+      "i_stall": 0.9,
+      "start_hold_ratio": 2.91
+    },
+    {
+      "idx": 7,
+      "joint": "J.ARM.SHOULDER.PITCH.L",
+      "servo": "SCS15",
+      "bus": "armL",
+      "id": 1,
+      "limb": "armL",
+      "hold_tau": 0.0275,
+      "cap_tau": 0.45,
+      "margin": 8.18,
+      "i_hold": 0.178,
+      "i_start": 0.758,
+      "i_stall": 2.2,
+      "start_hold_ratio": 4.26
+    },
+    {
+      "idx": 8,
+      "joint": "J.ARM.SHOULDER.ROLL.L",
+      "servo": "SCS0009",
+      "bus": "armL",
+      "id": 2,
+      "limb": "armL",
+      "hold_tau": 0.0175,
+      "cap_tau": 0.045,
+      "margin": 1.29,
+      "i_hold": 0.184,
+      "i_start": 0.333,
+      "i_stall": 0.9,
+      "start_hold_ratio": 1.8
+    },
+    {
+      "idx": 9,
+      "joint": "J.ARM.SHOULDER.YAW.L",
+      "servo": "SCS0009",
+      "bus": "armL",
+      "id": 3,
+      "limb": "armL",
+      "hold_tau": 0.01,
+      "cap_tau": 0.045,
+      "margin": 2.25,
+      "i_hold": 0.144,
+      "i_start": 0.333,
+      "i_stall": 0.9,
+      "start_hold_ratio": 2.31
+    },
+    {
+      "idx": 10,
+      "joint": "J.ARM.ELBOW.L",
+      "servo": "SCS0009",
+      "bus": "armL",
+      "id": 4,
+      "limb": "armL",
+      "hold_tau": 0.014,
+      "cap_tau": 0.045,
+      "margin": 1.61,
+      "i_hold": 0.166,
+      "i_start": 0.333,
+      "i_stall": 0.9,
+      "start_hold_ratio": 2.01
+    },
+    {
+      "idx": 11,
+      "joint": "J.ARM.WRIST.PITCH.L",
+      "servo": "SCS0009",
+      "bus": "armL",
+      "id": 5,
+      "limb": "armL",
+      "hold_tau": 0.0065,
+      "cap_tau": 0.045,
+      "margin": 3.46,
+      "i_hold": 0.125,
+      "i_start": 0.333,
+      "i_stall": 0.9,
+      "start_hold_ratio": 2.66
+    },
+    {
+      "idx": 12,
+      "joint": "J.ARM.WRIST.YAW.L",
+      "servo": "SCS0009",
+      "bus": "armL",
+      "id": 6,
+      "limb": "armL",
+      "hold_tau": 0.004,
+      "cap_tau": 0.045,
+      "margin": 5.62,
+      "i_hold": 0.112,
+      "i_start": 0.333,
+      "i_stall": 0.9,
+      "start_hold_ratio": 2.98
+    },
+    {
+      "idx": 13,
+      "joint": "J.ARM.SHOULDER.PITCH.R",
+      "servo": "SCS15",
+      "bus": "armR",
+      "id": 1,
+      "limb": "armR",
+      "hold_tau": 0.0275,
+      "cap_tau": 0.45,
+      "margin": 8.18,
+      "i_hold": 0.178,
+      "i_start": 0.758,
+      "i_stall": 2.2,
+      "start_hold_ratio": 4.26
+    },
+    {
+      "idx": 14,
+      "joint": "J.ARM.SHOULDER.ROLL.R",
+      "servo": "SCS0009",
+      "bus": "armR",
+      "id": 2,
+      "limb": "armR",
+      "hold_tau": 0.0175,
+      "cap_tau": 0.045,
+      "margin": 1.29,
+      "i_hold": 0.184,
+      "i_start": 0.333,
+      "i_stall": 0.9,
+      "start_hold_ratio": 1.8
+    },
+    {
+      "idx": 15,
+      "joint": "J.ARM.SHOULDER.YAW.R",
+      "servo": "SCS0009",
+      "bus": "armR",
+      "id": 3,
+      "limb": "armR",
+      "hold_tau": 0.01,
+      "cap_tau": 0.045,
+      "margin": 2.25,
+      "i_hold": 0.144,
+      "i_start": 0.333,
+      "i_stall": 0.9,
+      "start_hold_ratio": 2.31
+    },
+    {
+      "idx": 16,
+      "joint": "J.ARM.ELBOW.R",
+      "servo": "SCS0009",
+      "bus": "armR",
+      "id": 4,
+      "limb": "armR",
+      "hold_tau": 0.014,
+      "cap_tau": 0.045,
+      "margin": 1.61,
+      "i_hold": 0.166,
+      "i_start": 0.333,
+      "i_stall": 0.9,
+      "start_hold_ratio": 2.01
+    },
+    {
+      "idx": 17,
+      "joint": "J.ARM.WRIST.PITCH.R",
+      "servo": "SCS0009",
+      "bus": "armR",
+      "id": 5,
+      "limb": "armR",
+      "hold_tau": 0.0065,
+      "cap_tau": 0.045,
+      "margin": 3.46,
+      "i_hold": 0.125,
+      "i_start": 0.333,
+      "i_stall": 0.9,
+      "start_hold_ratio": 2.66
+    },
+    {
+      "idx": 18,
+      "joint": "J.ARM.WRIST.YAW.R",
+      "servo": "SCS0009",
+      "bus": "armR",
+      "id": 6,
+      "limb": "armR",
+      "hold_tau": 0.004,
+      "cap_tau": 0.045,
+      "margin": 5.62,
+      "i_hold": 0.112,
+      "i_start": 0.333,
+      "i_stall": 0.9,
+      "start_hold_ratio": 2.98
+    },
+    {
+      "idx": 19,
+      "joint": "J.LEG.HIP.PITCH.L",
+      "servo": "SCS15",
+      "bus": "legL",
+      "id": 1,
+      "limb": "legL",
+      "hold_tau": 0.14,
+      "cap_tau": 0.45,
+      "margin": 1.61,
+      "i_hold": 0.332,
+      "i_start": 0.758,
+      "i_stall": 2.2,
+      "start_hold_ratio": 2.28
+    },
+    {
+      "idx": 20,
+      "joint": "J.LEG.KNEE.L",
+      "servo": "SCS15",
+      "bus": "legL",
+      "id": 2,
+      "limb": "legL",
+      "hold_tau": 0.11,
+      "cap_tau": 0.45,
+      "margin": 2.05,
+      "i_hold": 0.291,
+      "i_start": 0.758,
+      "i_stall": 2.2,
+      "start_hold_ratio": 2.6
+    },
+    {
+      "idx": 21,
+      "joint": "J.LEG.ANKLE.PITCH.L",
+      "servo": "SCS0009",
+      "bus": "legL",
+      "id": 3,
+      "limb": "legL",
+      "hold_tau": 0.014,
+      "cap_tau": 0.045,
+      "margin": 1.61,
+      "i_hold": 0.166,
+      "i_start": 0.333,
+      "i_stall": 0.9,
+      "start_hold_ratio": 2.01
+    },
+    {
+      "idx": 22,
+      "joint": "J.LEG.HIP.PITCH.R",
+      "servo": "SCS15",
+      "bus": "legR",
+      "id": 1,
+      "limb": "legR",
+      "hold_tau": 0.14,
+      "cap_tau": 0.45,
+      "margin": 1.61,
+      "i_hold": 0.332,
+      "i_start": 0.758,
+      "i_stall": 2.2,
+      "start_hold_ratio": 2.28
+    },
+    {
+      "idx": 23,
+      "joint": "J.LEG.KNEE.R",
+      "servo": "SCS15",
+      "bus": "legR",
+      "id": 2,
+      "limb": "legR",
+      "hold_tau": 0.11,
+      "cap_tau": 0.45,
+      "margin": 2.05,
+      "i_hold": 0.291,
+      "i_start": 0.758,
+      "i_stall": 2.2,
+      "start_hold_ratio": 2.6
+    },
+    {
+      "idx": 24,
+      "joint": "J.LEG.ANKLE.PITCH.R",
+      "servo": "SCS0009",
+      "bus": "legR",
+      "id": 3,
+      "limb": "legR",
+      "hold_tau": 0.014,
+      "cap_tau": 0.045,
+      "margin": 1.61,
+      "i_hold": 0.166,
+      "i_start": 0.333,
+      "i_stall": 0.9,
+      "start_hold_ratio": 2.01
+    },
+    {
+      "idx": 25,
+      "joint": "J.BASE.YAW",
+      "servo": "STS3215",
+      "bus": "base",
+      "id": 1,
+      "limb": "base",
+      "hold_tau": 0.12,
+      "cap_tau": 0.9,
+      "margin": 3.75,
+      "i_hold": 0.264,
+      "i_start": 1.005,
+      "i_stall": 3.0,
+      "start_hold_ratio": 3.81
+    }
+  ],
+  "hold": [
+    {
+      "mode": "卸力（扭矩关，电子静耗）",
+      "total_a": 0.86,
+      "power_w": 10.3,
+      "per_joint_ma": 34,
+      "i_torso": 0.12,
+      "i_head": 0.09,
+      "i_armL": 0.19,
+      "i_armR": 0.19,
+      "i_legL": 0.11,
+      "i_legR": 0.11,
+      "i_base": 0.04
+    },
+    {
+      "mode": "静音保持 30%",
+      "total_a": 3.33,
+      "power_w": 40.0,
+      "per_joint_ma": 133,
+      "i_torso": 0.48,
+      "i_head": 0.3,
+      "i_armL": 0.69,
+      "i_armR": 0.69,
+      "i_legL": 0.5,
+      "i_legR": 0.5,
+      "i_base": 0.18
+    },
+    {
+      "mode": "精确保持 100%",
+      "total_a": 4.67,
+      "power_w": 56.0,
+      "per_joint_ma": 187,
+      "i_torso": 0.63,
+      "i_head": 0.38,
+      "i_armL": 0.91,
+      "i_armR": 0.91,
+      "i_legL": 0.79,
+      "i_legR": 0.79,
+      "i_base": 0.26
+    },
+    {
+      "mode": "使能但不加力矩（空载下限）",
+      "total_a": 2.76,
+      "power_w": 33.1,
+      "per_joint_ma": 110
+    }
+  ],
+  "hold_sens": [
+    {
+      "friction_credit": 0.3,
+      "total_a": 5.43,
+      "power_w": 65.1
+    },
+    {
+      "friction_credit": 0.4,
+      "total_a": 5.05,
+      "power_w": 60.6
+    },
+    {
+      "friction_credit": 0.5,
+      "total_a": 4.67,
+      "power_w": 56.0
+    },
+    {
+      "friction_credit": 0.6,
+      "total_a": 4.28,
+      "power_w": 51.4
+    }
+  ],
+  "motion_budget": [
+    {
+      "move": 1,
+      "peak_a": 5.25
+    },
+    {
+      "move": 2,
+      "peak_a": 5.83
+    },
+    {
+      "move": 3,
+      "peak_a": 6.25
+    },
+    {
+      "move": 4,
+      "peak_a": 6.68
+    },
+    {
+      "move": 5,
+      "peak_a": 7.18
+    },
+    {
+      "move": 6,
+      "peak_a": 7.75
+    },
+    {
+      "move": 7,
+      "peak_a": 8.21
+    },
+    {
+      "move": 8,
+      "peak_a": 8.68
+    },
+    {
+      "move": 9,
+      "peak_a": 8.85
+    },
+    {
+      "move": 10,
+      "peak_a": 9.01
+    },
+    {
+      "move": 11,
+      "peak_a": 9.22
+    },
+    {
+      "move": 12,
+      "peak_a": 9.41
+    },
+    {
+      "move": 13,
+      "peak_a": 9.56
+    },
+    {
+      "move": 14,
+      "peak_a": 9.71
+    },
+    {
+      "move": 15,
+      "peak_a": 9.9
+    },
+    {
+      "move": 16,
+      "peak_a": 10.09
+    },
+    {
+      "move": 17,
+      "peak_a": 10.3
+    },
+    {
+      "move": 18,
+      "peak_a": 10.5
+    },
+    {
+      "move": 19,
+      "peak_a": 11.08
+    },
+    {
+      "move": 20,
+      "peak_a": 11.3
+    },
+    {
+      "move": 21,
+      "peak_a": 11.52
+    },
+    {
+      "move": 22,
+      "peak_a": 11.75
+    },
+    {
+      "move": 23,
+      "peak_a": 11.91
+    },
+    {
+      "move": 24,
+      "peak_a": 12.08
+    },
+    {
+      "move": 25,
+      "peak_a": 12.82
+    }
+  ],
+  "softstart": [
+    {
+      "scenario": "S1 无软启动·25 只直接使能",
+      "peak_a": 12.5,
+      "t_to_11v_ms": 27.4,
+      "over10A_ms": 23.4,
+      "i2t": 22.9,
+      "fuse_margin": 17.4,
+      "verdict": "贴适配器 CC 点"
+    },
+    {
+      "scenario": "S2 恒流 4A 预充 + 一次使能",
+      "peak_a": 7.0,
+      "t_to_11v_ms": 89.2,
+      "over10A_ms": 0.0,
+      "i2t": 21.4,
+      "fuse_margin": 18.7,
+      "verdict": "通过"
+    },
+    {
+      "scenario": "S3 恒流 4A 预充 + 分组 5 只/40ms（推荐）",
+      "peak_a": 7.0,
+      "t_to_11v_ms": 46.4,
+      "over10A_ms": 0.0,
+      "i2t": 18.1,
+      "fuse_margin": 22.1,
+      "verdict": "通过"
+    },
+    {
+      "scenario": "S4 恒流 4A 预充 + 分组 3 只/30ms",
+      "peak_a": 7.0,
+      "t_to_11v_ms": 45.3,
+      "over10A_ms": 0.0,
+      "i2t": 17.1,
+      "fuse_margin": 23.4,
+      "verdict": "通过"
+    },
+    {
+      "scenario": "S5 12V/10A 适配器 + 分组 5 只",
+      "peak_a": 6.5,
+      "t_to_11v_ms": 50.5,
+      "over10A_ms": 0.0,
+      "i2t": 18.0,
+      "fuse_margin": 22.2,
+      "verdict": "通过"
+    }
+  ],
+  "branches": [
+    {
+      "zone": "trunk",
+      "nodes": 3,
+      "sum_a": 1.69,
+      "awg": 16,
+      "r_mohm": 10.6,
+      "p_loss_w": 0.03,
+      "efuse_a": 8.0,
+      "headroom": 4.72
+    },
+    {
+      "zone": "head",
+      "nodes": 3,
+      "sum_a": 0.78,
+      "awg": 22,
+      "r_mohm": 42.3,
+      "p_loss_w": 0.026,
+      "efuse_a": 1.5,
+      "headroom": 1.92
+    },
+    {
+      "zone": "armL",
+      "nodes": 6,
+      "sum_a": 1.66,
+      "awg": 22,
+      "r_mohm": 74.1,
+      "p_loss_w": 0.203,
+      "efuse_a": 2.5,
+      "headroom": 1.51
+    },
+    {
+      "zone": "armR",
+      "nodes": 6,
+      "sum_a": 1.66,
+      "awg": 22,
+      "r_mohm": 74.1,
+      "p_loss_w": 0.203,
+      "efuse_a": 2.5,
+      "headroom": 1.51
+    },
+    {
+      "zone": "legL",
+      "nodes": 3,
+      "sum_a": 1.68,
+      "awg": 20,
+      "r_mohm": 50.0,
+      "p_loss_w": 0.141,
+      "efuse_a": 3.0,
+      "headroom": 1.78
+    },
+    {
+      "zone": "legR",
+      "nodes": 3,
+      "sum_a": 1.68,
+      "awg": 20,
+      "r_mohm": 50.0,
+      "p_loss_w": 0.141,
+      "efuse_a": 3.0,
+      "headroom": 1.78
+    },
+    {
+      "zone": "base",
+      "nodes": 1,
+      "sum_a": 0.26,
+      "awg": 20,
+      "r_mohm": 56.6,
+      "p_loss_w": 0.004,
+      "efuse_a": 4.0,
+      "headroom": 15.15
+    }
+  ],
+  "wire": {
+    "total_i": 9.41,
+    "p_star": 0.75,
+    "p_chain": 19.81,
+    "drop_star": 178,
+    "drop_chain": 1452
+  },
+  "energy": {
+    "j": 1.3071895424836601,
+    "cells": 5,
+    "cell_f": 6.5
+  }
+}

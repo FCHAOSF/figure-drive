@@ -1,0 +1,933 @@
+{
+  "box_rows": [
+    {
+      "mode": "待机（卸力 0.9 A）",
+      "cooling": "自然对流",
+      "p_w": 1.31,
+      "r_total": 2.51,
+      "dT_k": 3.3,
+      "t_air_c": 28.3,
+      "verdict": "达标"
+    },
+    {
+      "mode": "待机（卸力 0.9 A）",
+      "cooling": "40 mm 风扇",
+      "p_w": 1.86,
+      "r_total": 1.1,
+      "dT_k": 2.0,
+      "t_air_c": 27.0,
+      "verdict": "达标"
+    },
+    {
+      "mode": "保持 25 台（3.3 A）",
+      "cooling": "自然对流",
+      "p_w": 1.53,
+      "r_total": 2.51,
+      "dT_k": 3.8,
+      "t_air_c": 28.8,
+      "verdict": "达标"
+    },
+    {
+      "mode": "保持 25 台（3.3 A）",
+      "cooling": "40 mm 风扇",
+      "p_w": 2.08,
+      "r_total": 1.1,
+      "dT_k": 2.3,
+      "t_air_c": 27.3,
+      "verdict": "达标"
+    },
+    {
+      "mode": "舞蹈（峰值 9.4 A）",
+      "cooling": "自然对流",
+      "p_w": 3.23,
+      "r_total": 2.51,
+      "dT_k": 8.1,
+      "t_air_c": 33.1,
+      "verdict": "达标"
+    },
+    {
+      "mode": "舞蹈（峰值 9.4 A）",
+      "cooling": "40 mm 风扇",
+      "p_w": 3.78,
+      "r_total": 1.1,
+      "dT_k": 4.2,
+      "t_air_c": 29.2,
+      "verdict": "达标"
+    }
+  ],
+  "box_r": {
+    "r_int": 1.7159016033384582,
+    "r_wall": 0.06682347909761574,
+    "r_ext": 0.7233796296296298,
+    "r_total": 2.506104712065704
+  },
+  "box_r_fan": {
+    "r_int": 0.3119821096979015,
+    "r_wall": 0.06682347909761574,
+    "r_ext": 0.7233796296296298,
+    "r_total": 1.102185218425147
+  },
+  "area_fig": 0.118,
+  "r_fig": 0.9970089730807579,
+  "tau_fig_min": 4.320372216683284,
+  "box": {
+    "p_idle": 1.31,
+    "p_hold": 1.53,
+    "p_dance": 3.23,
+    "steady_dance": 33.1
+  },
+  "figure": {
+    "rows": [
+      {
+        "move": 0,
+        "p_in_w": 10.3,
+        "p_diss_w": 10.3,
+        "frame_c": 35.2,
+        "case_max_c": 38.3,
+        "contact_c": 37.2,
+        "p_diss_d50": 10.3,
+        "case_max_d50": 38.3,
+        "contact_d50": 37.2,
+        "case_ok": "通过",
+        "contact_ok": "通过"
+      },
+      {
+        "move": 1,
+        "p_in_w": 14.5,
+        "p_diss_w": 12.9,
+        "frame_c": 37.8,
+        "case_max_c": 55.4,
+        "contact_c": 39.8,
+        "p_diss_d50": 11.9,
+        "case_max_d50": 49.2,
+        "contact_d50": 38.9,
+        "case_ok": "超",
+        "contact_ok": "通过"
+      },
+      {
+        "move": 2,
+        "p_in_w": 19.9,
+        "p_diss_w": 16.2,
+        "frame_c": 41.2,
+        "case_max_c": 62.7,
+        "contact_c": 43.2,
+        "p_diss_d50": 14.1,
+        "case_max_d50": 53.9,
+        "contact_d50": 41.0,
+        "case_ok": "超",
+        "contact_ok": "通过"
+      },
+      {
+        "move": 3,
+        "p_in_w": 24.0,
+        "p_diss_w": 18.7,
+        "frame_c": 43.6,
+        "case_max_c": 65.2,
+        "contact_c": 45.6,
+        "p_diss_d50": 15.7,
+        "case_max_d50": 55.4,
+        "contact_d50": 42.6,
+        "case_ok": "超",
+        "contact_ok": "超"
+      },
+      {
+        "move": 4,
+        "p_in_w": 26.1,
+        "p_diss_w": 19.9,
+        "frame_c": 44.9,
+        "case_max_c": 66.4,
+        "contact_c": 46.9,
+        "p_diss_d50": 16.5,
+        "case_max_d50": 56.3,
+        "contact_d50": 43.5,
+        "case_ok": "超",
+        "contact_ok": "超"
+      },
+      {
+        "move": 5,
+        "p_in_w": 28.6,
+        "p_diss_w": 21.4,
+        "frame_c": 46.4,
+        "case_max_c": 67.9,
+        "contact_c": 48.4,
+        "p_diss_d50": 17.5,
+        "case_max_d50": 57.2,
+        "contact_d50": 44.4,
+        "case_ok": "超",
+        "contact_ok": "超"
+      },
+      {
+        "move": 6,
+        "p_in_w": 30.6,
+        "p_diss_w": 22.6,
+        "frame_c": 47.6,
+        "case_max_c": 69.1,
+        "contact_c": 49.6,
+        "p_diss_d50": 18.2,
+        "case_max_d50": 58.0,
+        "contact_d50": 45.2,
+        "case_ok": "超",
+        "contact_ok": "超"
+      },
+      {
+        "move": 7,
+        "p_in_w": 34.7,
+        "p_diss_w": 25.1,
+        "frame_c": 50.0,
+        "case_max_c": 71.5,
+        "contact_c": 52.0,
+        "p_diss_d50": 19.8,
+        "case_max_d50": 59.6,
+        "contact_d50": 46.8,
+        "case_ok": "超",
+        "contact_ok": "超"
+      },
+      {
+        "move": 8,
+        "p_in_w": 37.9,
+        "p_diss_w": 27.0,
+        "frame_c": 51.9,
+        "case_max_c": 73.5,
+        "contact_c": 53.9,
+        "p_diss_d50": 21.1,
+        "case_max_d50": 60.8,
+        "contact_d50": 48.0,
+        "case_ok": "超",
+        "contact_ok": "超"
+      },
+      {
+        "move": 9,
+        "p_in_w": 40.4,
+        "p_diss_w": 28.5,
+        "frame_c": 53.4,
+        "case_max_c": 75.0,
+        "contact_c": 55.4,
+        "p_diss_d50": 22.0,
+        "case_max_d50": 61.8,
+        "contact_d50": 49.0,
+        "case_ok": "超",
+        "contact_ok": "超"
+      },
+      {
+        "move": 10,
+        "p_in_w": 43.2,
+        "p_diss_w": 30.3,
+        "frame_c": 55.2,
+        "case_max_c": 76.7,
+        "contact_c": 57.2,
+        "p_diss_d50": 23.2,
+        "case_max_d50": 62.9,
+        "contact_d50": 50.1,
+        "case_ok": "超",
+        "contact_ok": "超"
+      },
+      {
+        "move": 11,
+        "p_in_w": 45.4,
+        "p_diss_w": 31.6,
+        "frame_c": 56.5,
+        "case_max_c": 78.0,
+        "contact_c": 58.5,
+        "p_diss_d50": 24.0,
+        "case_max_d50": 63.7,
+        "contact_d50": 50.9,
+        "case_ok": "超",
+        "contact_ok": "超"
+      },
+      {
+        "move": 12,
+        "p_in_w": 47.4,
+        "p_diss_w": 32.7,
+        "frame_c": 57.6,
+        "case_max_c": 79.1,
+        "contact_c": 59.6,
+        "p_diss_d50": 24.7,
+        "case_max_d50": 64.5,
+        "contact_d50": 51.7,
+        "case_ok": "超",
+        "contact_ok": "超"
+      },
+      {
+        "move": 13,
+        "p_in_w": 51.4,
+        "p_diss_w": 35.2,
+        "frame_c": 60.1,
+        "case_max_c": 81.6,
+        "contact_c": 62.1,
+        "p_diss_d50": 26.3,
+        "case_max_d50": 66.1,
+        "contact_d50": 53.3,
+        "case_ok": "超",
+        "contact_ok": "超"
+      },
+      {
+        "move": 14,
+        "p_in_w": 54.6,
+        "p_diss_w": 37.1,
+        "frame_c": 62.0,
+        "case_max_c": 83.5,
+        "contact_c": 64.0,
+        "p_diss_d50": 27.6,
+        "case_max_d50": 67.3,
+        "contact_d50": 54.5,
+        "case_ok": "超",
+        "contact_ok": "超"
+      },
+      {
+        "move": 15,
+        "p_in_w": 57.1,
+        "p_diss_w": 38.6,
+        "frame_c": 63.5,
+        "case_max_c": 85.0,
+        "contact_c": 65.5,
+        "p_diss_d50": 28.5,
+        "case_max_d50": 68.3,
+        "contact_d50": 55.5,
+        "case_ok": "超",
+        "contact_ok": "超"
+      },
+      {
+        "move": 16,
+        "p_in_w": 60.0,
+        "p_diss_w": 40.4,
+        "frame_c": 65.2,
+        "case_max_c": 86.8,
+        "contact_c": 67.2,
+        "p_diss_d50": 29.7,
+        "case_max_d50": 69.4,
+        "contact_d50": 56.6,
+        "case_ok": "超",
+        "contact_ok": "超"
+      },
+      {
+        "move": 17,
+        "p_in_w": 62.2,
+        "p_diss_w": 41.7,
+        "frame_c": 66.5,
+        "case_max_c": 88.1,
+        "contact_c": 68.5,
+        "p_diss_d50": 30.5,
+        "case_max_d50": 70.2,
+        "contact_d50": 57.4,
+        "case_ok": "超",
+        "contact_ok": "超"
+      },
+      {
+        "move": 18,
+        "p_in_w": 64.1,
+        "p_diss_w": 42.8,
+        "frame_c": 67.7,
+        "case_max_c": 89.2,
+        "contact_c": 69.7,
+        "p_diss_d50": 31.2,
+        "case_max_d50": 71.0,
+        "contact_d50": 58.2,
+        "case_ok": "超",
+        "contact_ok": "超"
+      },
+      {
+        "move": 19,
+        "p_in_w": 70.8,
+        "p_diss_w": 47.0,
+        "frame_c": 71.8,
+        "case_max_c": 98.0,
+        "contact_c": 73.8,
+        "p_diss_d50": 33.9,
+        "case_max_d50": 76.6,
+        "contact_d50": 60.8,
+        "case_ok": "超",
+        "contact_ok": "超"
+      },
+      {
+        "move": 20,
+        "p_in_w": 76.8,
+        "p_diss_w": 50.7,
+        "frame_c": 75.5,
+        "case_max_c": 101.7,
+        "contact_c": 77.5,
+        "p_diss_d50": 36.3,
+        "case_max_d50": 78.9,
+        "contact_d50": 63.2,
+        "case_ok": "超",
+        "contact_ok": "超"
+      },
+      {
+        "move": 21,
+        "p_in_w": 79.6,
+        "p_diss_w": 52.4,
+        "frame_c": 77.3,
+        "case_max_c": 103.5,
+        "contact_c": 79.3,
+        "p_diss_d50": 37.4,
+        "case_max_d50": 80.0,
+        "contact_d50": 64.3,
+        "case_ok": "超",
+        "contact_ok": "超"
+      },
+      {
+        "move": 22,
+        "p_in_w": 86.3,
+        "p_diss_w": 56.6,
+        "frame_c": 81.4,
+        "case_max_c": 107.6,
+        "contact_c": 83.4,
+        "p_diss_d50": 40.1,
+        "case_max_d50": 82.7,
+        "contact_d50": 67.0,
+        "case_ok": "超",
+        "contact_ok": "超"
+      },
+      {
+        "move": 23,
+        "p_in_w": 92.2,
+        "p_diss_w": 60.3,
+        "frame_c": 85.1,
+        "case_max_c": 111.3,
+        "contact_c": 87.1,
+        "p_diss_d50": 42.4,
+        "case_max_d50": 85.1,
+        "contact_d50": 69.3,
+        "case_ok": "超",
+        "contact_ok": "超"
+      },
+      {
+        "move": 24,
+        "p_in_w": 95.1,
+        "p_diss_w": 62.0,
+        "frame_c": 86.8,
+        "case_max_c": 113.1,
+        "contact_c": 88.8,
+        "p_diss_d50": 43.6,
+        "case_max_d50": 86.2,
+        "contact_d50": 70.4,
+        "case_ok": "超",
+        "contact_ok": "超"
+      },
+      {
+        "move": 25,
+        "p_in_w": 101.4,
+        "p_diss_w": 65.9,
+        "frame_c": 90.7,
+        "case_max_c": 116.9,
+        "contact_c": 92.7,
+        "p_diss_d50": 46.0,
+        "case_max_d50": 88.7,
+        "contact_d50": 72.9,
+        "case_ok": "超",
+        "contact_ok": "超"
+      }
+    ],
+    "hold": [
+      {
+        "strategy": "连续精确保持（100% 力矩）",
+        "p_avg_w": 55.99,
+        "frame_c": 80.8,
+        "case_c": 96.2,
+        "contact_c": 82.8,
+        "contact_ok": "超",
+        "note": "25 台持续出力"
+      },
+      {
+        "strategy": "连续静音保持（30% 力矩）",
+        "p_avg_w": 39.98,
+        "frame_c": 64.9,
+        "case_c": 75.9,
+        "contact_c": 66.9,
+        "contact_ok": "超",
+        "note": "降力矩到 30%"
+      },
+      {
+        "strategy": "点动保持（每 30 min 上电 3 s）",
+        "p_avg_w": 0.09,
+        "frame_c": 25.1,
+        "case_c": 25.1,
+        "contact_c": 27.1,
+        "contact_ok": "通过",
+        "note": "卸力 + 定期回零，平均 = 精确保持 × 3/1800"
+      },
+      {
+        "strategy": "抱闸 + 卸力",
+        "p_avg_w": 10.26,
+        "frame_c": 35.2,
+        "case_c": 38.1,
+        "contact_c": 37.2,
+        "contact_ok": "通过",
+        "note": "关节靠手办自身阻尼，舵机仅电子静耗"
+      },
+      {
+        "strategy": "eFuse 断开（深待机）",
+        "p_avg_w": 0.0,
+        "frame_c": 25.0,
+        "case_c": 25.0,
+        "contact_c": 27.0,
+        "contact_ok": "通过",
+        "note": "配电板切断舵机电源"
+      }
+    ],
+    "cooling": [
+      {
+        "cooling": "裸机自然对流 A=0.118m² h=8.5",
+        "max_move_d100": 0,
+        "max_move_d50": 2,
+        "r_fig": 1.0,
+        "p_budget_w": 18.1
+      },
+      {
+        "cooling": "骨架兼散热器 A=0.160m² h=11",
+        "max_move_d100": 1,
+        "max_move_d50": 13,
+        "r_fig": 0.57,
+        "p_budget_w": 31.7
+      },
+      {
+        "cooling": "底座轴流风扇 A=0.160m² h=18",
+        "max_move_d100": 6,
+        "max_move_d50": 19,
+        "r_fig": 0.35,
+        "p_budget_w": 51.8
+      }
+    ],
+    "sens": [
+      {
+        "area_m2": 0.1,
+        "h": 8.5,
+        "move": 4,
+        "r_fig": 1.18,
+        "t_frame_c": 48.5,
+        "t_case_c": 70.0,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.1,
+        "h": 8.5,
+        "move": 6,
+        "r_fig": 1.18,
+        "t_frame_c": 51.6,
+        "t_case_c": 73.1,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.1,
+        "h": 8.5,
+        "move": 8,
+        "r_fig": 1.18,
+        "t_frame_c": 56.8,
+        "t_case_c": 78.3,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.1,
+        "h": 8.5,
+        "move": 12,
+        "r_fig": 1.18,
+        "t_frame_c": 63.5,
+        "t_case_c": 85.0,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.1,
+        "h": 11.0,
+        "move": 4,
+        "r_fig": 0.91,
+        "t_frame_c": 43.1,
+        "t_case_c": 64.7,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.1,
+        "h": 11.0,
+        "move": 6,
+        "r_fig": 0.91,
+        "t_frame_c": 45.6,
+        "t_case_c": 67.1,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.1,
+        "h": 11.0,
+        "move": 8,
+        "r_fig": 0.91,
+        "t_frame_c": 49.6,
+        "t_case_c": 71.1,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.1,
+        "h": 11.0,
+        "move": 12,
+        "r_fig": 0.91,
+        "t_frame_c": 54.7,
+        "t_case_c": 76.3,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.1,
+        "h": 18.0,
+        "move": 4,
+        "r_fig": 0.56,
+        "t_frame_c": 36.1,
+        "t_case_c": 57.6,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.1,
+        "h": 18.0,
+        "move": 6,
+        "r_fig": 0.56,
+        "t_frame_c": 37.6,
+        "t_case_c": 59.1,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.1,
+        "h": 18.0,
+        "move": 8,
+        "r_fig": 0.56,
+        "t_frame_c": 40.0,
+        "t_case_c": 61.6,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.1,
+        "h": 18.0,
+        "move": 12,
+        "r_fig": 0.56,
+        "t_frame_c": 43.2,
+        "t_case_c": 64.7,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.118,
+        "h": 8.5,
+        "move": 4,
+        "r_fig": 1.0,
+        "t_frame_c": 44.9,
+        "t_case_c": 66.4,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.118,
+        "h": 8.5,
+        "move": 6,
+        "r_fig": 1.0,
+        "t_frame_c": 47.6,
+        "t_case_c": 69.1,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.118,
+        "h": 8.5,
+        "move": 8,
+        "r_fig": 1.0,
+        "t_frame_c": 51.9,
+        "t_case_c": 73.5,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.118,
+        "h": 8.5,
+        "move": 12,
+        "r_fig": 1.0,
+        "t_frame_c": 57.6,
+        "t_case_c": 79.1,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.118,
+        "h": 11.0,
+        "move": 4,
+        "r_fig": 0.77,
+        "t_frame_c": 40.4,
+        "t_case_c": 61.9,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.118,
+        "h": 11.0,
+        "move": 6,
+        "r_fig": 0.77,
+        "t_frame_c": 42.4,
+        "t_case_c": 64.0,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.118,
+        "h": 11.0,
+        "move": 8,
+        "r_fig": 0.77,
+        "t_frame_c": 45.8,
+        "t_case_c": 67.4,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.118,
+        "h": 11.0,
+        "move": 12,
+        "r_fig": 0.77,
+        "t_frame_c": 50.2,
+        "t_case_c": 71.7,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.118,
+        "h": 18.0,
+        "move": 4,
+        "r_fig": 0.47,
+        "t_frame_c": 34.4,
+        "t_case_c": 55.9,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.118,
+        "h": 18.0,
+        "move": 6,
+        "r_fig": 0.47,
+        "t_frame_c": 35.6,
+        "t_case_c": 57.2,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.118,
+        "h": 18.0,
+        "move": 8,
+        "r_fig": 0.47,
+        "t_frame_c": 37.7,
+        "t_case_c": 59.3,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.118,
+        "h": 18.0,
+        "move": 12,
+        "r_fig": 0.47,
+        "t_frame_c": 40.4,
+        "t_case_c": 61.9,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.14,
+        "h": 8.5,
+        "move": 4,
+        "r_fig": 0.84,
+        "t_frame_c": 41.8,
+        "t_case_c": 63.3,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.14,
+        "h": 8.5,
+        "move": 6,
+        "r_fig": 0.84,
+        "t_frame_c": 44.0,
+        "t_case_c": 65.5,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.14,
+        "h": 8.5,
+        "move": 8,
+        "r_fig": 0.84,
+        "t_frame_c": 47.7,
+        "t_case_c": 69.2,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.14,
+        "h": 8.5,
+        "move": 12,
+        "r_fig": 0.84,
+        "t_frame_c": 52.5,
+        "t_case_c": 74.0,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.14,
+        "h": 11.0,
+        "move": 4,
+        "r_fig": 0.65,
+        "t_frame_c": 37.9,
+        "t_case_c": 59.5,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.14,
+        "h": 11.0,
+        "move": 6,
+        "r_fig": 0.65,
+        "t_frame_c": 39.7,
+        "t_case_c": 61.2,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.14,
+        "h": 11.0,
+        "move": 8,
+        "r_fig": 0.65,
+        "t_frame_c": 42.6,
+        "t_case_c": 64.1,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.14,
+        "h": 11.0,
+        "move": 12,
+        "r_fig": 0.65,
+        "t_frame_c": 46.2,
+        "t_case_c": 67.8,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.14,
+        "h": 18.0,
+        "move": 4,
+        "r_fig": 0.4,
+        "t_frame_c": 32.9,
+        "t_case_c": 54.4,
+        "verdict": "通过"
+      },
+      {
+        "area_m2": 0.14,
+        "h": 18.0,
+        "move": 6,
+        "r_fig": 0.4,
+        "t_frame_c": 34.0,
+        "t_case_c": 55.5,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.14,
+        "h": 18.0,
+        "move": 8,
+        "r_fig": 0.4,
+        "t_frame_c": 35.7,
+        "t_case_c": 57.3,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.14,
+        "h": 18.0,
+        "move": 12,
+        "r_fig": 0.4,
+        "t_frame_c": 38.0,
+        "t_case_c": 59.5,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.16,
+        "h": 8.5,
+        "move": 4,
+        "r_fig": 0.74,
+        "t_frame_c": 39.7,
+        "t_case_c": 61.2,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.16,
+        "h": 8.5,
+        "move": 6,
+        "r_fig": 0.74,
+        "t_frame_c": 41.6,
+        "t_case_c": 63.2,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.16,
+        "h": 8.5,
+        "move": 8,
+        "r_fig": 0.74,
+        "t_frame_c": 44.9,
+        "t_case_c": 66.4,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.16,
+        "h": 8.5,
+        "move": 12,
+        "r_fig": 0.74,
+        "t_frame_c": 49.1,
+        "t_case_c": 70.6,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.16,
+        "h": 11.0,
+        "move": 4,
+        "r_fig": 0.57,
+        "t_frame_c": 36.3,
+        "t_case_c": 57.9,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.16,
+        "h": 11.0,
+        "move": 6,
+        "r_fig": 0.57,
+        "t_frame_c": 37.9,
+        "t_case_c": 59.4,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.16,
+        "h": 11.0,
+        "move": 8,
+        "r_fig": 0.57,
+        "t_frame_c": 40.4,
+        "t_case_c": 61.9,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.16,
+        "h": 11.0,
+        "move": 12,
+        "r_fig": 0.57,
+        "t_frame_c": 43.6,
+        "t_case_c": 65.1,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.16,
+        "h": 18.0,
+        "move": 4,
+        "r_fig": 0.35,
+        "t_frame_c": 31.9,
+        "t_case_c": 53.5,
+        "verdict": "通过"
+      },
+      {
+        "area_m2": 0.16,
+        "h": 18.0,
+        "move": 6,
+        "r_fig": 0.35,
+        "t_frame_c": 32.9,
+        "t_case_c": 54.4,
+        "verdict": "通过"
+      },
+      {
+        "area_m2": 0.16,
+        "h": 18.0,
+        "move": 8,
+        "r_fig": 0.35,
+        "t_frame_c": 34.4,
+        "t_case_c": 55.9,
+        "verdict": "超"
+      },
+      {
+        "area_m2": 0.16,
+        "h": 18.0,
+        "move": 12,
+        "r_fig": 0.35,
+        "t_frame_c": 36.4,
+        "t_case_c": 57.9,
+        "verdict": "超"
+      }
+    ],
+    "p_move18": 42.8,
+    "p_move2": 16.2,
+    "p_idle": 10.3
+  },
+  "peak": {
+    "free": 67.7,
+    "gov": 42.2,
+    "fan": 39.9
+  }
+}
