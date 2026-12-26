@@ -1,0 +1,31 @@
+{
+  "latency": {
+    "frame_us": 470.0,
+    "apply_last_node_us": 770.0,
+    "with_servo_loop_us": 2770.0,
+    "tick_wait_mean_us": 5000.0,
+    "tick_wait_max_us": 10000.0,
+    "skew_immediate_us": 360.0,
+    "skew_latched_us": 0.0,
+    "readback_us": 2304.9999999999995,
+    "readback_poll_us": 3119.9999999999995,
+    "util_write_pct": 4.7,
+    "util_total_pct": 9.309999999999999,
+    "util_total_poll_pct": 10.94,
+    "cycle_total_us": 2731.0,
+    "cycle_total_pct": 27.310000000000002,
+    "cycle_total_poll_pct": 28.939999999999998
+  },
+  "worst": {
+    "util_write": 4.7,
+    "util_rb": 4.609999999999999,
+    "util_sum": 9.309999999999999,
+    "util_sum_poll": 10.94,
+    "util_with_retry_1pct": 10.403099999999998,
+    "margin_pct": 90.69
+  },
+  "frame_bytes": 47,
+  "frame_bits": 470,
+  "rb_sync_us": 2304.9999999999995,
+  "rb_poll_us": 3119.9999999999995
+}

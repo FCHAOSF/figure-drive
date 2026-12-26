@@ -1,0 +1,267 @@
+{
+  "rows": [
+    {
+      "scenario": "S1 冷启动·无软启动",
+      "peak_a": 8.0,
+      "peak_1ms_a": 8.0,
+      "v_min_op": 11.33,
+      "v_node13_min": 11.22,
+      "t_to_11v_ms": 20.8,
+      "over5_ms": 17.9,
+      "i2t": 5.2,
+      "fuse_margin": 15.3,
+      "verdict": "贴适配器 CC 点(无余量)"
+    },
+    {
+      "scenario": "S2 冷启动·100ms RC 软启动",
+      "peak_a": 7.54,
+      "peak_1ms_a": 7.54,
+      "v_min_op": 11.33,
+      "v_node13_min": 11.22,
+      "t_to_11v_ms": 93.1,
+      "over5_ms": 23.1,
+      "i2t": 5.1,
+      "fuse_margin": 15.8,
+      "verdict": "通过"
+    },
+    {
+      "scenario": "S3 100ms 软启动+分组(3/50ms)",
+      "peak_a": 5.11,
+      "peak_1ms_a": 5.11,
+      "v_min_op": 11.33,
+      "v_node13_min": 11.22,
+      "t_to_11v_ms": 88.0,
+      "over5_ms": 5.1,
+      "i2t": 4.1,
+      "fuse_margin": 19.7,
+      "verdict": "通过"
+    },
+    {
+      "scenario": "S4 恒流 3A 充满+分组（推荐）",
+      "peak_a": 3.0,
+      "peak_1ms_a": 3.0,
+      "v_min_op": 11.33,
+      "v_node13_min": 11.22,
+      "t_to_11v_ms": 49.6,
+      "over5_ms": 0.0,
+      "i2t": 3.9,
+      "fuse_margin": 20.4,
+      "verdict": "通过"
+    },
+    {
+      "scenario": "S5 舞蹈·8 关节同时启",
+      "peak_a": 3.81,
+      "peak_1ms_a": 3.81,
+      "v_min_op": 11.32,
+      "v_node13_min": 11.21,
+      "t_to_11v_ms": 0.0,
+      "over5_ms": 0.0,
+      "i2t": 4.4,
+      "fuse_margin": 18.1,
+      "verdict": "通过"
+    },
+    {
+      "scenario": "S6 舞蹈·13 关节同时启",
+      "peak_a": 4.99,
+      "peak_1ms_a": 4.99,
+      "v_min_op": 11.32,
+      "v_node13_min": 11.21,
+      "t_to_11v_ms": 0.0,
+      "over5_ms": 0.0,
+      "i2t": 4.8,
+      "fuse_margin": 16.8,
+      "verdict": "通过"
+    },
+    {
+      "scenario": "S7 单关节堵转故障",
+      "peak_a": 3.81,
+      "peak_1ms_a": 3.81,
+      "v_min_op": 11.12,
+      "v_node13_min": 10.98,
+      "t_to_11v_ms": 0.0,
+      "over5_ms": 0.0,
+      "i2t": 6.5,
+      "fuse_margin": 12.4,
+      "verdict": "通过"
+    }
+  ],
+  "hold": [
+    {
+      "mode": "卸载(扭矩关)",
+      "total_a": 0.0,
+      "power_w": 0.0,
+      "per_servo_ma": 0
+    },
+    {
+      "mode": "静音保持 30%",
+      "total_a": 1.617,
+      "power_w": 19.4,
+      "per_servo_ma": 124
+    },
+    {
+      "mode": "精确保持 100%",
+      "total_a": 2.285,
+      "power_w": 27.4,
+      "per_servo_ma": 176
+    },
+    {
+      "mode": "文档口径 §3.2",
+      "total_a": 0.3,
+      "power_w": 3.6,
+      "per_servo_ma": 23
+    }
+  ],
+  "joints": [
+    {
+      "joint": "J.TORSO.YAW",
+      "servo": "SCS15",
+      "tau_hold": 0.04,
+      "i_hold": 0.195,
+      "i_start": 0.758,
+      "i_stall": 2.2,
+      "ratio_start": 3.89
+    },
+    {
+      "joint": "J.TORSO.PITCH",
+      "servo": "SCS15",
+      "tau_hold": 0.085,
+      "i_hold": 0.257,
+      "i_start": 0.758,
+      "i_stall": 2.2,
+      "ratio_start": 2.95
+    },
+    {
+      "joint": "J.HEAD.YAW",
+      "servo": "SCS0009",
+      "tau_hold": 0.006,
+      "i_hold": 0.122,
+      "i_start": 0.333,
+      "i_stall": 0.9,
+      "ratio_start": 2.72
+    },
+    {
+      "joint": "J.HEAD.PITCH",
+      "servo": "SCS0009",
+      "tau_hold": 0.009,
+      "i_hold": 0.139,
+      "i_start": 0.333,
+      "i_stall": 0.9,
+      "ratio_start": 2.4
+    },
+    {
+      "joint": "J.ARM.SHOULDER.PITCH.L",
+      "servo": "SCS0009",
+      "tau_hold": 0.02,
+      "i_hold": 0.198,
+      "i_start": 0.333,
+      "i_stall": 0.9,
+      "ratio_start": 1.68
+    },
+    {
+      "joint": "J.ARM.SHOULDER.ROLL.L",
+      "servo": "SCS0009",
+      "tau_hold": 0.0165,
+      "i_hold": 0.179,
+      "i_start": 0.333,
+      "i_stall": 0.9,
+      "ratio_start": 1.86
+    },
+    {
+      "joint": "J.ARM.ELBOW.L",
+      "servo": "SCS0009",
+      "tau_hold": 0.0115,
+      "i_hold": 0.152,
+      "i_start": 0.333,
+      "i_stall": 0.9,
+      "ratio_start": 2.19
+    },
+    {
+      "joint": "J.ARM.WRIST.PITCH.L",
+      "servo": "SCS0009",
+      "tau_hold": 0.0065,
+      "i_hold": 0.125,
+      "i_start": 0.333,
+      "i_stall": 0.9,
+      "ratio_start": 2.66
+    },
+    {
+      "joint": "J.ARM.SHOULDER.PITCH.R",
+      "servo": "SCS0009",
+      "tau_hold": 0.02,
+      "i_hold": 0.198,
+      "i_start": 0.333,
+      "i_stall": 0.9,
+      "ratio_start": 1.68
+    },
+    {
+      "joint": "J.ARM.SHOULDER.ROLL.R",
+      "servo": "SCS0009",
+      "tau_hold": 0.0165,
+      "i_hold": 0.179,
+      "i_start": 0.333,
+      "i_stall": 0.9,
+      "ratio_start": 1.86
+    },
+    {
+      "joint": "J.ARM.ELBOW.R",
+      "servo": "SCS0009",
+      "tau_hold": 0.0115,
+      "i_hold": 0.152,
+      "i_start": 0.333,
+      "i_stall": 0.9,
+      "ratio_start": 2.19
+    },
+    {
+      "joint": "J.ARM.WRIST.PITCH.R",
+      "servo": "SCS0009",
+      "tau_hold": 0.0065,
+      "i_hold": 0.125,
+      "i_start": 0.333,
+      "i_stall": 0.9,
+      "ratio_start": 2.66
+    },
+    {
+      "joint": "J.BASE.YAW",
+      "servo": "STS3215",
+      "tau_hold": 0.12,
+      "i_hold": 0.264,
+      "i_start": 1.005,
+      "i_stall": 3.0,
+      "ratio_start": 3.81
+    }
+  ],
+  "hold_sens": [
+    {
+      "friction_credit": 0.3,
+      "total_a": 2.67,
+      "power_w": 32.0
+    },
+    {
+      "friction_credit": 0.4,
+      "total_a": 2.48,
+      "power_w": 29.7
+    },
+    {
+      "friction_credit": 0.5,
+      "total_a": 2.29,
+      "power_w": 27.4
+    },
+    {
+      "friction_credit": 0.6,
+      "total_a": 2.09,
+      "power_w": 25.1
+    }
+  ],
+  "energy": {
+    "E_need_j": 50.0,
+    "C_need_f": 1.09,
+    "cells": 5,
+    "cell_f": 5.4
+  },
+  "wire": {
+    "total_i": 3.805877192383477,
+    "p_wire": 2.04,
+    "v_end": 11.47959572200911,
+    "droop_mv": 520.4042779908899
+  }
+}
