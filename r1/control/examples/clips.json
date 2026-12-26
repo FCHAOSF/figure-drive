@@ -1,0 +1,33 @@
+{
+  "schema": "fd.clips/1",
+  "rig_profile": "FD-R1-A",
+  "clips": [
+    {
+      "id": "wave_hello",
+      "label": "招手 3.2s",
+      "duration_ms": 3200,
+      "fps": 100,
+      "loop": false,
+      "beats": { "bpm": 112.0, "first_beat_ms": 0, "beats_per_bar": 4 },
+      "tracks": {
+        "sh_R_pitch": [ { "t": 0, "v": 0, "ease": "smooth" }, { "t": 600, "v": 150, "ease": "smooth" }, { "t": 2600, "v": 150, "ease": "smooth" }, { "t": 3200, "v": 0, "ease": "smooth" } ],
+        "elbow_R":    [ { "t": 0, "v": 10, "ease": "smooth" }, { "t": 600, "v": 30, "ease": "spline" }, { "t": 1400, "v": 15, "ease": "spline" }, { "t": 2200, "v": 35, "ease": "spline" }, { "t": 3200, "v": 10, "ease": "smooth" } ],
+        "wrist_R":    [ { "t": 0, "v": 0, "ease": "smooth" }, { "t": 600, "v": 20, "ease": "spline" }, { "t": 1400, "v": -25, "ease": "spline" }, { "t": 2200, "v": 25, "ease": "spline" }, { "t": 3200, "v": 0, "ease": "smooth" } ],
+        "head_roll":  [ { "t": 0, "v": 0, "ease": "smooth" }, { "t": 500, "v": 8, "ease": "smooth" }, { "t": 2800, "v": 8, "ease": "smooth" }, { "t": 3200, "v": 0 } ],
+        "spine_roll": [ { "t": 0, "v": 0, "ease": "smooth" }, { "t": 500, "v": -8, "ease": "smooth" }, { "t": 2800, "v": -8, "ease": "smooth" }, { "t": 3200, "v": 0 } ],
+        "sh_R_roll":  [ { "t": 0, "v": -8, "ease": "smooth" }, { "t": 600, "v": -55, "ease": "smooth" }, { "t": 2800, "v": -55, "ease": "smooth" }, { "t": 3200, "v": -8 } ]
+      },
+      "markers": [ { "t": 600, "type": "accent", "label": "arm_up" }, { "t": 2600, "type": "accent", "label": "arm_down" } ]
+    },
+    {
+      "id": "head_snap_TOOFAST",
+      "label": "【反例】0.1s 内转头 70°，超出限速",
+      "duration_ms": 900,
+      "fps": 100,
+      "loop": false,
+      "tracks": {
+        "head_yaw": [ { "t": 0, "v": 0, "ease": "linear" }, { "t": 100, "v": 70, "ease": "linear" }, { "t": 900, "v": 70 } ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "schema": "fd.poses/1",
+  "rig_profile": "FD-R1-A",
+  "poses": [
+    {
+      "id": "stand_neutral",
+      "label": "自然站姿 / 待机",
+      "tags": [
+        "idle",
+        "base"
+      ],
+      "joints": {},
+      "root": {
+        "pos_mm": [
+          0,
+          0,
+          0
+        ],
+        "rot_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "greet_wave",
+      "label": "举手打招呼",
+      "tags": [
+        "greet",
+        "wave",
+        "loopable"
+      ],
+      "joints": {
+        "spine_roll": -8,
+        "spine_yaw": 4,
+        "head_yaw": -15,
+        "head_roll": 6,
+        "head_pitch": -4,
+        "sh_R_pitch": 150,
+        "sh_R_roll": -55,
+        "sh_R_yaw": 0,
+        "elbow_R": 25,
+        "wrist_R": 30,
+        "sh_L_roll": 10,
+        "elbow_L": 12
+      },
+      "root": {
+        "pos_mm": [
+          0,
+          0,
+          0
+        ],
+        "rot_deg": [
+          0,
+          0,
+          -6
+        ]
+      }
+    },
+    {
+      "id": "think",
+      "label": "托腮思考",
+      "tags": [
+        "pose",
+        "idle"
+      ],
+      "joints": {
+        "spine_pitch": 6,
+        "spine_yaw": -5,
+        "head_pitch": 10,
+        "head_yaw": 12,
+        "head_roll": -10,
+        "sh_R_pitch": 45,
+        "sh_R_roll": -10,
+        "elbow_R": 110,
+        "wrist_R": -15,
+        "sh_L_roll": 14,
+        "elbow_L": 55,
+        "sh_L_pitch": -12
+      },
+      "root": {
+        "pos_mm": [
+          0,
+          0,
+          0
+        ],
+        "rot_deg": [
+          0,
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "id": "bow",
+      "label": "鞠躬致意",
+      "tags": [
+        "greet",
+        "pose"
+      ],
+      "joints": {
+        "spine_pitch": 22,
+        "head_pitch": 18,
+        "sh_L_pitch": -14,
+        "sh_L_roll": 6,
+        "elbow_L": 14,
+        "sh_R_pitch": -14,
+        "sh_R_roll": -6,
+        "elbow_R": 14
+      },
+      "root": {
+        "pos_mm": [
+          0,
+          -6,
+          -8
+        ],
+        "rot_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "BAD_hands_cross",
+      "label": "【反例】双手交叉穿过身体",
+      "tags": [
+        "invalid",
+        "demo"
+      ],
+      "note": "所有关节都在限位内，但双手间距 18mm < min_hand_gap 60mm —— 用来验证碰撞检查能拦住",
+      "joints": {
+        "sh_L_pitch": 90,
+        "sh_L_yaw": -50,
+        "sh_L_roll": 0,
+        "elbow_L": 0,
+        "sh_R_pitch": 90,
+        "sh_R_yaw": 50,
+        "sh_R_roll": 0,
+        "elbow_R": 0
+      },
+      "root": {
+        "pos_mm": [
+          0,
+          0,
+          0
+        ],
+        "rot_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "BAD_out_of_limit",
+      "label": "【反例】超限位",
+      "tags": [
+        "invalid",
+        "demo"
+      ],
+      "joints": {
+        "spine_yaw": 60,
+        "head_pitch": -45,
+        "elbow_L": 160
+      },
+      "root": {
+        "pos_mm": [
+          0,
+          0,
+          0
+        ],
+        "rot_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

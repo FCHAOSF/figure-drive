@@ -1,0 +1,338 @@
+{
+  "schema": "fd.rig/1",
+  "id": "FD-R1-A",
+  "rev": 3,
+  "name": "Exo-chain desk rig, waist clamp, 16 actuators",
+  "figure_class": [
+    "1/12",
+    "1/10"
+  ],
+  "frame": {
+    "origin": "pelvis-center",
+    "x": "right (+ = figure's right)",
+    "y": "forward",
+    "z": "up",
+    "rot_order": "ZYX",
+    "handedness": "right"
+  },
+  "units": {
+    "angle": "deg",
+    "length": "mm",
+    "time": "ms"
+  },
+  "figure": {
+    "torso_h_mm": 62,
+    "neck_h_mm": 12,
+    "head_r_mm": 15,
+    "shoulder_offset_mm": 17,
+    "shoulder_drop_mm": 4,
+    "upper_arm_mm": 34,
+    "fore_arm_mm": 31,
+    "pelvis_to_desk_mm": 78,
+    "note": "1/12 取值；1/10 按 1.2x 缩放，缩放因子由 profile 派生而非手改",
+    "torso_r_mm": 15
+  },
+  "joints": [
+    {
+      "name": "spine_yaw",
+      "axis": "z",
+      "min": -35,
+      "max": 35,
+      "vmax": 200,
+      "amax": 1000,
+      "home": 0,
+      "kind": "direct",
+      "mirror_of": null,
+      "motor": {
+        "bus": "pwm",
+        "ch": 0,
+        "trim": 0.0,
+        "dir": 1
+      }
+    },
+    {
+      "name": "spine_pitch",
+      "axis": "x",
+      "min": -20,
+      "max": 25,
+      "vmax": 180,
+      "amax": 900,
+      "home": 0,
+      "kind": "direct",
+      "mirror_of": null,
+      "motor": {
+        "bus": "pwm",
+        "ch": 1,
+        "trim": 0.0,
+        "dir": 1
+      }
+    },
+    {
+      "name": "spine_roll",
+      "axis": "y",
+      "min": -25,
+      "max": 25,
+      "vmax": 180,
+      "amax": 900,
+      "home": 0,
+      "kind": "direct",
+      "mirror_of": null,
+      "motor": {
+        "bus": "pwm",
+        "ch": 2,
+        "trim": 0.0,
+        "dir": 1
+      }
+    },
+    {
+      "name": "head_yaw",
+      "axis": "z",
+      "min": -70,
+      "max": 70,
+      "vmax": 260,
+      "amax": 1400,
+      "home": 0,
+      "kind": "direct",
+      "mirror_of": null,
+      "motor": {
+        "bus": "pwm",
+        "ch": 3,
+        "trim": 0.0,
+        "dir": 1
+      }
+    },
+    {
+      "name": "head_pitch",
+      "axis": "x",
+      "min": -30,
+      "max": 30,
+      "vmax": 260,
+      "amax": 1400,
+      "home": 0,
+      "kind": "direct",
+      "mirror_of": null,
+      "motor": {
+        "bus": "pwm",
+        "ch": 4,
+        "trim": 0.0,
+        "dir": 1
+      }
+    },
+    {
+      "name": "head_roll",
+      "axis": "y",
+      "min": -30,
+      "max": 30,
+      "vmax": 260,
+      "amax": 1400,
+      "home": 0,
+      "kind": "direct",
+      "mirror_of": null,
+      "motor": {
+        "bus": "pwm",
+        "ch": 5,
+        "trim": 0.0,
+        "dir": 1
+      }
+    },
+    {
+      "name": "sh_L_pitch",
+      "axis": "x",
+      "min": -40,
+      "max": 170,
+      "vmax": 300,
+      "amax": 1600,
+      "home": 0,
+      "kind": "direct",
+      "mirror_of": null,
+      "motor": {
+        "bus": "pwm",
+        "ch": 6,
+        "trim": 0.0,
+        "dir": 1
+      }
+    },
+    {
+      "name": "sh_L_roll",
+      "axis": "y",
+      "min": 0,
+      "max": 95,
+      "vmax": 260,
+      "amax": 1400,
+      "home": 8,
+      "kind": "direct",
+      "mirror_of": null,
+      "motor": {
+        "bus": "pwm",
+        "ch": 7,
+        "trim": 0.0,
+        "dir": 1
+      }
+    },
+    {
+      "name": "sh_L_yaw",
+      "axis": "z",
+      "min": -50,
+      "max": 50,
+      "vmax": 260,
+      "amax": 1400,
+      "home": 0,
+      "kind": "direct",
+      "mirror_of": null,
+      "motor": {
+        "bus": "pwm",
+        "ch": 8,
+        "trim": 0.0,
+        "dir": 1
+      }
+    },
+    {
+      "name": "elbow_L",
+      "axis": "x",
+      "min": 0,
+      "max": 145,
+      "vmax": 300,
+      "amax": 1600,
+      "home": 10,
+      "kind": "direct",
+      "mirror_of": null,
+      "motor": {
+        "bus": "pwm",
+        "ch": 9,
+        "trim": 0.0,
+        "dir": 1
+      }
+    },
+    {
+      "name": "wrist_L",
+      "axis": "x",
+      "min": -80,
+      "max": 80,
+      "vmax": 400,
+      "amax": 2000,
+      "home": 0,
+      "kind": "direct",
+      "mirror_of": null,
+      "motor": {
+        "bus": "pwm",
+        "ch": 10,
+        "trim": 0.0,
+        "dir": 1
+      }
+    },
+    {
+      "name": "sh_R_pitch",
+      "axis": "x",
+      "min": -40,
+      "max": 170,
+      "vmax": 300,
+      "amax": 1600,
+      "home": 0,
+      "kind": "direct",
+      "mirror_of": "sh_L_pitch",
+      "motor": {
+        "bus": "pwm",
+        "ch": 11,
+        "trim": 0.0,
+        "dir": 1
+      }
+    },
+    {
+      "name": "sh_R_roll",
+      "axis": "y",
+      "min": -95,
+      "max": 0,
+      "vmax": 260,
+      "amax": 1400,
+      "home": -8,
+      "kind": "direct",
+      "mirror_of": "sh_L_roll",
+      "motor": {
+        "bus": "pwm",
+        "ch": 12,
+        "trim": 0.0,
+        "dir": 1
+      }
+    },
+    {
+      "name": "sh_R_yaw",
+      "axis": "z",
+      "min": -50,
+      "max": 50,
+      "vmax": 260,
+      "amax": 1400,
+      "home": 0,
+      "kind": "direct",
+      "mirror_of": "sh_L_yaw",
+      "motor": {
+        "bus": "pwm",
+        "ch": 13,
+        "trim": 0.0,
+        "dir": 1
+      }
+    },
+    {
+      "name": "elbow_R",
+      "axis": "x",
+      "min": 0,
+      "max": 145,
+      "vmax": 300,
+      "amax": 1600,
+      "home": 10,
+      "kind": "direct",
+      "mirror_of": "elbow_L",
+      "motor": {
+        "bus": "pwm",
+        "ch": 14,
+        "trim": 0.0,
+        "dir": 1
+      }
+    },
+    {
+      "name": "wrist_R",
+      "axis": "x",
+      "min": -80,
+      "max": 80,
+      "vmax": 400,
+      "amax": 2000,
+      "home": 0,
+      "kind": "direct",
+      "mirror_of": "wrist_L",
+      "motor": {
+        "bus": "pwm",
+        "ch": 15,
+        "trim": 0.0,
+        "dir": 1
+      }
+    }
+  ],
+  "safety": {
+    "soft_margin_deg": 3.0,
+    "min_hand_gap_mm": 26,
+    "min_hand_head_mm": 18,
+    "min_hand_z_mm": -60,
+    "thermal": {
+      "duty_pct": 60,
+      "i2t_window_s": 30,
+      "derate_below": 0.8
+    },
+    "stall": {
+      "current_ma": 900,
+      "hold_ms": 120,
+      "backoff_deg": 2.0
+    },
+    "min_torso_clear_mm": 5
+  },
+  "failsafe": {
+    "stream_timeout_ms": 150,
+    "hold_ramp_ms": 600,
+    "link_lost_hold_ms": 500,
+    "relax_after_ms": 10000,
+    "on_link_lost": "ramp_home",
+    "on_power_up": "slow_home_at_30pct_speed"
+  },
+  "rate_hz": {
+    "realtime": 100,
+    "status": 25
+  }
+}
