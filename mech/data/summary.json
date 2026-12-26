@@ -1,0 +1,120 @@
+{
+ "mass": {
+  "m_rot": 1.708,
+  "unbalance": 1.041,
+  "r_offset_mm": 62.1,
+  "Jzz": 0.01232,
+  "m_all": 3.108
+ },
+ "torque": [
+  {
+   "j": "J.TORSO.YAW",
+   "req": 0.1037,
+   "margin": 14.46,
+   "verdict": "OK"
+  },
+  {
+   "j": "J.TORSO.PITCH",
+   "req": 0.1519,
+   "margin": 9.88,
+   "verdict": "OK"
+  },
+  {
+   "j": "J.HEAD.YAW",
+   "req": 0.06,
+   "margin": 2.5,
+   "verdict": "OK"
+  },
+  {
+   "j": "J.HEAD.PITCH",
+   "req": 0.0612,
+   "margin": 2.45,
+   "verdict": "OK"
+  },
+  {
+   "j": "J.SHOULDER.PITCH.L",
+   "req": 0.1095,
+   "margin": 1.37,
+   "verdict": "贴线"
+  },
+  {
+   "j": "J.SHOULDER.ROLL.L",
+   "req": 0.0886,
+   "margin": 1.69,
+   "verdict": "OK"
+  },
+  {
+   "j": "J.ELBOW.L",
+   "req": 0.0907,
+   "margin": 1.65,
+   "verdict": "OK"
+  },
+  {
+   "j": "J.WRIST.L",
+   "req": 0.0408,
+   "margin": 3.68,
+   "verdict": "OK"
+  },
+  {
+   "j": "J.SHOULDER.PITCH.R",
+   "req": 0.1118,
+   "margin": 1.34,
+   "verdict": "贴线"
+  },
+  {
+   "j": "J.SHOULDER.ROLL.R",
+   "req": 0.0889,
+   "margin": 1.69,
+   "verdict": "OK"
+  },
+  {
+   "j": "J.ELBOW.R",
+   "req": 0.0909,
+   "margin": 1.65,
+   "verdict": "OK"
+  },
+  {
+   "j": "J.WRIST.R",
+   "req": 0.0408,
+   "margin": 3.68,
+   "verdict": "OK"
+  },
+  {
+   "j": "J.BASE.YAW",
+   "req": 0.1608,
+   "margin": 18.65,
+   "verdict": "OK"
+  }
+ ],
+ "dance_stat": {
+  "npen": 119,
+  "ntight": 282,
+  "ntot": 401
+ },
+ "revision": [
+  [
+   "v1 原始",
+   "30%",
+   "70%",
+   -12.5,
+   9.5,
+   "fig_fo_L|ex_waist_br",
+   176.2,
+   1.34
+  ],
+  [
+   "v2 改型",
+   "0%",
+   "17%",
+   3.6,
+   6.0,
+   "ex_sh_R|ex_el_R",
+   176.1,
+   1.34
+  ]
+ ],
+ "env": {
+  "r_max": 152.5,
+  "z_max": 408.0
+ }
+}

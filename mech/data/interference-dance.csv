@@ -1,0 +1,16 @@
+部件A,部件B,最小间隙mm,出现时刻s,判定
+fig_fo_L,ex_waist_br,-12.5,9.5,穿透
+ex_el_L,ex_waist_br,-11.5,11.0,穿透
+fig_up_L,ex_waist_br,-6.3,9.4,穿透
+ex_wr_L,ex_waist_br,-4.4,9.5,穿透
+ex_sh_R,ex_el_R,-1.4,6.0,穿透
+fig_torso,fig_up_R,-0.9,17.8,穿透
+fig_torso,fig_fo_R,-0.1,17.8,穿透
+fig_torso,fig_up_L,0.3,12.4,贴线
+ex_sh_L,ex_el_L,1.5,15.4,贴线
+fig_torso,fig_fo_L,3.2,3.6,贴线
+fig_up_L,fig_up_R,4.2,12.4,贴线
+fig_hd_L,ex_waist_br,4.6,9.65,贴线
+fig_up_L,fig_fo_R,5.0,12.4,贴线
+fig_fo_L,fig_up_R,5.0,12.4,贴线
+fig_fo_L,fig_fo_R,5.8,12.4,贴线
