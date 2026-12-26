@@ -1,0 +1,437 @@
+{
+ "version": "r3-mech-v2",
+ "figure": "200mm/260g",
+ "dof": 25,
+ "mass": {
+  "m_rot": 1.852,
+  "Jzz": 0.01,
+  "unbalance": 0.72,
+  "r_offset": 0.04,
+  "m_fix": 0.82,
+  "m_all": 2.672
+ },
+ "com": [
+  0.0,
+  -39.6,
+  102.7
+ ],
+ "jzz": 0.01029,
+ "unbalance": 0.72,
+ "bom_full": 3348,
+ "bom_upper": 1588,
+ "envelope_radius": 128.6,
+ "height": 425.5,
+ "resid_p95": 2.23,
+ "resid_max": 7.7,
+ "clearance_min": -2.22,
+ "dance_frames": 2601,
+ "interference": {
+  "npen": 2,
+  "ntot": 521,
+  "nsharp": 519
+ },
+ "torque": [
+  {
+   "j": "J.BASE.YAW",
+   "servo": "STS3215",
+   "req": 0.1394,
+   "margin": 21.53,
+   "v": 100.0,
+   "verdict": "OK"
+  },
+  {
+   "j": "J.TORSO.YAW",
+   "servo": "SCS15",
+   "req": 0.1662,
+   "margin": 9.03,
+   "v": 54.1,
+   "verdict": "OK"
+  },
+  {
+   "j": "J.TORSO.PITCH",
+   "servo": "SCS15",
+   "req": 0.176,
+   "margin": 8.52,
+   "v": 22.5,
+   "verdict": "OK"
+  },
+  {
+   "j": "J.HEAD.YAW",
+   "servo": "SCS0009",
+   "req": 0.06,
+   "margin": 2.5,
+   "v": 75.0,
+   "verdict": "OK"
+  },
+  {
+   "j": "J.HEAD.PITCH",
+   "servo": "SCS0009",
+   "req": 0.0618,
+   "margin": 2.43,
+   "v": 30.0,
+   "verdict": "OK"
+  },
+  {
+   "j": "J.SH.YAW.L",
+   "servo": "SCS0009",
+   "req": 0.1268,
+   "margin": 1.18,
+   "v": 17.8,
+   "verdict": "不足"
+  },
+  {
+   "j": "J.SH.PITCH.L",
+   "servo": "SCS0009",
+   "req": 0.1045,
+   "margin": 1.43,
+   "v": 102.1,
+   "verdict": "贴线"
+  },
+  {
+   "j": "J.SH.ROLL.L",
+   "servo": "SCS0009",
+   "req": 0.13,
+   "margin": 1.15,
+   "v": 406.9,
+   "verdict": "不足"
+  },
+  {
+   "j": "J.ELBOW.L",
+   "servo": "SCS0009",
+   "req": 0.0871,
+   "margin": 1.72,
+   "v": 161.5,
+   "verdict": "OK"
+  },
+  {
+   "j": "J.WRIST.L",
+   "servo": "SCS0009",
+   "req": 0.0402,
+   "margin": 3.73,
+   "v": 18.7,
+   "verdict": "OK"
+  },
+  {
+   "j": "J.SH.YAW.R",
+   "servo": "SCS0009",
+   "req": 0.1182,
+   "margin": 1.27,
+   "v": 27.8,
+   "verdict": "贴线"
+  },
+  {
+   "j": "J.SH.PITCH.R",
+   "servo": "SCS0009",
+   "req": 0.1049,
+   "margin": 1.43,
+   "v": 200.6,
+   "verdict": "贴线"
+  },
+  {
+   "j": "J.SH.ROLL.R",
+   "servo": "SCS0009",
+   "req": 0.1211,
+   "margin": 1.24,
+   "v": 334.2,
+   "verdict": "贴线"
+  },
+  {
+   "j": "J.ELBOW.R",
+   "servo": "SCS0009",
+   "req": 0.0872,
+   "margin": 1.72,
+   "v": 184.0,
+   "verdict": "OK"
+  },
+  {
+   "j": "J.WRIST.R",
+   "servo": "SCS0009",
+   "req": 0.0402,
+   "margin": 3.73,
+   "v": 18.7,
+   "verdict": "OK"
+  },
+  {
+   "j": "J.HIP.YAW.L",
+   "servo": "SCS0009",
+   "req": 0.2146,
+   "margin": 0.7,
+   "v": 0.0,
+   "verdict": "不足"
+  },
+  {
+   "j": "J.HIP.PITCH.L",
+   "servo": "SCS0009",
+   "req": 0.1901,
+   "margin": 0.79,
+   "v": 63.7,
+   "verdict": "不足"
+  },
+  {
+   "j": "J.HIP.ROLL.L",
+   "servo": "SCS0009",
+   "req": 0.5085,
+   "margin": 0.29,
+   "v": 37.5,
+   "verdict": "不足"
+  },
+  {
+   "j": "J.KNEE.L",
+   "servo": "SCS0009",
+   "req": 0.5766,
+   "margin": 0.26,
+   "v": 86.8,
+   "verdict": "不足"
+  },
+  {
+   "j": "J.ANKLE.L",
+   "servo": "SCS0009",
+   "req": 0.629,
+   "margin": 0.24,
+   "v": 36.4,
+   "verdict": "不足"
+  },
+  {
+   "j": "J.HIP.YAW.R",
+   "servo": "SCS0009",
+   "req": 0.2161,
+   "margin": 0.69,
+   "v": 0.0,
+   "verdict": "不足"
+  },
+  {
+   "j": "J.HIP.PITCH.R",
+   "servo": "SCS0009",
+   "req": 0.1901,
+   "margin": 0.79,
+   "v": 60.7,
+   "verdict": "不足"
+  },
+  {
+   "j": "J.HIP.ROLL.R",
+   "servo": "SCS0009",
+   "req": 0.5,
+   "margin": 0.3,
+   "v": 37.5,
+   "verdict": "不足"
+  },
+  {
+   "j": "J.KNEE.R",
+   "servo": "SCS0009",
+   "req": 0.5766,
+   "margin": 0.26,
+   "v": 85.9,
+   "verdict": "不足"
+  },
+  {
+   "j": "J.ANKLE.R",
+   "servo": "SCS0009",
+   "req": 0.6176,
+   "margin": 0.24,
+   "v": 36.4,
+   "verdict": "不足"
+  }
+ ],
+ "iteration": [
+  [
+   "v1",
+   "P1",
+   67.0,
+   -14.9,
+   "ex_wr_L|ex_hip_L",
+   199.1,
+   1.55,
+   "J.HIP.PITCH.L"
+  ],
+  [
+   "v1",
+   "P2",
+   71.0,
+   -1.7,
+   "ex_hip_R|cab_arm_R2",
+   199.1,
+   1.54,
+   "J.HIP.PITCH.L"
+  ],
+  [
+   "v1",
+   "P3",
+   85.4,
+   -0.2,
+   "ex_hd_L|ex_kn_L",
+   199.2,
+   0.97,
+   "J.HIP.PITCH.L"
+  ],
+  [
+   "v1",
+   "P4",
+   67.1,
+   -1.4,
+   "ex_sh_L|ex_el_L",
+   199.2,
+   1.53,
+   "J.HIP.ROLL.R"
+  ],
+  [
+   "v1",
+   "P5",
+   67.2,
+   -0.4,
+   "ex_an_L|TABLE",
+   199.1,
+   1.43,
+   "J.HIP.PITCH.L"
+  ],
+  [
+   "v1",
+   "P6",
+   96.4,
+   -3.8,
+   "ex_hip_L|cab_arm_L2",
+   199.1,
+   1.16,
+   "J.HIP.PITCH.L"
+  ],
+  [
+   "v1",
+   "P7",
+   89.4,
+   -16.6,
+   "ex_wr_R|ex_hip_R",
+   199.1,
+   1.42,
+   "J.HIP.ROLL.L"
+  ],
+  [
+   "v1",
+   "P8",
+   74.5,
+   -3.1,
+   "ex_an_L|TABLE",
+   199.4,
+   1.51,
+   "J.HIP.PITCH.R"
+  ],
+  [
+   "v1",
+   "P9",
+   88.4,
+   -10.7,
+   "ex_hip_L|cab_arm_L2",
+   199.2,
+   1.1,
+   "J.HIP.PITCH.L"
+  ],
+  [
+   "v1",
+   "—汇总—",
+   96.4,
+   -16.6,
+   "违规对 30",
+   40.3,
+   "",
+   ""
+  ],
+  [
+   "v2",
+   "P1",
+   0.0,
+   1.0,
+   "fig_shank_L|ex_pad_L",
+   85.4,
+   1.58,
+   "J.HIP.PITCH.L"
+  ],
+  [
+   "v2",
+   "P2",
+   0.9,
+   1.0,
+   "fig_shank_L|ex_pad_L",
+   92.0,
+   1.38,
+   "J.HIP.PITCH.L"
+  ],
+  [
+   "v2",
+   "P3",
+   3.5,
+   0.0,
+   "ex_hd_L|ex_kn_L",
+   98.1,
+   0.9,
+   "J.HIP.PITCH.L"
+  ],
+  [
+   "v2",
+   "P4",
+   0.0,
+   1.0,
+   "fig_shank_L|ex_pad_L",
+   102.6,
+   1.53,
+   "J.HIP.ROLL.R"
+  ],
+  [
+   "v2",
+   "P5",
+   0.0,
+   1.0,
+   "fig_shank_L|ex_pad_L",
+   81.0,
+   1.29,
+   "J.HIP.PITCH.L"
+  ],
+  [
+   "v2",
+   "P6",
+   60.0,
+   -1.2,
+   "ex_hipy_R|ex_brk2",
+   124.8,
+   1.23,
+   "J.HIP.ROLL.R"
+  ],
+  [
+   "v2",
+   "P7",
+   3.2,
+   0.2,
+   "fig_shank_L|TABLE",
+   117.6,
+   1.29,
+   "J.HIP.PITCH.L"
+  ],
+  [
+   "v2",
+   "P8",
+   0.1,
+   0.8,
+   "ex_sh_L|ex_el_L",
+   113.1,
+   1.33,
+   "J.HIP.PITCH.R"
+  ],
+  [
+   "v2",
+   "P9",
+   5.2,
+   1.0,
+   "fig_shank_L|ex_pad_L",
+   87.9,
+   1.0,
+   "J.HIP.PITCH.L"
+  ],
+  [
+   "v2",
+   "—汇总—",
+   60.0,
+   -1.2,
+   "违规对 0",
+   39.6,
+   "",
+   ""
+  ]
+ ]
+}

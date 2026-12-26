@@ -1,0 +1,21 @@
+版本,姿态,闭链残差mm,最小间隙mm,最紧部件对,包络半径mm,最小扭矩余量,最紧关节
+v1,P1,67.0,-14.9,ex_wr_L|ex_hip_L,199.1,1.55,J.HIP.PITCH.L
+v1,P2,71.0,-1.7,ex_hip_R|cab_arm_R2,199.1,1.54,J.HIP.PITCH.L
+v1,P3,85.4,-0.2,ex_hd_L|ex_kn_L,199.2,0.97,J.HIP.PITCH.L
+v1,P4,67.1,-1.4,ex_sh_L|ex_el_L,199.2,1.53,J.HIP.ROLL.R
+v1,P5,67.2,-0.4,ex_an_L|TABLE,199.1,1.43,J.HIP.PITCH.L
+v1,P6,96.4,-3.8,ex_hip_L|cab_arm_L2,199.1,1.16,J.HIP.PITCH.L
+v1,P7,89.4,-16.6,ex_wr_R|ex_hip_R,199.1,1.42,J.HIP.ROLL.L
+v1,P8,74.5,-3.1,ex_an_L|TABLE,199.4,1.51,J.HIP.PITCH.R
+v1,P9,88.4,-10.7,ex_hip_L|cab_arm_L2,199.2,1.1,J.HIP.PITCH.L
+v1,—汇总—,96.4,-16.6,违规对 30,40.3,,
+v2,P1,0.0,1.0,fig_shank_L|ex_pad_L,85.4,1.58,J.HIP.PITCH.L
+v2,P2,0.9,1.0,fig_shank_L|ex_pad_L,92.0,1.38,J.HIP.PITCH.L
+v2,P3,3.5,0.0,ex_hd_L|ex_kn_L,98.1,0.9,J.HIP.PITCH.L
+v2,P4,0.0,1.0,fig_shank_L|ex_pad_L,102.6,1.53,J.HIP.ROLL.R
+v2,P5,0.0,1.0,fig_shank_L|ex_pad_L,81.0,1.29,J.HIP.PITCH.L
+v2,P6,60.0,-1.2,ex_hipy_R|ex_brk2,124.8,1.23,J.HIP.ROLL.R
+v2,P7,3.2,0.2,fig_shank_L|TABLE,117.6,1.29,J.HIP.PITCH.L
+v2,P8,0.1,0.8,ex_sh_L|ex_el_L,113.1,1.33,J.HIP.PITCH.R
+v2,P9,5.2,1.0,fig_shank_L|ex_pad_L,87.9,1.0,J.HIP.PITCH.L
+v2,—汇总—,60.0,-1.2,违规对 0,39.6,,
