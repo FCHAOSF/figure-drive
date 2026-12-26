@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03 控制 · FigureDrive 终极方案</title>
+<style>
+:root{--ink:#151a1e;--mut:#5d6a73;--line:#dfe5ea;--soft:#f6f9fb;--acc:#0b5c8a;--ok:#1c6b3c;--warn:#8a5a00;--bad:#a12622;--bg:#eceff2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 "Noto Sans CJK SC","Source Han Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+.page{max-width:1080px;margin:0 auto;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px 26px;background:#151a1e;font-size:12.5px;position:sticky;top:0;z-index:50}
+nav a{color:#c9d6df;text-decoration:none;padding:3px 10px;border:1px solid #2e3a42;border-radius:999px}
+nav a:hover{background:#243039;color:#fff}
+nav a.on{background:#0b5c8a;border-color:#0b5c8a;color:#fff}
+nav .tagv{margin-left:auto;color:#7f909c;font-size:11.5px;align-self:center}
+header{padding:26px 26px 18px;border-bottom:3px solid var(--ink)}
+.kicker{font-size:11.5px;letter-spacing:.16em;color:var(--mut)}
+h1{margin:6px 0 8px;font-size:26px;line-height:1.32}
+.lead{margin:0;color:#37424a}
+.verdict{margin:16px 0 0;border-left:5px solid var(--acc);background:#f2f7fa;padding:11px 15px;font-size:14px;color:#173a4d}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 0}
+.tile{border:1px solid var(--line);padding:9px 11px;background:#fcfdfe}
+.tile>b{display:block;font-size:11.5px;color:var(--mut);font-weight:600;letter-spacing:.04em}
+.tile .v{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.tile .s{font-size:12px;color:var(--mut)}
+section{padding:22px 26px;border-bottom:1px solid var(--line)}
+h2{font-size:18px;margin:0 0 12px;padding-left:10px;border-left:4px solid var(--acc)}
+h3{font-size:14.5px;margin:16px 0 6px}
+p{margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:13.2px;margin:8px 0 4px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-size:12.3px;color:#2c3a42;font-weight:700}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{font-weight:700;background:#f2f6f9;border-top:2px solid #b9c6cf}
+.fig{margin:10px 0 0;border:1px solid var(--line);background:#fbfcfd;padding:8px}
+.fig img,.fig svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.cap{font-size:12px;color:var(--mut);margin-top:6px;line-height:1.6}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{border:1px solid var(--line);padding:10px 12px;background:#fcfdfe;font-size:13.5px}
+.card>b{display:block;font-size:11.5px;color:var(--mut);font-weight:600;margin-bottom:2px}
+.note{background:#fff8e6;border-left:4px solid #d99a1a;padding:9px 13px;font-size:13.5px;margin:10px 0;color:#4a3a1a}
+.note.in{background:#f2f7fa;border-color:var(--acc);color:#173a4d}
+.note.bad{background:#fdf0ef;border-color:var(--bad);color:#5c1a17}
+.ok,.warn,.no,.mid{display:inline-block;padding:1px 6px;border-radius:3px;font-size:11.8px;white-space:nowrap}
+.ok{background:#e6f5ec;color:var(--ok)}
+.warn{background:#fff3d9;color:var(--warn)}
+.no{background:#fbeaea;color:var(--bad)}
+.mid{background:#eef3f7;color:#4a5a66}
+ul{margin:6px 0 6px 20px;padding:0} li{margin:4px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.frame{position:relative;width:100%;border:1px solid var(--line);background:#f7f9fb;margin-top:8px}
+.frame iframe{width:100%;display:block;border:0;background:#fff}
+footer{padding:18px 26px;background:#151a1e;color:#93a3ae;font-size:12px;line-height:1.7}
+footer code{background:#232b31;color:#c9d6df}
+a{color:#0b5c8a}
+code{background:#f2f6f9;padding:0 3px;font-size:12.5px}
+@media screen and (max-width:840px){.grid,.two,.tiles{grid-template-columns:1fr}}
+
+@page{size:A4 landscape;margin:10mm}
+@media print{
+  nav{position:static}
+  body{background:#fff}
+  .page{box-shadow:none;max-width:none}
+  .frame{page-break-inside:avoid}
+  tr{break-inside:avoid}
+  section{break-inside:auto}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<nav>
+  <a href="index.html">00 总览</a>
+  <a href="01-mechanical.html">01 机械</a>
+  <a href="02-hardware.html">02 硬件</a>
+  <a class="on" href="03-control.html">03 控制</a>
+  <a href="04-rsi-log.html">04 RSI 迭代</a>
+  <a href="05-decisions-next.html">05 决策与下一步</a>
+  <span class="tagv">SIM-C v2.0 · L2 仿真</span>
+</nav>
+
+<header>
+  <div class="kicker">03 · SIM-C 控制效果仿真（姿态 / 舞蹈 / 延迟 / 降级）</div>
+  <h1>姿势能摆准，舞能跳到拍上；跳舞时的"跟踪精度"不可能做到 ±1°</h1>
+  <p class="lead">13 DOF 直驱映射（纯查表，无 IK）+ turn 分配器 + 四层舞蹈叠加 + 100 Hz 跟踪模型 + 三个降级剧本。数字都来自 <code>data/*.csv</code>，演示里的每个值也由代码生成，不是手写死值。</p>
+  <div class="verdict">
+    <b>结论条：</b>6 个姿势 <b>5 PASS / 1 WARN / 0 硬违例</b>，2 个反例被正确拦截；节拍 BPM 112.25（误差 +0.25）、F1 <b>0.991</b>、相位 <b>−8.2 ms</b>；音画同步只有走<b>预测调度</b>才有余量（p95 25.6 ms，反应式 107.9 ms 无余量）；动态跟踪 p95 <b>2.45°</b>（前馈 1.12°）<b>对 ±1.0° 不达标——这是判据口径问题，不是算法缺陷</b>。
+  </div>
+  <div class="tiles">
+    <div class="tile"><b>姿势校验</b><div class="v">5 / 1 / 2</div><div class="s">PASS / WARN / 反例</div></div>
+    <div class="tile"><b>节拍 F1</b><div class="v">0.991</div><div class="s">相位 −8.2 ms，55/56 拍</div></div>
+    <div class="tile"><b>同步 p95（预测）</b><div class="v">25.6 ms</div><div class="s">反应式 107.9 ms</div></div>
+    <div class="tile"><b>跟踪 p95</b><div class="v">2.45° / 1.12°</div><div class="s">无前馈 / 前馈 29 ms</div></div>
+  </div>
+</header>
+
+<section>
+  <h2>1 姿态映射：13 关节、纯查表、零 IK</h2>
+  <div class="two">
+    <div>
+      <table>
+        <tr><th style="width:26%">关节</th><th style="width:9%">轴</th><th class="n">行程</th><th class="n">vmax</th><th class="n">扭矩上限</th><th>执行器</th></tr>
+        <tr><td>spine_yaw</td><td>z</td><td class="n">±35°</td><td class="n">180</td><td class="n">0.15</td><td>SCS15</td></tr>
+        <tr><td>spine_pitch</td><td>x</td><td class="n">±15°</td><td class="n">180</td><td class="n">0.15</td><td>SCS15</td></tr>
+        <tr><td>head_yaw</td><td>z</td><td class="n">±60°</td><td class="n">240</td><td class="n">0.09</td><td>SCS0009</td></tr>
+        <tr><td>head_pitch</td><td>x</td><td class="n">−20…+30°</td><td class="n">240</td><td class="n">0.09</td><td>SCS0009</td></tr>
+        <tr><td>sh_L/R_pitch</td><td>x</td><td class="n">−20…+150°</td><td class="n">180</td><td class="n">0.13</td><td>SCS0009</td></tr>
+        <tr><td>sh_L/R_roll</td><td>y</td><td class="n">L 0…45 / R −45…0</td><td class="n">180</td><td class="n">0.13</td><td>SCS0009</td></tr>
+        <tr><td>elbow_L/R</td><td>x</td><td class="n">0…135°</td><td class="n">240</td><td class="n">0.09</td><td>SCS0009</td></tr>
+        <tr><td>wrist_L/R</td><td>x</td><td class="n">±45°</td><td class="n">240</td><td class="n">0.05</td><td>SCS0009</td></tr>
+        <tr><td><b>base_yaw</b><br>（转台）</td><td>z</td><td class="n">±150°</td><td class="n">180</td><td class="n">1.0（伺服 3.0）</td><td>STS3215</td></tr>
+      </table>
+      <p class="cap">几何来自 H=210 mm 的 1/10 素体，由比例推出（躯干 62、颈 12、头 r14、肩偏 24、上臂 39=0.186H、前臂 31=0.146H，与 R-FIG-02 同源）。</p>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:10px">
+        <b>映射公式（两种口径，互为校验）</b>
+        <div style="font-family:ui-monospace,Consolas,monospace;font-size:12.4px;line-height:1.8;background:#f2f6f9;padding:8px;margin-top:4px">
+          pos_counts = 2048 + round(dir·gear·(q−zero)/0.0879)<br>
+          pulse_us&nbsp;&nbsp; = 1500 + dir·gear·(q−zero)·11.111
+        </div>
+        <div style="margin-top:6px"><code>dir</code> 只吸收安装方向（sh_L_roll、elbow_R、wrist_R、base_yaw 取 −1）；<code>mirror_of</code> 只表达左右镜像应取反，两者分离。<code>zero</code> 目前全 0，首次上机由标定向导写入（每款手办不同）。</div>
+      </div>
+      <div class="card"><b>turn 分配器（控制层唯一新增算法）</b>
+        <table style="font-size:12.6px;margin:4px 0 0">
+          <tr><th>total_yaw</th><th class="n">腰</th><th class="n">台</th><th>模式</th></tr>
+          <tr><td>0 → 30°</td><td class="n">0 → 30°</td><td class="n">0</td><td>waist_only</td></tr>
+          <tr><td>30 → 60°</td><td class="n">锁 30°</td><td class="n">0 → 30°</td><td>waist_base</td></tr>
+          <tr><td>60 → 180°</td><td class="n">锁 30°</td><td class="n">30 → 150°</td><td>waist_base</td></tr>
+          <tr><td>&gt; 180°</td><td class="n">锁 30°</td><td class="n">锁 150°</td><td><b>E01 拒绝</b></td></tr>
+        </table>
+        <div style="margin-top:6px">滞环必须在<b>合成角</b>上判断（<code>|prev| &gt; 30+hyst</code> 才维持"已啮合"），否则 30° 附近抖动时转台会一点点地蹭。律动层 L0 <b>只能写 spine_yaw 增量</b>，不能写 <code>total_yaw</code>——否则每一下扭腰都会被放大到转台，观众看到"整个转盘在抖"。</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>6 个典型姿势 + 2 个反例</h3>
+  <table>
+    <tr><th style="width:20%">姿势</th><th style="width:9%">判定</th><th class="n">硬违例</th><th class="n">软告警</th><th class="n">腰</th><th class="n">台</th><th class="n">合成</th><th class="n">手-头 mm</th><th class="n">手-躯干 mm</th></tr>
+    <tr><td>stand_neutral 展示站姿</td><td><span class="ok">PASS</span></td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">77.1</td><td class="n">14.5</td></tr>
+    <tr><td>greet_wave 举手打招呼</td><td><span class="ok">PASS</span></td><td class="n">0</td><td class="n">0</td><td class="n">15</td><td class="n">0</td><td class="n">15</td><td class="n">54.6</td><td class="n">19.0</td></tr>
+    <tr><td>think 托腮思考</td><td><span class="ok">PASS</span></td><td class="n">0</td><td class="n">0</td><td class="n">−8</td><td class="n">0</td><td class="n">−8</td><td class="n">34.3</td><td class="n">26.7</td></tr>
+    <tr><td>bow 鞠躬</td><td><span class="warn">WARN</span></td><td class="n">0</td><td class="n">3</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">77.2</td><td class="n">19.5</td></tr>
+    <tr><td>look_back 侧身回望</td><td><span class="ok">PASS</span></td><td class="n">0</td><td class="n">0</td><td class="n">30</td><td class="n"><b>48</b></td><td class="n">78</td><td class="n">72.4</td><td class="n">34.0</td></tr>
+    <tr><td>turn_showcase 谢幕亮相</td><td><span class="ok">PASS</span></td><td class="n">0</td><td class="n">0</td><td class="n">30</td><td class="n"><b>110</b></td><td class="n">140</td><td class="n">72.5</td><td class="n">67.2</td></tr>
+    <tr><td>BAD_out_of_limit（反例）</td><td><span class="no">FAIL</span></td><td class="n">4</td><td class="n">0</td><td class="n">40</td><td class="n">0</td><td class="n">40</td><td class="n">—</td><td class="n">—</td></tr>
+    <tr><td>BAD_fold_into_head（反例）</td><td><span class="no">FAIL</span></td><td class="n">1</td><td class="n">4</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n"><b>12.9</b></td><td class="n">14.8</td></tr>
+  </table>
+  <div class="two">
+    <div class="fig">
+      <img src="assets/img/ctl-pose_grid.png" alt="6 姿势线框">
+      <div class="cap">图 3-A　6 姿势线框，正视 + 俯视（<code>sim/figs/pose_grid.png</code>）。俯视可直接看出转台参与角。</div>
+    </div>
+    <div class="fig">
+      <img src="assets/img/ctl-pose_margin.png" alt="关节余量热力图">
+      <div class="cap">图 3-B　关节余量（<code>sim/figs/pose_margin.png</code>）。greet_wave 的 <code>sh_R_pitch=145°</code> 距硬上限 150° 只剩 5°，是本组最贴线处。</div>
+    </div>
+  </div>
+  <h3>三条要带回结构/需求的发现</h3>
+  <ul>
+    <li><b>鞠躬压到软限位。</b><code>spine_pitch</code> 行程 ±15°、软限位后剩 ±12°，而"鞠躬"视觉上需要 ≥18°。建议结构把行程放到 <b>−15…+25°</b>（前倾多给 10°，后仰本来就少用）；用转台替代不可行（转台只有 yaw）。</li>
+    <li><b>肩 roll 的 0° 是"贴体位"。</b>0° 时手臂完全贴住躯干，3° 全局软限位会把"手臂自然下垂"判成越界 → 改逐关节软限位（<code>sh_*_roll = 1°</code>），并要求结构确认 0° 处有 ≥1 mm 适配件间隙。</li>
+    <li><b>13 DOF 布局下"双手交叉"物理上不可能。</b>没有肩 yaw、roll 单向，双手间距恒 ≥48 mm（2×肩偏），r1 的 <code>BAD_hands_cross</code> 反例在本 rig 上永远 PASS，等于失效。碰撞主线改为<b>手-头</b>（抬臂 120° + 折肘 135° 时手到头部球面只剩 12.9 mm，低于 22 mm 阈值）与<b>前臂-躯干</b>。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>2 节拍检测与音画同步</h2>
+  <div class="two">
+    <div>
+      <table>
+        <tr><th style="width:52%">指标</th><th class="n">值</th></tr>
+        <tr><td>测试音频</td><td class="n">30.000 s / 112 BPM / 14 小节</td></tr>
+        <tr><td>BPM 真值 / 检测</td><td class="n">112.0 / <b>112.25</b>（+0.25）</td></tr>
+        <tr><td>拍点 F1（±70 ms）</td><td class="n"><b>0.991</b>（55/56 拍）</td></tr>
+        <tr><td>相位偏差（中位）</td><td class="n"><b>−8.2 ms</b>（≈0.7 帧）</td></tr>
+        <tr><td>起音分类</td><td class="n">kick 59 / snare 25 / hat 27</td></tr>
+      </table>
+      <p class="cap">链路：STFT(1024/256@22.05k) → log 幅值谱通量 → 2 s 中值抑制 → 局部 σ 归一 → 峰选 → 自相关谐波梳 + 八度先验估 BPM → Ellis DP 跟踪 → 低频重音定强拍。</p>
+      <div class="note in"><b>反直觉但重要：</b>BPM 估到 109（差 3）时，DP 跟踪仍把每一拍锁住了（F1 0.98）——因为 DP 靠观测（起音）拉住，BPM 只是先验周期。所以给固件的 <code>beat_clock</code> <b>必须带 <code>next_beat_ms</code></b>，只发 BPM 端侧无法对齐。</div>
+    </div>
+    <div class="fig">
+      <img src="assets/img/ctl-beat-detect.png" alt="节拍检测">
+      <div class="cap">图 3-C　波形 / 谱通量 / 逐拍误差（<code>sim/figs/beat-detect.png</code>）。</div>
+    </div>
+  </div>
+  <h3>30 s 舞蹈：库匹配 + 四层叠加</h3>
+  <table>
+    <tr><th style="width:12%">窗口</th><th style="width:22%">时间</th><th style="width:20%">选中片段</th><th class="n" style="width:10%">能量</th><th>说明</th></tr>
+    <tr><td>0</td><td>0.0–4.3 s（intro）</td><td>sway_soft</td><td class="n">L</td><td>与编曲结构一致</td></tr>
+    <tr><td>1–2</td><td>4.3–12.9 s（verse）</td><td>groove_arm</td><td class="n">M</td><td>—</td></tr>
+    <tr><td>3–4</td><td>12.9–21.4 s（chorus）</td><td>pump_up</td><td class="n">H</td><td>峰值速度最贴 vmax，限速削顶 10.7°</td></tr>
+    <tr><td>5</td><td>21.4–25.7 s（break）</td><td>accent_sync</td><td class="n">M</td><td>—</td></tr>
+    <tr><td>6</td><td>25.7–30.0 s（outro）</td><td>pump_up</td><td class="n">H</td><td>—</td></tr>
+  </table>
+  <ul>
+    <li><b>L0 律动</b>：2 拍正弦，相位锁到检测拍点（腰 ±5°、肩 ±5°、头 ±3°、腕 ±6°）。</li>
+    <li><b>L1 强调</b>：起音 → 90 ms 上升 + 130 ms 衰减；kick→躯干/头，snare→双肩，hat→腕；幅度按 <code>k = 0.25·(1−|q_L2|/range)</code> 门控，同事件 250 ms 内不重复。</li>
+    <li><b>L2 编排</b>：按窗口贴库，时间轴缩放到窗口实际时长（本曲目 scale=1.000）。<b>L3 过渡</b>：1.0–2.0 拍自适应淡入（冻结起点值，避免单帧 4.6° 台阶）。</li>
+    <li>整段 30 s <b>软限位越界 0 次</b>（<code>clamp_hits=0</code>）：库元数据 + 速度预算 + 软限位三层过滤有效，运行期不需靠裁剪兜底。</li>
+  </ul>
+  <div class="two">
+    <div class="fig">
+      <img src="assets/img/ctl-layer-contribution.png" alt="四层叠加分解">
+      <div class="cap">图 3-D　四层叠加分解（<code>sim/figs/layer-contribution.png</code>）。turn 编排走 0 → 38 → 92 → 30 → −58 → −132 → 0，产生 4 次模式切换，最大合成角速度 76 °/s。</div>
+    </div>
+    <div class="fig">
+      <img src="assets/img/ctl-sync-hist.png" alt="同步误差分布">
+      <div class="cap">图 3-E　同步误差分布（<code>sim/figs/sync-hist.png</code>）。蓝＝反应式，橙＝预测式。</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:34%">调度方式</th><th class="n">p50</th><th class="n">p95</th><th class="n">mean</th><th>判定</th></tr>
+    <tr><td>反应式（听到起音才发）</td><td class="n">92.9 ms</td><td class="n">107.9 ms</td><td class="n">93.8</td><td><span class="warn">压进 120 ms，但<b>无余量</b></span></td></tr>
+    <tr><td><b>预测式</b> <code>t_send = t_beat − L_mech − L_net − L_proc</code></td><td class="n"><b>9.3 ms</b></td><td class="n"><b>25.6 ms</b></td><td class="n">10.0</td><td><span class="ok">余量 4.6×，且与 BPM 无关</span></td></tr>
+  </table>
+  <div class="note"><b>为什么必须预测：</b>反应式的 108 ms 是"起音检测延迟 + 机械跟随"恰好抵消了一部分网络尾延迟才得到的；BPM 到 140 或手办换重一点（L_mech 到 70 ms）就破线。预测式只与标定和网络抖动有关。<b>主场景走"拍点提前已知"的混合架构，端侧只做 PLL 兜底</b>（断流 2 小节内仍有 ±15 ms/小节漂移）。</div>
+</section>
+
+<section>
+  <h2>3 跟踪误差：±1.0° 是静态指标，不是动态指标</h2>
+  <div class="two">
+    <div>
+      <table>
+        <tr><th style="width:40%">指标</th><th class="n">无前馈</th><th class="n">前馈 29 ms</th></tr>
+        <tr><td>RMS</td><td class="n">1.06°</td><td class="n">0.45°</td></tr>
+        <tr><td><b>p95</b></td><td class="n"><b>2.45°</b></td><td class="n"><b>1.12°</b></td></tr>
+        <tr><td>max</td><td class="n">3.62°</td><td class="n">2.34°</td></tr>
+        <tr><td>逐关节 p95 最差</td><td class="n">sh_pitch 3.62° / wrist 2.28° / elbow 1.69–1.73°</td><td class="n">sh_pitch 1.78° / wrist 1.01°</td></tr>
+      </table>
+      <p class="cap">伺服模型：1 帧纯传输延迟 → 一阶 τ=19 ms（由"60° 阶跃 44 ms 到 90%"反推）→ 速度饱和 → 死区 0.3° → 回差 0.4° → 12 bit 量化 0.0879°。</p>
+      <div class="note bad"><b>判定：对 R-PERF-07「±1.0°」不达标，但这不是缺陷。</b>±1.0° 是<b>静态重复定位</b>（摆好姿势后 8 h 的漂移/重复性）；运动中的误差下限由 <code>L_mech × v</code> 决定——180 °/s 时即使零延迟也有约 1.8° 的"一帧距离"。指标必须拆两条：<b>静态重复定位 ≤±1.0°</b>（保留）+ <b>动态跟踪 p95 ≤3.0°（无前馈）/ ≤1.5°（前馈）</b>（新增）。</div>
+    </div>
+    <div class="fig">
+      <img src="assets/img/ctl-tracking.png" alt="跟踪误差">
+      <div class="cap">图 3-F　跟踪误差曲线 / 分布 / 逐关节 p95（<code>sim/figs/tracking.png</code>）。前馈只需把目标整体提前 2–3 帧，<b>成本 0，收益 2.2×</b>。</div>
+    </div>
+  </div>
+  <div class="two">
+    <div class="fig">
+      <img src="assets/img/ctl-quantization.png" alt="50/100 Hz 量化">
+      <div class="cap">图 3-G　50 Hz vs 100 Hz 量化锯齿（<code>sim/figs/quantization.png</code>）。半幅 = vmax×Δt/2：180 °/s 关节 1.8°/0.9°，240 °/s 关节 2.4°/1.2°。</div>
+    </div>
+    <div class="card">
+      <b>100 Hz 不是"更顺"，是精度成立的前提</b>
+      50 Hz 写下 180 °/s 关节的量化抖动 1.8°、240 °/s 关节 2.4°，都超过 ±1.0°；100 Hz 时减半。这与 <code>technical-plan.md</code> §3.1 的决议一致（R2-02），并解释了为什么 D5 把"100 Hz + 13 节点单帧"写成不可协商项。<br><br>
+      <b>另一条硬约束：</b>动作库片段峰值速度必须 ≤0.85×vmax。本次 6 段里 <code>pump_up</code> 双肩峰值 174 °/s ≈ vmax，被限速削掉 <b>max 10.7°</b>（mean 0.39–0.45°），观感是"抬手比编排慢一点"而不是"抽帧"，但入库时应由校验器拦。
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>4 降级：受阻 / 丢包 / 断连</h2>
+  <div class="fig">
+    <img src="assets/img/ctl-failsafe.png" alt="三个降级剧本">
+    <div class="cap">图 3-H　三个降级剧本的时间线（<code>sim/figs/failsafe.png</code>）。画布上能看到"手臂被按住不动，其余关节继续跳"。</div>
+  </div>
+  <h3>① 单关节受阻：电流通道太慢</h3>
+  <table>
+    <tr><th style="width:34%">判定方式</th><th class="n">触发时刻</th><th class="n">判定前最大过顶角</th><th>判定</th></tr>
+    <tr><td>A 电流 &gt;900 mA / 120 ms</td><td class="n">阻挡后 +300 ms</td><td class="n"><b>19.0°</b></td><td><span class="warn">窗口太长</span></td></tr>
+    <tr><td>B 位置误差 &gt;5° / 80 ms</td><td class="n">阻挡后 +230 ms</td><td class="n"><b>10.7°</b></td><td><span class="ok">建议新增快通道</span></td></tr>
+  </table>
+  <p class="cap">电流阈值 900 mA 对应约 7° 的位置误差，再叠 120 ms 去抖，实际要 300 ms 才动作；这 300 ms 里外骨骼已经"顶"了手办关节 19°。手办是 ¥200–800 的成品，这个窗口太长。<b>建议加位置误差快通道（&gt;5°/80 ms）</b>：提前 70 ms、过顶角砍掉 44%。电流通道保留（覆盖"低速顶死"这种误差不大的堵转）。</p>
+  <h3>② 丢包：11.2% 随机 + 60 ms 突发</h3>
+  <table>
+    <tr><th style="width:34%">项</th><th class="n">值</th><th>判定</th></tr>
+    <tr><td>丢包率（12% 设定，实测统计）</td><td class="n">11.17%</td><td>—</td></tr>
+    <tr><td>最差关节 / p95 / max</td><td class="n">wrist_L / 2.89° / 9.93°</td><td><span class="ok">可接受</span></td></tr>
+    <tr><td>单帧突跳</td><td class="n">2.4°（上限 5°）</td><td><span class="ok">无可见抽搐</span></td></tr>
+  </table>
+  <div class="note in"><b>一条被推翻的假设：</b>给目标留 15% 速度余量对结果<b>没有改善</b>（2.89/9.93 完全相同）——因为 F-02 按"5°/帧突跳上限"实现后，追赶余量已经由 5°/帧提供。这否掉了第 1 轮"必须留 15% 余量"的想法。<br>顺带修正一个实现错误：F-02 曾被实现为"按 vmax·dt 限速"，导致丢包后滞后不可恢复（max 54.9°）；改为"5°/帧突跳上限"后 max 9.93°。</div>
+  <h3>③ 完全断连：3.66 s 进入 SAFE_HOLD</h3>
+  <table>
+    <tr><th style="width:22%">时刻</th><th style="width:26%">状态</th><th>动作</th></tr>
+    <tr><td class="n">2.14 s</td><td>STREAM_STALL</td><td>断流 150 ms → 保持最后目标</td></tr>
+    <tr><td class="n">2.49 s</td><td>RAMP_HOME</td><td>断流 500 ms → 600 ms 内线性回 home（≤60 °/s）</td></tr>
+    <tr><td class="n">3.66 s</td><td>SAFE_HOLD</td><td>已回 home，进入安全保持；全程单帧最大突跳 <b>1.8°</b>（&lt;5°）</td></tr>
+  </table>
+  <p class="cap">转台在断电场景还需抱闸/储能保证 0.5 s 内停住（Δ-10），属硬件，本仿真未覆盖——见 <a href="01-mechanical.html">01 机械 §6</a> 的常闭抱闸方案。</p>
+  <h3>④ 13 节点同步与写频率</h3>
+  <table>
+    <tr><th style="width:40%">项</th><th class="n">值</th><th>说明</th></tr>
+    <tr><td>本曲目合成角速度（腰+台）</td><td class="n">max 76 / p95 52 °/s</td><td>—</td></tr>
+    <tr><td>若拆两帧下发（20 ms 错位）</td><td class="n">max 1.52° / p95 1.04°</td><td>本曲目未超 2° 限值</td></tr>
+    <tr><td>设计上限（腰 180 + 台 180）</td><td class="n"><b>7.2°</b></td><td>超 3.6× → <b>F-01 不能降级为建议</b></td></tr>
+    <tr><td>单帧 SYNC_WRITE</td><td class="n"><b>0°</b></td><td>帧尾锁存后完全同步</td></tr>
+  </table>
+  <p class="cap">结论：F-01 在本曲目下"没有救命"，但在设计上限下是必需的。转身幅度由编排决定，随时会碰到 150 °/s 以上——不能因为当前曲目不超线就放松。</p>
+</section>
+
+<section>
+  <h2>5 控制交互演示</h2>
+  <div class="frame"><iframe src="demos/control/index.html" style="height:860px" title="控制交互演示" loading="lazy"></iframe></div>
+  <p class="cap">演示（<code>demos/control/</code>，Canvas 绘制，离线可开）。三个标签页：<b>摆姿势</b>（8 个姿势按钮，900 ms 过渡真的走 vmax 限速，面板显示 13 关节角/软限位窗/turn 拆分/校验结论）、<b>跳舞 30s</b>（实线＝实际含 1 帧延迟 + τ 滞后，虚线＝目标；可勾选音频真同步）、<b>安全降级</b>（三个剧本切换，曲线 + 状态机 + 判定时刻）。深链：<code>#dance</code> / <code>#pose-4</code> / <code>#safe-link</code>。</p>
+</section>
+
+<footer>
+  03 控制 · SIM-C v2.0 ｜ 复现：<code>python3 control/sim/run_all.py</code>（仅依赖 numpy + matplotlib）｜ 数据：<code>data/metrics.json</code>、<code>mapping-table.csv</code>、<code>tracking-error.csv</code>、<code>failsafe-events.json</code><br>
+  明确没做：多体动力学（惯量/重力/接触）、舵机内部真实控制环、有限元刚度、真实手办个体差异、观感评审（判据⑤"看得出是转身"仍待 3 人评审）。
+</footer>
+</div>
+</body>
+</html>

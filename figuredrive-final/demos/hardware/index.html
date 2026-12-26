@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FigureDrive SIM-H · 总线 / 供电 / 延迟 / 热 交互演示</title>
+<style>
+  :root{
+    --bg:#0f1419; --panel:#161d25; --panel2:#1c242e; --line:#2a3542;
+    --tx:#e6edf3; --tx2:#9aa8b6; --tx3:#6b7a8a;
+    --bus:#4a9fe0; --ok:#3fb96b; --warn:#e0a020; --bad:#e05252; --acc:#9b6dd6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--tx);
+       font:14px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+  header{padding:22px 28px 14px;border-bottom:1px solid var(--line);
+         background:linear-gradient(180deg,#182029,#0f1419)}
+  h1{margin:0 0 4px;font-size:19px;letter-spacing:.3px}
+  h1 span{color:var(--bus)}
+  .sub{color:var(--tx2);font-size:12.5px}
+  .tabs{display:flex;gap:4px;padding:0 28px;border-bottom:1px solid var(--line);
+        background:var(--panel);position:sticky;top:0;z-index:9}
+  .tab{padding:11px 18px;cursor:pointer;color:var(--tx2);font-size:13.5px;
+       border-bottom:2px solid transparent;user-select:none}
+  .tab:hover{color:var(--tx)}
+  .tab.on{color:var(--bus);border-bottom-color:var(--bus);background:#141b23}
+  main{padding:22px 28px 60px;max-width:1320px;margin:0 auto}
+  .grid{display:grid;grid-template-columns:300px 1fr;gap:18px;align-items:start}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .card h2{margin:0 0 10px;font-size:15px;font-weight:600}
+  .ctl{margin:14px 0}
+  .ctl label{display:flex;justify-content:space-between;font-size:12.5px;color:var(--tx2);margin-bottom:5px}
+  .ctl label b{color:var(--tx);font-variant-numeric:tabular-nums}
+  input[type=range]{width:100%;-webkit-appearance:none;height:4px;border-radius:3px;
+    background:#2b3744;outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;
+    border-radius:50%;background:var(--bus);cursor:pointer;border:2px solid #0f1419;
+    box-shadow:0 0 0 1px var(--bus)}
+  .seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .seg button{flex:1;min-width:70px;padding:6px 8px;font-size:12px;cursor:pointer;
+    background:var(--panel2);color:var(--tx2);border:1px solid var(--line);border-radius:6px}
+  .seg button.on{background:#1d3a52;color:var(--bus);border-color:var(--bus)}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+  @media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}}
+  .kpi{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:11px 13px}
+  .kpi .k{font-size:11.5px;color:var(--tx2);letter-spacing:.2px}
+  .kpi .v{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px}
+  .kpi .u{font-size:11.5px;color:var(--tx3);font-weight:400;margin-left:2px}
+  .verdict{border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:14px;
+           display:flex;gap:10px;align-items:flex-start}
+  .verdict.ok{background:#12261b;border:1px solid #22543a;color:#8fe0ae}
+  .verdict.warn{background:#2a2211;border:1px solid #5c471a;color:#f0cd7a}
+  .verdict.bad{background:#2a1414;border:1px solid #5c2222;color:#f0a0a0}
+  .verdict .b{font-weight:700;white-space:nowrap}
+  canvas{display:block;width:100%;border-radius:6px;background:#0d1218}
+  .cap{color:var(--tx3);font-size:11.5px;margin-top:7px;line-height:1.5}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+  th,td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--line)}
+  th{color:var(--tx2);font-weight:500;text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  td.num{font-variant-numeric:tabular-nums}
+  .g{color:var(--ok)}.y{color:var(--warn)}.r{color:var(--bad)}
+  .hide{display:none}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--tx2);margin-top:8px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;
+            vertical-align:-1px}
+</style>
+</head>
+<body>
+<header>
+  <h1>FigureDrive <span>SIM-H</span> · 硬件仿真交互演示</h1>
+  <div class="sub">13 节点 · 100 Hz · 12 V 母线 · 1 Mbps 总线 &nbsp;|&nbsp; 拖动滑块即可看到判据与结论的实时变化</div>
+</header>
+<div class="tabs">
+  <div class="tab on" data-t="bus">① 总线带宽 / 同步</div>
+  <div class="tab" data-t="pwr">② 供电流水线</div>
+  <div class="tab" data-t="lat">③ 端到端延迟</div>
+  <div class="tab" data-t="thm">④ 盒内热</div>
+</div>
+
+<main>
+<!-- ================= 总线 ================= -->
+<section id="bus">
+  <div class="kpis" id="busKpi"></div>
+  <div class="verdict ok" id="busV"></div>
+  <div class="grid">
+    <div class="card">
+      <h2>参数</h2>
+      <div class="ctl"><label>波特率 <b><span id="vBaud">1.0</span> Mbps</b></label>
+        <input type="range" id="sBaud" min="0.5" max="3" step="0.1" value="1"></div>
+      <div class="ctl"><label>节点数 <b><span id="vNode">13</span></b></label>
+        <input type="range" id="sNode" min="1" max="20" step="1" value="13"></div>
+      <div class="ctl"><label>关节写频率 <b><span id="vWrite">100</span> Hz</b></label>
+        <input type="range" id="sWrite" min="25" max="400" step="5" value="100"></div>
+      <div class="ctl"><label>回读频率 <b><span id="vRead">20</span> Hz</b></label>
+        <input type="range" id="sRead" min="0" max="50" step="1" value="20"></div>
+      <div class="ctl"><label>回读方式</label>
+        <div class="seg" id="segRead">
+          <button class="on" data-v="poll">逐节点</button>
+          <button data-v="sync">SYNC_READ</button>
+          <button data-v="group">分组 4/周期</button>
+        </div></div>
+    </div>
+    <div class="card">
+      <h2>帧时序（实时滚动，1 px ≈ 20 µs）</h2>
+      <canvas id="cBus" height="215"></canvas>
+      <div class="legend">
+        <span><i style="background:#4a9fe0"></i>SYNC_WRITE 载荷</span>
+        <span><i style="background:#2a3542"></i>空闲/CPU</span>
+        <span><i style="background:#e0a020"></i>舵机生效窗口</span>
+        <span><i style="background:#9b6dd6"></i>回读</span>
+      </div>
+      <div class="cap">上轨＝总线占用（每帧按真实字节数绘制，可看到 13 个节点槽）；下轨＝一个周期的甘特分解。
+        提速或提高写频率会看到蓝色块变宽、空闲变窄。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 供电 ================= -->
+<section id="pwr" class="hide">
+  <div class="kpis" id="pwrKpi"></div>
+  <div class="verdict ok" id="pwrV"></div>
+  <div class="grid">
+    <div class="card">
+      <h2>工况</h2>
+      <div class="ctl"><label>同时启动关节数 <b><span id="vMove">8</span></b></label>
+        <input type="range" id="sMove" min="1" max="13" step="1" value="8"></div>
+      <div class="ctl"><label>输出力矩上限 <b><span id="vCap">60</span> % 堵转</b></label>
+        <input type="range" id="sCap" min="20" max="100" step="5" value="60"></div>
+      <div class="ctl"><label>上电方式</label>
+        <div class="seg" id="segStart">
+          <button data-v="none">无软启动</button>
+          <button data-v="rc">100ms RC</button>
+          <button class="on" data-v="limit">恒流 3A</button>
+        </div></div>
+      <div class="ctl"><label>母线电容组 <b><span id="vCap2">4400</span> µF</b></label>
+        <input type="range" id="sCap2" min="1000" max="10000" step="200" value="4400"></div>
+    </div>
+    <div class="card">
+      <h2>母线电流 / 电压</h2>
+      <canvas id="cPwr" height="270"></canvas>
+      <div class="legend">
+        <span><i style="background:#4a9fe0"></i>母线电流 (A)</span>
+        <span><i style="background:#3fb96b"></i>母线电压 (V)</span>
+        <span><i style="background:#e05252"></i>8 A 适配器恒流点</span>
+        <span><i style="background:#e0a020"></i>5 A 保险额定</span>
+      </div>
+      <div class="cap">灰色区为 0–200 ms 上电窗口。曲线由 RC 网络实时积分（Δt=0.3 ms），
+        电流超过 8 A 会被适配器恒流钳位——这正是"峰值电流 ≤8 A"判据的真实含义。</div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h2>13 关节电流明细（12 V）</h2>
+    <table id="tJoints"><thead><tr><th>关节</th><th>型号</th><th>保持 A</th>
+      <th>启动 A</th><th>堵转 A</th></tr></thead><tbody></tbody></table>
+  </div>
+</section>
+
+<!-- ================= 延迟 ================= -->
+<section id="lat" class="hide">
+  <div class="kpis" id="latKpi"></div>
+  <div class="verdict ok" id="latV"></div>
+  <div class="grid">
+    <div class="card">
+      <h2>链路条件</h2>
+      <div class="ctl"><label>Wi-Fi 往返 p95 <b><span id="vWifi">15</span> ms</b></label>
+        <input type="range" id="sWifi" min="2" max="60" step="1" value="15"></div>
+      <div class="ctl"><label>运动环频率 <b><span id="vRing">100</span> Hz</b></label>
+        <input type="range" id="sRing" min="25" max="200" step="5" value="100"></div>
+      <div class="ctl"><label>传输方式</label>
+        <div class="seg" id="segLink">
+          <button class="on" data-v="wifi">Wi-Fi</button>
+          <button data-v="usb">USB CDC</button>
+        </div></div>
+      <div class="ctl"><label>指令类型</label>
+        <div class="seg" id="segCmd">
+          <button class="on" data-v="pose">摆姿势</button>
+          <button data-v="dance">舞蹈节拍</button>
+        </div></div>
+    </div>
+    <div class="card">
+      <h2>延迟分解</h2>
+      <canvas id="cLat" height="300"></canvas>
+      <div class="cap" id="latCap"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 热 ================= -->
+<section id="thm" class="hide">
+  <div class="kpis" id="thmKpi"></div>
+  <div class="verdict ok" id="thmV"></div>
+  <div class="grid">
+    <div class="card">
+      <h2>条件</h2>
+      <div class="ctl"><label>盒内热源（不含舵机）<b><span id="vHeat">1.2</span> W</b></label>
+        <input type="range" id="sHeat" min="0.5" max="8" step="0.1" value="1.2"></div>
+      <div class="ctl"><label>环境温度 <b><span id="vAmb">25</span> °C</b></label>
+        <input type="range" id="sAmb" min="15" max="40" step="1" value="25"></div>
+      <div class="ctl"><label>舵机热漏进盒内 <b><span id="vLeak">0</span> %</b></label>
+        <input type="range" id="sLeak" min="0" max="20" step="1" value="0"></div>
+      <div class="ctl"><label>散热</label>
+        <div class="seg" id="segFan">
+          <button class="on" data-v="nat">自然对流</button>
+          <button data-v="fan">40mm 风扇</button>
+        </div></div>
+    </div>
+    <div class="card">
+      <h2>温升曲线（4 h）</h2>
+      <canvas id="cThm" height="270"></canvas>
+      <div class="cap">一阶热网络：R_int(内对流) + R_wall(PETG 2 mm) + R_ext(外对流+辐射)，
+        热容 450 J/K。横线为 45 °C 盒内空气限值与 40 °C 风扇启动阈值。</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+/* ------------------------------------------------------------------ 工具 */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+function css(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+function fitCanvas(c){
+  const dpr = window.devicePixelRatio || 1;
+  if(!c.dataset.h) c.dataset.h = c.getAttribute('height') || 260;
+  const hh = +c.dataset.h, w = c.clientWidth || 600;
+  c.style.height = hh + 'px';
+  c.width = Math.round(w * dpr);
+  c.height = Math.round(hh * dpr);
+  const g = c.getContext('2d');
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return {g, w, h: hh};
+}
+function line(g,x1,y1,x2,y2,col,w=1,dash=[]){
+  g.save(); g.strokeStyle=col; g.lineWidth=w; g.setLineDash(dash);
+  g.beginPath(); g.moveTo(x1,y1); g.lineTo(x2,y2); g.stroke(); g.restore();
+}
+function txt(g,s,x,y,col,size=11,align='left',base='alphabetic'){
+  g.save(); g.fillStyle=col; g.font=size+'px -apple-system,"PingFang SC",sans-serif';
+  g.textAlign=align; g.textBaseline=base; g.fillText(s,x,y); g.restore();
+}
+function rect(g,x,y,w,h,col){ g.fillStyle=col; g.fillRect(x,y,w,h); }
+
+/* ------------------------------------------------------------------ ① 总线 */
+const S = {baud:1, nodes:13, write:100, read:20, scheme:'poll'};
+const FRAME_OVERHEAD = 7;   // HDR2+ID+LEN+CMD+ADDR+DLEN
+
+function busCalc(){
+  const bytes = FRAME_OVERHEAD + S.nodes*3 + 1;
+  const bits  = bytes*10;
+  const frameUs = bits/(S.baud*1e6)*1e6;
+  const uW = frameUs*S.write/1e6*100;
+  // 回读
+  const reqUs = 8*10/(S.baud*1e6)*1e6;
+  const ackUs = 13*10/(S.baud*1e6)*1e6;
+  const tu = 15;
+  const pollOnce = S.nodes*(reqUs+ackUs+2*tu);
+  const syncOnce = (21*10/(S.baud*1e6)*1e6) + tu + S.nodes*(ackUs+30);
+  const groupOnce = 4*(reqUs+ackUs+2*tu);
+  let once, note;
+  if(S.scheme==='poll'){ once = pollOnce; note='逐节点 READ'; }
+  else if(S.scheme==='sync'){ once = syncOnce; note='SYNC_READ 0x82'; }
+  else { once = groupOnce; note='分组 4 节点/周期'; }
+  const uR = once*S.read/1e6*100;
+  const util = uW + uR;
+  const skew = (S.nodes-1)*3*10/(S.baud*1e6)*1e6;
+  const applyLast = frameUs + 300;
+  const ringMs = 1000/S.write;
+  const cycle = 1200+200+100+frameUs+300 + (S.read>0 ? once*S.read/S.write : 0);
+  return {bytes,bits,frameUs,utilWrite:uW,utilRead:uR,util,once,note,skew,applyLast,
+          ringMs,cycle,cyclePct:cycle/ringMs/10*100};
+}
+
+function drawBus(){
+  const d = busCalc();
+  const {g,w,h} = fitCanvas($('#cBus'));
+  g.clearRect(0,0,w,h);
+
+  // --- 上轨：滚动帧
+  const padL=46, padR=12, top=22, trackH=44;
+  const usPerPx = (d.ringMs*1000*1.6) / (w-padL-padR);   // 视窗 1.6 个周期
+  const periodPx = d.ringMs*1000/usPerPx;
+  txt(g,'总线',padL-8,top+trackH/2+4,css('--tx2'),11,'right');
+  rect(g,padL,top,w-padL-padR,trackH,'#0a0e13');
+  const t0 = performance.now()/1000;
+  const scroll = ((t0 % 2.0) / 2.0) * periodPx;
+  for(let k=-1;k<Math.ceil((w-padL)/periodPx)+1;k++){
+    const xs = padL + k*periodPx - scroll + periodPx;
+    // 帧体
+    const fw = d.frameUs/usPerPx;
+    rect(g,xs,top+8,Math.max(2,fw),trackH-16,css('--bus'));
+    // 节点槽分隔（每 3 字节）
+    const slotW = fw*3/(d.bytes);
+    g.strokeStyle='rgba(10,14,19,.55)'; g.lineWidth=1;
+    for(let i=0;i<S.nodes;i++){
+      const x = xs + fw*(FRAME_OVERHEAD+3*i)/d.bytes;
+      g.beginPath(); g.moveTo(x,top+8); g.lineTo(x,top+trackH-8); g.stroke();
+    }
+    // 生效窗口
+    const aw = 300/usPerPx;
+    rect(g,xs+fw,top+8,aw,trackH-16,'rgba(224,160,32,.55)');
+    // 回读
+    if(S.read>0){
+      const rb = (d.once*S.read/S.write)/usPerPx;
+      rect(g,xs+fw+aw+2,top+8,Math.max(1,rb),trackH-16,'rgba(155,109,214,.55)');
+    }
+
+  }
+  // 时间刻度
+  for(let k=0;k<=1.6;k+=0.2){
+    const x = padL + k*periodPx;
+    line(g,x,top+trackH,x,top+trackH+4,css('--line'),1);
+    txt(g,(k*d.ringMs).toFixed(0)+'ms',x,top+trackH+26,css('--tx3'),9.5,'center');
+  }
+
+  // --- 下轨：单周期甘特
+  const gy = top+trackH+58, gh=34;
+  txt(g,'单周期',padL-8,gy+gh/2+4,css('--tx2'),11,'right');
+  rect(g,padL,gy,w-padL-padR,gh,'#0a0e13');
+  const pxPerMs = (w-padL-padR)/d.ringMs;
+  const segs = [
+    [0,1.2,'采样/限幅/安全','#5b6675'],
+    [1.2,0.2,'分配','#7b8794'],
+    [1.4,0.1,'打包','#8d99a6'],
+    [1.5,d.frameUs/1000,'SYNC',css('--bus')],
+  ];
+  let acc=1.5+d.frameUs/1000;
+  segs.push([acc,0.3,'生效','#e0a020']);
+  acc+=0.3;
+  if(S.read>0) segs.push([acc, d.once*S.read/S.write/1000, '回读', '#9b6dd6']);
+  for(const [st,dur,lab,col] of segs){
+    const x=padL+st*pxPerMs, ww=Math.max(1.2,dur*pxPerMs);
+    rect(g,x,gy+5,ww,gh-10,col);
+    if(ww > lab.length*9.5+8) txt(g,lab,x+ww/2,gy+gh/2+3.5,'#fff',9.2,'center');
+  }
+  const tot = segs.reduce((a,s)=> a + s[1],0);
+  txt(g,`关键路径 ${tot.toFixed(2)} ms / ${d.ringMs.toFixed(0)} ms = ${(tot/d.ringMs*100).toFixed(1)}%`,
+      padL, gy+gh+20, css('--tx2'), 11);
+  line(g,padL+d.ringMs*pxPerMs,gy,padL+d.ringMs*pxPerMs,gy+gh,css('--bad'),1.2,[3,3]);
+
+  // KPI
+  const pass2 = d.util <= 25;
+  $('#busKpi').innerHTML = [
+    ['帧长', d.bytes, 'B'],
+    ['帧时间', d.frameUs.toFixed(0), 'µs'],
+    ['总线占用', d.util.toFixed(1), '%'],
+    ['13 节点偏斜', d.skew.toFixed(0), 'µs'],
+  ].map(([k,v,u])=>`<div class="kpi"><div class="k">${k}</div>
+      <div class="v ${pass2?'g':'r'}">${v}<span class="u">${u}</span></div></div>`).join('');
+  const v = $('#busV');
+  v.className = 'verdict ' + (d.util<15?'ok':d.util<25?'warn':'bad');
+  v.innerHTML = `<span class="b">${d.util<25?'通过':'不通过'}</span>
+    <span>写 ${d.utilWrite.toFixed(2)}% + 回读 ${d.utilRead.toFixed(2)}%（${d.note}，${S.read} Hz）
+    = <b>${d.util.toFixed(2)}%</b>，判据 ≤25%；余量 ${(25-d.util).toFixed(1)} 个百分点。
+    单帧生效延迟 ${d.applyLast.toFixed(0)} µs，13 节点最大偏斜 ${d.skew.toFixed(0)} µs（判据 ≤5 ms，余量 ${(5000/d.skew).toFixed(0)}×）。</span>`;
+}
+
+/* ------------------------------------------------------------------ ② 供电 */
+const P = {move:8, cap:60, start:'limit', bulk:4400};
+const SERVO = {SCS0009:{nl:.09,ks:.15/.81,st:.90,cap:470}, SCS15:{nl:.14,ks:1.5/2.06,st:2.20,cap:680},
+               STS3215:{nl:.15,ks:3.0/2.85,st:3.00,cap:1000}};
+const JOINT = [
+ ['TORSO.YAW','SCS15',.080,'torso'],['TORSO.PITCH','SCS15',.170,'torso'],
+ ['HEAD.YAW','SCS0009',.012,'head'],['HEAD.PITCH','SCS0009',.018,'head'],
+ ['SHOULDER.PITCH.L','SCS0009',.040,'arm'],['SHOULDER.ROLL.L','SCS0009',.033,'arm'],
+ ['ELBOW.L','SCS0009',.023,'arm'],['WRIST.L','SCS0009',.013,'arm'],
+ ['SHOULDER.PITCH.R','SCS0009',.040,'arm'],['SHOULDER.ROLL.R','SCS0009',.033,'arm'],
+ ['ELBOW.R','SCS0009',.023,'arm'],['WRIST.R','SCS0009',.013,'arm'],
+ ['BASE.YAW','STS3215',.240,'base']];
+const FC = 0.5;     // 静摩擦承担比例
+
+function jointCur(j, tau){ const s=SERVO[j[1]];
+  return Math.min(s.nl + Math.max(tau,0)/s.ks, s.st); }
+
+function pwrSim(){
+  const dt=0.0003, dur=0.40, N=Math.round(dur/dt);
+  const cTot = P.bulk*1e-6 + JOINT.reduce((a,j)=>a+SERVO[j[1]].cap*1e-6,0);
+  const rPre = 0.030+0.020+0.022;
+  let v=0, out=[];
+  const moving = new Set([0,1,4,5,6,8,9,10].slice(0,P.move));
+  for(let k=0;k<N;k++){
+    const t=k*dt;
+    let rss=0.022, icap=8;
+    if(P.start==='rc' && t<0.100) rss = 0.022 + (40-0.022)*Math.pow(1-t/0.100,3);
+    if(P.start==='limit' && t<0.15) icap = 3.0;
+    const rsrc = 0.20 + rPre + rss;
+    let il=0;
+    for(let j=0;j<JOINT.length;j++){
+      if(t<0.010+0.050*Math.floor(j/3)) continue;
+      const s=SERVO[JOINT[j][1]], hold=JOINT[j][2]*(1-FC);
+      let tau=hold;
+      if(moving.has(j) && t>=0.20){
+        const tcap = P.cap/100*s.ks*(s.st-s.nl)*(1-FC);
+        tau = hold + Math.max(0,(tcap-hold))*Math.exp(-(t-0.20)/0.030);
+      }
+      il += jointCur(JOINT[j], tau);
+    }
+    const i = Math.min((12-v)/Math.max(rsrc,1e-4), icap);
+    v = Math.max(v + (i-il)/cTot*dt, 0);
+    out.push([t,i,v,il]);
+  }
+  return out;
+}
+
+function drawPwr(){
+  const d = pwrSim();
+  const {g,w,h} = fitCanvas($('#cPwr'));
+  g.clearRect(0,0,w,h);
+  const padL=44,padR=44,padT=14,padB=34;
+  const x0=padL,x1=w-padR,y0=padT,y1=h-padB;
+  const tmax=0.40, imax=9, vmax=13;
+  const X=t=> x0+(t/tmax)*(x1-x0);
+  const YI=i=> y1-(i/imax)*(y1-y0);
+  const YV=v=> y1-(v/vmax)*(y1-y0);
+
+  rect(g,x0,y0,X(0.20)-x0,y1-y0,'rgba(255,255,255,.025)');
+  txt(g,'上电窗口',x0+5,y0+12,css('--tx3'),10);
+
+  for(let i=0;i<=9;i+=3){ line(g,x0,YI(i),x1,YI(i),'rgba(255,255,255,.05)',1);
+    txt(g,i,x0-6,YI(i)+4,css('--tx3'),10,'right'); }
+  for(let v=0;v<=12;v+=4){ txt(g,v+'V',x1+6,YV(v)+4,'#5f8f66',10,'left'); }
+  txt(g,'A',x0-6,y0-3,css('--tx3'),9.5,'right');
+  txt(g,'V',x1+6,y0-3,'#5f8f66',9.5,'left');
+  for(let i=0;i<=400;i+=100){ txt(g,i+'ms',X(i/1000),y1+16,css('--tx3'),10,'center'); }
+  line(g,x0,YI(8),x1,YI(8),css('--bad'),1.2,[4,3]);
+  txt(g,'8 A',x1-2,YI(8)-5,css('--bad'),10,'right');
+  line(g,x0,YI(5),x1,YI(5),css('--warn'),1,[2,3]);
+  txt(g,'5 A 保险',x1-2,YI(5)-5,css('--warn'),10,'right');
+
+  g.save(); g.strokeStyle=css('--bus'); g.lineWidth=1.8; g.beginPath();
+  d.forEach(([t,i],k)=>{ k?g.lineTo(X(t),YI(i)):g.moveTo(X(t),YI(i)); }); g.stroke();
+  g.strokeStyle=css('--ok'); g.lineWidth=1.5; g.beginPath();
+  d.forEach(([t,,v],k)=>{ k?g.lineTo(X(t),YV(v)):g.moveTo(X(t),YV(v)); }); g.stroke(); g.restore();
+
+  const peak = Math.max(...d.map(r=>r[1]));
+  const vmin = Math.min(...d.slice(500).map(r=>r[2]));
+  const iSteady = d[d.length-1][1];
+  const i2t = d.reduce((a,r)=>a+r[1]*r[1]*0.0003,0);
+  $('#pwrKpi').innerHTML = [
+    ['峰值电流', peak.toFixed(2), 'A'],
+    ['稳态电流', iSteady.toFixed(2), 'A'],
+    ['最低母线', vmin.toFixed(2), 'V'],
+    ['保险 I²t 裕量', (80/i2t).toFixed(1), '×'],
+  ].map(([k,v,u])=>`<div class="kpi"><div class="k">${k}</div>
+      <div class="v ${peak<=8?'g':'r'}">${v}<span class="u">${u}</span></div></div>`).join('');
+  const ok = peak <= 8 - 1e-9;
+  const v=$('#pwrV');
+  v.className='verdict '+(ok?'ok':(peak<=8.001?'warn':'bad'));
+  v.innerHTML = `<span class="b">${ok?'通过':'不通过'}</span><span>
+    ${P.move} 个关节同时以 ${P.cap}% 力矩启动：峰值 <b>${peak.toFixed(2)} A</b>（判据 ≤8 A），
+    稳态 ${iSteady.toFixed(2)} A，母线最低 ${vmin.toFixed(2)} V，5 A 慢熔保险 I²t 裕量 ${(80/i2t).toFixed(0)}×。
+    ${peak>=7.99?'——已顶到适配器恒流点，说明该上电方式没有余量，应改为恒流软启动。':''}</span>`;
+
+  // 关节表
+  const tb=$('#tJoints tbody');
+  tb.innerHTML = JOINT.map((j,i)=>{
+    const s=SERVO[j[1]], hold=j[2]*(1-FC);
+    const tcap=P.cap/100*s.ks*(s.st-s.nl)*(1-FC);
+    return `<tr><td>${j[0]}</td><td>${j[1]}</td>
+      <td class="num">${jointCur(j,hold).toFixed(2)}</td>
+      <td class="num">${jointCur(j,Math.max(tcap,hold)).toFixed(2)}</td>
+      <td class="num">${s.st.toFixed(2)}</td></tr>`;
+  }).join('');
+}
+
+/* ------------------------------------------------------------------ ③ 延迟 */
+const L = {wifi:15, ring:100, link:'wifi', cmd:'pose'};
+function latCalc(){
+  const base = {
+    'UI 事件 + 序列化': 1.3,
+    'Wi-Fi / WS 往返': L.link==='usb' ? 1.4 : L.wifi*0.19,
+    'ESP32 网络栈 → 应用': 1.1,
+    '协议解析 + CRC': 0.30,
+    'Core1→Core0 邮箱': 0.05,
+    '100 Hz 环相位等待': 500/L.ring,
+    '运动环计算': 1.65,
+    'SYNC_WRITE 13 节点': 0.47,
+    '舵机解码生效': 0.30,
+    '舵机控制环量化': 1.0,
+    '机构起转到 5°/s': 3.25,
+  };
+  const p95 = {
+    'UI 事件 + 序列化': 1.93,
+    'Wi-Fi / WS 往返': L.link==='usb' ? 2.0 : L.wifi,
+    'ESP32 网络栈 → 应用': 1.55,
+    '协议解析 + CRC': 0.43,
+    'Core1→Core0 邮箱': 0.08,
+    '100 Hz 环相位等待': 950/L.ring,
+    '运动环计算': 1.88,
+    'SYNC_WRITE 13 节点': 0.47,
+    '舵机解码生效': 0.30,
+    '舵机控制环量化': 1.90,
+    '机构起转到 5°/s': 4.38,
+  };
+  return {base, p95};
+}
+function drawLat(){
+  const {base,p95} = latCalc();
+  const keys = Object.keys(base);
+  const {g,w,h} = fitCanvas($('#cLat'));
+  g.clearRect(0,0,w,h);
+  const padL=176,padR=64,padT=10,padB=30;
+  const x0=padL,x1=w-padR,y0=padT,y1=h-padB;
+  const maxV = Math.max(...Object.values(p95))*1.15;
+  const rowH = Math.min(24,(y1-y0)/keys.length);
+  const X=v=>x0+(v/maxV)*(x1-x0);
+  for(let i=0;i<=maxV;i+=5){ line(g,X(i),y0,X(i),y1,'rgba(255,255,255,.05)');
+    txt(g,i.toFixed(0),X(i),y1+15,css('--tx3'),9.5,'center'); }
+  keys.forEach((k,i)=>{
+    const y=y0+i*rowH+rowH/2;
+    txt(g,k,x0-8,y+3.5,css('--tx2'),10.5,'right');
+    rect(g,x0,y-rowH*0.30,Math.max(0.6,X(base[k])-x0),rowH*0.60,css('--bus'));
+    rect(g,X(base[k]),y-rowH*0.30,Math.max(0.6,X(p95[k])-X(base[k])),rowH*0.60,'#2f6b9e');
+    txt(g,p95[k].toFixed(1),X(p95[k])+6,y+3.5,css('--tx3'),9.5);
+  });
+  const t50=Object.values(base).reduce((a,b)=>a+b,0);
+  const t95=Object.values(p95).reduce((a,b)=>a+b,0);
+  const lim = L.cmd==='pose'?50:100;
+  $('#latKpi').innerHTML = [
+    ['p50', t50.toFixed(1), 'ms'],['Σp95（上界）', t95.toFixed(1), 'ms'],
+    ['判据', lim, 'ms'],['余量', (lim/t95).toFixed(1), '×'],
+  ].map(([k,v,u])=>`<div class="kpi"><div class="k">${k}</div>
+      <div class="v ${t95<=lim?'g':'r'}">${v}<span class="u">${u}</span></div></div>`).join('');
+  const v=$('#latV');
+  v.className='verdict '+(t95<=lim*0.6?'ok':t95<=lim?'warn':'bad');
+  v.innerHTML=`<span class="b">${t95<=lim?'达标':'不达标'}</span><span>
+    ${L.cmd==='pose'?'姿势指令（局域网 ≤50 ms）':'舞蹈节拍（≤100 ms，目标 60）'}：
+    p50 <b>${t50.toFixed(1)} ms</b> / p95 <b>${t95.toFixed(1)} ms</b>，
+    最大单段为「${Object.entries(p95).sort((a,b)=>b[1]-a[1])[0][0]}」。
+    判据余量 ${(lim/t95).toFixed(1)}×。</span>`;
+  $('#latCap').innerHTML = `深色＝p50，浅色＝p50→p95 增量。各段 p95 之和是保守上界（蒙特卡洛同分布合成的
+    实测 p95 = 31.9 ms）。降低运动环频率会线性放大「相位等待」，提高 Wi-Fi p95 会直接吃掉余量——
+    这两段就是全部可优化空间。`;
+}
+
+/* ------------------------------------------------------------------ ④ 热 */
+const T = {heat:1.2, amb:25, leak:0, fan:'nat'};
+const R_NAT = 3.68, R_FAN = 1.61, CTH = 450, FANW = 0.6, PSERVO = 34;
+function drawThm(){
+  const pServo = T.leak/100*PSERVO;
+  const pBox = T.heat + pServo;
+  const R = T.fan==='fan'?R_FAN:R_NAT;
+  const pTot = pBox + (T.fan==='fan'?FANW:0);
+  const dTss = pTot*R;
+  const tss = T.amb + dTss;
+  const tau = R*CTH/60;      // min
+  const {g,w,h}=fitCanvas($('#cThm'));
+  g.clearRect(0,0,w,h);
+  const padL=48,padR=14,padT=14,padB=30;
+  const x0=padL,x1=w-padR,y0=padT,y1=h-padB;
+  const tmax=240, ymin=15, ymax=Math.max(50, tss+4);
+  const X=t=>x0+(t/tmax)*(x1-x0);
+  const Y=v=>y1-((v-ymin)/(ymax-ymin))*(y1-y0);
+  for(let v=Math.ceil(ymin/5)*5;v<=ymax;v+=5){
+    line(g,x0,Y(v),x1,Y(v),'rgba(255,255,255,.05)');
+    txt(g,v,x0-6,Y(v)+4,css('--tx3'),10,'right');
+  }
+  for(let t=0;t<=tmax;t+=30) txt(g,t+'min',X(t),y1+16,css('--tx3'),9.5,'center');
+  line(g,x0,Y(45),x1,Y(45),css('--bad'),1.2,[4,3]);
+  txt(g,'45 °C 限值',x1-2,Y(45)-5,css('--bad'),10,'right');
+  line(g,x0,Y(40),x1,Y(40),css('--tx3'),1,[2,3]);
+  txt(g,'40 °C 风扇启动',x0+4,Y(40)-5,css('--tx3'),9.5);
+
+  g.save(); g.strokeStyle=css('--warn'); g.lineWidth=1.9; g.beginPath();
+  for(let t=0;t<=tmax;t+=1){
+    const v=T.amb + dTss*(1-Math.exp(-t/tau));
+    t?g.lineTo(X(t),Y(v)):g.moveTo(X(t),Y(v));
+  }
+  g.stroke(); g.restore();
+  // 稳态标注
+  line(g,x0,Y(tss),x1,Y(tss),'rgba(224,160,32,.35)',1,[2,4]);
+  txt(g,'稳态 '+tss.toFixed(1)+' °C',X(120),Y(tss)-6,'#d8a32a',10.5);
+
+  $('#thmKpi').innerHTML=[
+    ['盒内热源',pBox.toFixed(2),'W'],
+    ['热阻',R.toFixed(2),'K/W'],
+    ['稳态温升',dTss.toFixed(1),'K'],
+    ['时间常数',tau.toFixed(0),'min'],
+  ].map(([k,v,u])=>`<div class="kpi"><div class="k">${k}</div>
+      <div class="v ${tss<45?'g':'r'}">${v}<span class="u">${u}</span></div></div>`).join('');
+  const v=$('#thmV');
+  v.className='verdict '+(tss<40?'ok':tss<45?'warn':'bad');
+  const needFan = tss>45 || tss>40;
+  v.innerHTML=`<span class="b">${tss<45?'达标':'超标'}</span><span>
+    稳态盒内空气 <b>${tss.toFixed(1)} °C</b>（限值 45 °C，环境 ${T.amb} °C）。
+    ${T.fan==='nat'
+      ? (tss>40?'已超过 40 °C 风扇启动阈值，应开风扇。':'低于 40 °C 阈值，风扇不需要转——这正是"静音保持"要的结果。')
+      : '风扇常开，额外自发热 0.6 W 已计入。'}
+    30 min 只到稳态的 ${(100*(1-Math.exp(-30/tau))).toFixed(0)}%，验收要按 90 min 以上看。</span>`;
+}
+
+/* ------------------------------------------------------------------ 交互 */
+$$('.tab').forEach(t=> t.onclick=()=>{
+  $$('.tab').forEach(x=>x.classList.remove('on')); t.classList.add('on');
+  ['bus','pwr','lat','thm'].forEach(id=> $('#'+id).classList.toggle('hide', id!==t.dataset.t));
+  requestAnimationFrame(drawAll);
+});
+function bindSeg(id, obj, key, after){
+  $$('#'+id+' button').forEach(b=> b.onclick=()=>{
+    $$('#'+id+' button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+    obj[key]= isNaN(+b.dataset.v) ? b.dataset.v : +b.dataset.v; after();
+  });
+}
+$('#sBaud').oninput=e=>{S.baud=+e.target.value; $('#vBaud').textContent=S.baud.toFixed(1); drawBus();};
+$('#sNode').oninput=e=>{S.nodes=+e.target.value; $('#vNode').textContent=S.nodes; drawBus();};
+$('#sWrite').oninput=e=>{S.write=+e.target.value; $('#vWrite').textContent=S.write; drawBus();};
+$('#sRead').oninput=e=>{S.read=+e.target.value; $('#vRead').textContent=S.read; drawBus();};
+bindSeg('segRead',S,'scheme',drawBus);
+
+$('#sMove').oninput=e=>{P.move=+e.target.value; $('#vMove').textContent=P.move; drawPwr();};
+$('#sCap').oninput=e=>{P.cap=+e.target.value; $('#vCap').textContent=P.cap; drawPwr();};
+$('#sCap2').oninput=e=>{P.bulk=+e.target.value; $('#vCap2').textContent=P.bulk; drawPwr();};
+bindSeg('segStart',P,'start',drawPwr);
+
+$('#sWifi').oninput=e=>{L.wifi=+e.target.value; $('#vWifi').textContent=L.wifi; drawLat();};
+$('#sRing').oninput=e=>{L.ring=+e.target.value; $('#vRing').textContent=L.ring; drawLat();};
+bindSeg('segLink',L,'link',drawLat);
+bindSeg('segCmd',L,'cmd',drawLat);
+
+$('#sHeat').oninput=e=>{T.heat=+e.target.value; $('#vHeat').textContent=T.heat.toFixed(1); drawThm();};
+$('#sAmb').oninput=e=>{T.amb=+e.target.value; $('#vAmb').textContent=T.amb; drawThm();};
+$('#sLeak').oninput=e=>{T.leak=+e.target.value; $('#vLeak').textContent=T.leak; drawThm();};
+bindSeg('segFan',T,'fan',drawThm);
+
+function drawAll(){ drawBus(); drawPwr(); drawLat(); drawThm(); }
+(function(){
+  const h = location.hash.replace('#','');
+  if(['bus','pwr','lat','thm'].includes(h)){
+    const t = document.querySelector('.tab[data-t="'+h+'"]');
+    if(t) t.click();
+  }
+})();
+window.addEventListener('resize', ()=>requestAnimationFrame(drawAll));
+drawAll();
+setInterval(()=>{ if(!$('#bus').classList.contains('hide')) drawBus(); }, 90);
+</script>
+</body>
+</html>
