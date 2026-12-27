@@ -4,7 +4,7 @@
 > 对象：**F15** figma 早瀬ユウカ（蔚蓝档案）· 145 mm · 23 轴 · 60–90 g（中值 75 g）· 官方价 ¥408
 > 上级：`r4/market/figures.json`（v-final 2026-12-27）、`r4/devplan/roadmap.md`（Phase 1）、`r4/devplan/fixture-f15.md`（FD-FIX-F15 1.0）、`r3/requirements/`（REQ-v3.0 / INV-v1.0）、`r3/mech/docs/mech/`（MECH-R3 2.0 / FD-MECH-IF 1.0）、`r3/control/data/rig_FD-R3-FULL.json`
 > 复算：`python3 calc-skeleton.py`（全部校核数字 → `checks.csv` / `summary.json`）
-> 出图：`python3 fig-skeleton.py` + `python3 fig-drive.py` + `python3 fig-pointline.py`（`figs/` 21 张 + 两个 HTML 交互页）
+> 出图：`python3 fig-skeleton.py` + `python3 fig-drive.py` + `python3 fig-pointline.py` + `python3 fig-solid.py`（`figs/` 26 张 + 三个 HTML 交互页）
 > 状态：**骨架级、可打样**。全部未实测尺寸标 `H-Sn`（§1.2），实测后回写本文件。
 
 ---
@@ -642,11 +642,55 @@ ESP32-S3 DevKitC-1（240 MHz 双核）
 
 ---
 
-## 11. 复现与文件清单
+## 11. 实体展示：长什么样、怎么装
 
 ![图21 三合一总览](figs/fig20-overview.svg)
 
 > **图 21**　结构、运动、控制压在一张：中间是点线骨架，左边是运动链，右边是控制与供电；打印成 A3 就是一张能贴在工位上的总览。
+
+前面十章都是"用点线把道理讲清楚"。这一章换成看得见体积的画法：铝型材、光敏树脂、硅胶垫、舵机用四种材质区分，阴影和倒角做了简化，但件与件的连接关系、谁压住谁，都按 §2–§4 的尺寸画。**不是工程三视图**，不标公差。
+
+### 11.1 整机英雄图
+
+![图 22 整机英雄图](figs/fig22-hero.svg)
+
+> **图 22**　这台机器立在桌上大概是这样：200×200 的铝底板上一根 2020 立柱在后，手办被背架和胸环抱住、被两只夹爪咬住上臂，脚底离转台 2 mm。
+
+一句话读法：**竖向的黑灰色是"架子"（底板、立柱、滑台），米白色是"打印件"（背架、胸环、肩桥、pod、夹爪），深灰圆柱是舵机，蓝色是硅胶接触面**。手办只跟三样东西接触：背孔、腰托、两只上臂。
+
+### 11.2 爆炸图（7 层）
+
+![图 23 爆炸图](figs/fig23-explode.svg)
+
+> **图 23**　把机器沿立柱方向抽开成 7 层：L1 底板 → L2 转台 → L3 立柱滑台 → L4 背架与骨盆夹具 → L5 胸环肩桥 → L6 肩 pod 与延长轴 → L7 双臂夹爪与手办；虚线是层间对位基准，圆圈里的数字是件号（P01–P19，与 §8 的打样批次和 `bom.csv` 对得上）。
+
+层与件号的对应：L1 P01–P03；L2 P04–P05；L3 P06–P07；L4 P08–P11；L5 P12–P13；L6 P14–P16；L7 P17–P19。**拆装顺序与爆炸顺序一致**——这也是 §2.5 那两级快换的前提：换手办只动 L7 的 P17 与 P19，机器本体不动。
+
+### 11.3 夹持特写
+
+![图 24 夹持特写](figs/fig24-clamp.svg)
+
+> **图 24**　左：夹爪抱住上臂的实物局部；中：同一夹爪的俯视剖面，三片硅胶垫 120° 均布、每片 4.8 N 向里压；右：背架的侧视（E0 做了半透明），看得见 B 板、Ø3 插头与腰托怎么把背"兜"住。
+
+三个面板回答三件事：**接触面在哪**（8×10 mm，0.075 MPa）、**力从哪来**（4.8 N ×3 摩擦，μ0.9）、**反力矩走哪**（躯干 yaw 的 24 mN·m 经腰托闭合，容量 60.5 mN·m）。这三条对应 §2.3 的受力路径 ②③④。
+
+### 11.4 装配序列
+
+![图 25 装配序列](figs/fig25-assembly.svg)
+
+> **图 25**　从空底板到手办挂上，六步：底板找平 → 转台对插 → 立柱入位 → 背架挂 B 板 → 胸环抱胸 → pod 对销并咬住上臂。每一步只显示已经装好的层。
+
+顺序不能反：**立柱必须在背架之前**（背架的两个支耳扣在立柱上），**胸环必须在肩桥之前**（肩桥两端坐在胸环的转环上）。这两条写进 §8 的打样批次说明。
+
+### 11.5 可交互的实体模型
+
+> **图 26（可交互，非图片）**　[打开 solid-viewer.html](solid-viewer.html)：左键拖动转视角、滚轮缩放、滑块或按钮切"爆炸/合拢"，鼠标悬停任一零件显示件名与件号。单文件、纯 canvas 2D 自投影，**不联网也能开**（约 280 KB，几何数据随页面内嵌）。
+
+> 这一页的几何和上面四张图**同源**：都由 `fig-solid.py` 的同一份 `build()` 生成，改一处尺寸五张图一起变。
+
+---
+
+## 12. 复现与文件清单
 
 ```bash
 cd docs/skeleton
@@ -654,6 +698,7 @@ python3 calc-skeleton.py    # checks.csv / mass.csv / bom.csv / dof.csv / motion
 python3 fig-skeleton.py     # figs/fig1 / fig14 / fig16 + anim.html（布局、拓扑、分步）
 python3 fig-drive.py        # figs/fig2–fig13 + joint-explorer.html（夹持、驱动总图、逐关节、底座）
 python3 fig-pointline.py    # figs/fig17–fig20 + skeleton-hover.html（骨架、运动链、供电、总览）
+python3 fig-solid.py        # figs/fig22–fig25 + solid-viewer.html（英雄图、爆炸、特写、装配、交互）
 python3 check-figs.py       # 图号校验：正文图注 ↔ 附录索引表 ↔ figs/ 实际文件
 ```
 
@@ -679,6 +724,11 @@ python3 check-figs.py       # 图号校验：正文图注 ↔ 附录索引表 �
 | `figs/fig18-chain.svg` | 图 18 运动链分层 L0–L13：主动/被动、传动比 |
 | `figs/fig19-power.svg` | 图 20 控制与供电链路：实线电力、虚线信号、12 V/5 V 与节点数 |
 | `figs/fig20-overview.svg` | 图 21 结构 + 运动 + 控制三合一总览（1500×940） |
+| `figs/fig22-hero.svg` | 图 22 整机英雄图：等轴测、四类材质、10 处引线 |
+| `figs/fig23-explode.svg` | 图 23 爆炸图：7 层 + 件号 P01–P19 + 对位虚线 |
+| `figs/fig24-clamp.svg` | 图 24 夹持特写：实物局部 / 俯视剖面 / 背架侧视 |
+| `figs/fig25-assembly.svg` | 图 25 装配序列 6 格 |
+| `solid-viewer.html` | 图 26 可交互实体模型：拖动旋转 / 爆炸滑块 / 悬停看件 |
 | `skeleton-hover.html` | 图 14 节点悬停：名称 / 自由度 / 驱动舵机 |
 | `joint-explorer.html` | 图 17 交互动图：点关节 → 高亮舵机/传动/夹爪 + 行程弧 |
 | `anim.html` | 5 段动作的可交互动画（侧视 + 俯视联动、时间轴、角度表） |
@@ -688,7 +738,7 @@ python3 check-figs.py       # 图号校验：正文图注 ↔ 附录索引表 �
 | `mass.csv` | 结构件逐项质量 |
 | `motions.json` | 5 段动作的关键帧与逐关节峰值速度/加速度 |
 | `summary.json` | 全部数字的机读版（绘图脚本的唯一输入） |
-| `calc-skeleton.py` / `fig-skeleton.py` / `fig-drive.py` / `fig-pointline.py` | 单源计算与出图 |
-| `check-figs.py` | 图号一致性校验（21 条图注 / 索引表 / 文件三方比对） |
+| `calc-skeleton.py` / `fig-skeleton.py` / `fig-drive.py` / `fig-pointline.py` / `fig-solid.py` | 单源计算与出图 |
+| `check-figs.py` | 图号一致性校验（26 条图注 / 索引表 / 文件三方比对） |
 
 **下一步（不属于 v0）**：H-S2 实测 → 回写力矩上限 → P2/P3 打样 → 若 R-SK-1 触发则肘改软轴 → v1 再议腕驱动与 FD-M1S。
