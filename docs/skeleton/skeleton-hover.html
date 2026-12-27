@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>FD-SK-F15 v0 · 点线结构（悬停看节点）</title>
+<style>
+  :root{--ink:#1f2a33;--line:#c2ccd6;--acc:#d9772a;--blu:#3a6ea5;--grey:#8c9aa8}
+  *{box-sizing:border-box}
+  body{margin:0;background:#f7f9fb;color:var(--ink);font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+  header{padding:18px 26px 10px;background:#fff;border-bottom:1px solid #e2e8ee}
+  h1{margin:0;font-size:18px}
+  .sub{color:#5b6a78;font-size:12px;margin-top:5px}
+  #wrap{position:relative;padding:10px 26px 26px}
+  canvas{background:#fff;border:1px solid #e2e8ee;border-radius:10px;cursor:crosshair;display:block}
+  #tip{position:absolute;pointer-events:none;background:#fff;border:1px solid #e2e8ee;border-radius:8px;
+       box-shadow:0 6px 20px rgba(31,42,51,.12);padding:10px 12px;font-size:12px;line-height:1.6;
+       max-width:250px;opacity:0;transition:opacity .08s}
+  #tip b{font-size:13px}
+  #tip .k{color:#8c9aa8}
+  #tip .d{color:var(--acc);font-weight:600}
+  .legend{font-size:11px;color:#8c9aa8;margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+  <h1>点线结构 · 悬停看节点</h1>
+  <div class="sub">● R 转动　◆ P 移动　· F 固定　■ 舵机　灰虚 = 被动。鼠标移到任一节点上，显示名称、自由度与驱动舵机。</div>
+</header>
+<div id="wrap">
+  <canvas id="cv" width="900" height="740"></canvas>
+  <div id="tip"></div>
+  <div class="legend">整机 10 个驱动节点 = 10 只舵机：体侧 9（头 2、腰 1、肩 4、肘 2）+ 底座 1；其余 15 个手办自由度为被动。</div>
+</div>
+<script>
+const S = 0.73, OX = 450, OY = 36, K0 = 30;   // 局部坐标 → 画布
+const X = x => OX + (x - 430) * S, Y = y => OY + (y - K0) * S;
+
+const N = [
+ {id:'ground', x:430, y:935, t:'G', n:'桌面', d:'—', s:'—', note:'整机的固定基准'},
+ {id:'base',   x:430, y:880, t:'F', n:'底板 200×200', d:'0', s:'—', note:'含 120 g 配重钢板与 4 个硅胶脚垫'},
+ {id:'baseR',  x:430, y:828, t:'R', n:'底座自转', d:'±140°（连续 360° 可用）', s:'STS3215 #25', note:'唯一不作用在手办上的舵机'},
+ {id:'col',    x:430, y:690, t:'F', n:'立柱 2020', d:'0', s:'—', note:'172 mm，承受全部上层重量'},
+ {id:'slide',  x:430, y:650, t:'P', n:'滑台', d:'P 24 mm（手动）', s:'—', note:'对孔高手办背孔 z=90'},
+ {id:'e0',     x:430, y:596, t:'F', n:'背架 E0', d:'0', s:'—', note:'胸环、肩桥、头架的安装基面'},
+ {id:'pelvis', x:430, y:540, t:'F', n:'骨盆夹具', d:'0（6 DOF 锁定）', s:'—', note:'FD-M2F-01 四件套，8–15 N 保持力'},
+ {id:'chest',  x:430, y:452, t:'R', n:'胸环', d:'±22°（yaw）', s:'SCS0009 #3', note:'拉线 2:1，同轴绕脊柱'},
+ {id:'yoke',   x:430, y:396, t:'F', n:'肩桥', d:'0', s:'—', note:'随胸环旋转，托住两个肩 pod'},
+ {id:'headY',  x:430, y:350, t:'R', n:'头 yaw', d:'±38°', s:'SCS0009 #1', note:'竖轴直驱，夹后脑下缘'},
+ {id:'headP',  x:430, y:314, t:'R', n:'头 pitch', d:'−20…+25°', s:'SCS0009 #2', note:'耳侧两点夹持'},
+ {id:'neck',   x:430, y:280, t:'F', n:'颈环夹', d:'0', s:'—', note:'2 垫 4.8 N + 后脑垫，避开头发'},
+ {id:'figHead',x:430, y:248, t:'P', n:'手办头', d:'被动', s:'—', note:'只被夹持，不承力', dim:1},
+ {id:'clampUL',x:200,y:292, t:'F', n:'上臂夹 L', d:'0（摩擦锁定）', s:'—', note:'μ0.9、4.8 N×3，容量 51.8 mN·m'},
+ {id:'clampFL',x:200,y:188, t:'F', n:'前臂夹 L', d:'0（摩擦锁定）', s:'—', note:'容量 45.4 mN·m'},
+ {id:'figArmL',x:200,y:146, t:'P', n:'手办臂 L', d:'被动', s:'—', note:'肩/肘摩擦 20 / 10 mN·m', dim:1},
+ {id:'podL',   x:200,y:396, t:'R', n:'肩 张/收 L', d:'4…22°', s:'SCS0009 #8', note:'绕前后轴，与抬放轴交于肩球心'},
+ {id:'shPL',   x:200,y:344, t:'R', n:'肩 抬/放 L', d:'0…96°', s:'SCS0009 #7', note:'同轴延长轴 + 双轴承'},
+ {id:'elbowL', x:200,y:240, t:'R', n:'肘 L', d:'0…135°', s:'SCS0009 #9', note:'串在肩轴上，随上臂一起动'},
+ {id:'podR',   x:660,y:396, t:'R', n:'肩 张/收 R', d:'4…22°', s:'SCS0009 #5', note:'绕前后轴，与抬放轴交于肩球心'},
+ {id:'shPR',   x:660,y:344, t:'R', n:'肩 抬/放 R', d:'0…96°', s:'SCS0009 #4', note:'同轴延长轴 + 双轴承'},
+ {id:'elbowR', x:660,y:240, t:'R', n:'肘 R', d:'0…135°', s:'SCS0009 #6', note:'串在肩轴上，随上臂一起动'},
+ {id:'clampUR',x:660,y:292, t:'F', n:'上臂夹 R', d:'0（摩擦锁定）', s:'—', note:'μ0.9、4.8 N×3，容量 51.8 mN·m'},
+ {id:'clampFR',x:660,y:188, t:'F', n:'前臂夹 R', d:'0（摩擦锁定）', s:'—', note:'容量 45.4 mN·m'},
+ {id:'figArmR',x:660,y:146, t:'P', n:'手办臂 R', d:'被动', s:'—', note:'肩/肘摩擦 20 / 10 mN·m', dim:1},
+];
+const L = [['ground','base'],['base','baseR'],['baseR','col'],['col','slide'],['slide','e0'],['e0','pelvis'],
+ ['pelvis','chest'],['chest','yoke'],['yoke','headY'],['headY','headP'],['headP','neck'],['neck','figHead'],
+ ['yoke','podL'],['podL','shPL'],['shPL','clampUL'],['clampUL','elbowL'],['elbowL','clampFL'],['clampFL','figArmL'],
+ ['yoke','podR'],['podR','shPR'],['shPR','clampUR'],['clampUR','elbowR'],['elbowR','clampFR'],['clampFR','figArmR']];
+const byId = {}; N.forEach(n => byId[n.id] = n);
+
+const cv = document.getElementById('cv'), g = cv.getContext('2d'), tip = document.getElementById('tip');
+let hover = null, mx = 0, my = 0;
+
+function draw(){
+  g.clearRect(0,0,cv.width,cv.height);
+  // 连杆
+  L.forEach(([a,b])=>{
+    const A = byId[a], B = byId[b];
+    const passive = b.startsWith('fig');
+    g.strokeStyle = passive ? '#b8c2cc' : '#6b7885';
+    g.lineWidth = passive ? 1.2 : 1.6;
+    g.setLineDash(passive ? [4,3] : []);
+    g.beginPath(); g.moveTo(X(A.x), Y(A.y)); g.lineTo(X(B.x), Y(B.y)); g.stroke();
+    g.setLineDash([]);
+  });
+  // 桌面
+  g.strokeStyle='#1f2a33'; g.lineWidth=2;
+  g.beginPath(); g.moveTo(X(430)-70, Y(935)); g.lineTo(X(430)+70, Y(935)); g.stroke();
+  // 节点
+  N.forEach(n=>{
+    const x = X(n.x), y = Y(n.y), on = hover === n.id, lft = n.x < 430;
+    const col = n.dim ? '#9aa7b4' : '#1f2a33';
+    g.strokeStyle = on ? '#d9772a' : col; g.fillStyle = '#fff'; g.lineWidth = on ? 2.4 : 1.5;
+    if(n.t === 'R'){
+      g.beginPath(); g.arc(x,y,on?8:7,0,7); g.fill(); g.stroke();
+      g.fillStyle = on ? '#d9772a' : col; g.beginPath(); g.arc(x,y,2.2,0,7); g.fill();
+      // 舵机方块
+      g.fillStyle = on ? '#d9772a' : '#e39b5a';
+      g.fillRect(x+11, y-5.5, 11, 11);
+      // 自由度文字
+      g.fillStyle = on ? '#d9772a' : '#c07a3c'; g.font = '10px sans-serif';
+      g.fillText(n.d, lft ? x-27 : x+27, y+16);
+      g.textAlign = 'left';
+    } else if(n.t === 'P'){
+      g.save(); g.translate(x,y); g.rotate(Math.PI/4); g.fillRect(-5.5,-5.5,11,11); g.restore(); g.strokeRect(x-5.5,y-5.5,11,11);
+      g.stroke();
+    } else if(n.t === 'G'){
+      g.beginPath(); g.moveTo(x-9,y); g.lineTo(x+9,y); g.stroke();
+    } else {
+      g.beginPath(); g.arc(x,y,on?5:3.4,0,7); g.fillStyle = on ? '#d9772a' : col; g.fill();
+      if(!n.dim){ g.strokeStyle = on ? '#d9772a' : col; g.stroke(); }
+    }
+    // 名称（R 节点让开舵机方块）
+    const dx = (n.t === 'R') ? 27 : (n.t === 'G' ? 78 : 14);
+    g.fillStyle = on ? '#a35a20' : (n.dim ? '#9aa7b4' : '#1f2a33');
+    g.font = (on ? '600 ' : '') + '11px sans-serif';
+    g.textAlign = lft ? 'right' : 'left';
+    g.fillText(n.n, lft ? x-dx : x+dx, y+4);
+    g.textAlign = 'left';
+  });
+}
+
+function hit(px, py){
+  let best = null, bd = 14;
+  N.forEach(n=>{ const d = Math.hypot(X(n.x)-px, Y(n.y)-py); if(d < bd){ bd = d; best = n.id; } });
+  return best;
+}
+
+cv.addEventListener('mousemove', e=>{
+  const r = cv.getBoundingClientRect();
+  mx = e.clientX - r.left; my = e.clientY - r.top;
+  const id = hit(mx, my);
+  if(id !== hover){ hover = id; draw(); }
+  if(!id){ tip.style.opacity = 0; return; }
+  const n = byId[id];
+  tip.innerHTML = `<b>${n.n}</b><br><span class="k">类型</span> ${n.t==='R'?'R 转动':n.t==='P'?'P 移动':n.t==='G'?'G 地面':'F 固定'}`
+    + `<br><span class="k">自由度</span> <span class="d">${n.d}</span>`
+    + `<br><span class="k">舵机</span> ${n.s}<br><span class="k">备注</span> ${n.note}`;
+  tip.style.opacity = 1;
+  const tw = tip.offsetWidth, th = tip.offsetHeight;
+  tip.style.left = Math.min(mx + 26 + 18, cv.width - tw) + 'px';
+  tip.style.top = Math.max(my + 10 - th, 4) + 'px';
+});
+cv.addEventListener('mouseleave', ()=>{ hover = null; tip.style.opacity = 0; draw(); });
+draw();
+</script>
+</body>
+</html>

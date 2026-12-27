@@ -4,7 +4,7 @@
 > 对象：**F15** figma 早瀬ユウカ（蔚蓝档案）· 145 mm · 23 轴 · 60–90 g（中值 75 g）· 官方价 ¥408
 > 上级：`r4/market/figures.json`（v-final 2026-12-27）、`r4/devplan/roadmap.md`（Phase 1）、`r4/devplan/fixture-f15.md`（FD-FIX-F15 1.0）、`r3/requirements/`（REQ-v3.0 / INV-v1.0）、`r3/mech/docs/mech/`（MECH-R3 2.0 / FD-MECH-IF 1.0）、`r3/control/data/rig_FD-R3-FULL.json`
 > 复算：`python3 calc-skeleton.py`（全部校核数字 → `checks.csv` / `summary.json`）
-> 出图：`python3 fig-skeleton.py` + `python3 fig-drive.py`（`figs/fig1–fig16` + 两个 HTML 交互页）
+> 出图：`python3 fig-skeleton.py` + `python3 fig-drive.py` + `python3 fig-pointline.py`（`figs/` 21 张 + 两个 HTML 交互页）
 > 状态：**骨架级、可打样**。全部未实测尺寸标 `H-Sn`（§1.2），实测后回写本文件。
 
 ---
@@ -242,6 +242,14 @@ figures.json 记 **23 轴**，其中腰部写成"1 轴（胸部球关节）"。�
 > **图 12**　左肘弯：镜像，行程同为 0…135°。
 
 
+#### 3.2.2 整机点线骨架
+
+![图13 整机点线骨架](figs/fig17-skeleton.svg)
+
+> **图 13**　去掉外壳只看机构：一条竖脊（底座→立柱→背架→胸环→肩桥→头架）+ 两条手臂支链；每个 R 节点旁的弯箭头就是它的转向与行程，实心方块是对应的舵机。
+
+> **图 14（可交互，非图片）**　[打开 skeleton-hover.html](skeleton-hover.html)：鼠标移到任一节点，显示名称、自由度（含行程）与驱动舵机编号；R/P/F 三种节点与图 13 一一对应。
+
 ### 3.3 分工：外骨骼 / 腰 / 底座
 
 | 归属 | 关节 | 数量 | 理由 |
@@ -255,7 +263,7 @@ figures.json 记 **23 轴**，其中腰部写成"1 轴（胸部球关节）"。�
 
 ![图13 底座自转](figs/fig13-base-yaw.svg)
 
-> **图 13**　底座只干一件事：把整个台子（立柱、9 只舵机、夹具、手办）一起转到该朝的方向，671 g 的东西刚性随动。
+> **图 15**　底座只干一件事：把整个台子（立柱、9 只舵机、夹具、手办）一起转到该朝的方向，671 g 的东西刚性随动。
 
 ### 3.4 为什么把执行器全部挪到架子上（v0 最重要的一条）
 
@@ -315,9 +323,13 @@ SCS0009 20 g / 手办整臂 7.5 g = 2.7 倍
 
 ![图14 运动链拓扑](figs/fig14-topology.svg)
 
-> **图 14**　把 9 个舵机、各自带的肢体和末端位移画在一张树上，就能看出为什么先砍腕和 twist。
+> **图 16**　把 9 个舵机、各自带的肢体和末端位移画在一张树上，就能看出为什么先砍腕和 twist。
 
-> **图 15（可交互，非图片）**　[打开 joint-explorer.html](joint-explorer.html)：点右侧任一个关节，左边高亮驱动它的舵机、传动件与夹爪，并画出该关节的行程弧与峰值速度。需要浏览器，与本文同目录。
+> **图 17（可交互，非图片）**　[打开 joint-explorer.html](joint-explorer.html)：点右侧任一个关节，左边高亮驱动它的舵机、传动件与夹爪，并画出该关节的行程弧与峰值速度。需要浏览器，与本文同目录。
+
+![图18 运动链分层](figs/fig18-chain.svg)
+
+> **图 18**　同一台机器按"谁带动谁"重排：从桌面到手指逐层向下，橙色层有舵机（主动），灰虚层靠摩擦或重力（被动），唯一有减速的是腰部 2:1。
 
 ### 4.3 走线空间（三个分区，只有一处跨转台）
 
@@ -408,7 +420,7 @@ R-SAF-06 要求"顶部 100 mm 处 50 N 水平推力滑移 ≤5 mm"。整机 1.27
 
 ### 6.1 动作表
 
-数据在 `motions.json`，动画在 `anim.html`，分步图见图 16（`figs/fig16-storyboard.svg`）。插值方式：**段内余弦缓动**（`w = 0.5 − 0.5cos(πu)`），峰值速度 = 1.57×平均、峰值加速度 = 4.93×平均速度/段时长。
+数据在 `motions.json`，动画在 `anim.html`，分步图见图 19（`figs/fig16-storyboard.svg`）。插值方式：**段内余弦缓动**（`w = 0.5 − 0.5cos(πu)`），峰值速度 = 1.57×平均、峰值加速度 = 4.93×平均速度/段时长。
 
 | 编号 | 动作 | 时长 | 关节轨迹（关键帧，deg） |
 |---|---|---|---|
@@ -420,7 +432,7 @@ R-SAF-06 要求"顶部 100 mm 处 50 N 水平推力滑移 ≤5 mm"。整机 1.27
 
 ![图16 举枪分步](figs/fig16-storyboard.svg)
 
-> **图 16**　举枪瞄准拆成 6 格：从自然下垂到枪口朝前，每格标注该时刻的肩/肘/头角度。
+> **图 19**　举枪瞄准拆成 6 格：从自然下垂到枪口朝前，每格标注该时刻的肩/肘/头角度。
 
 ### 6.2 校核结果（`python3 calc-skeleton.py` 实算，100 Hz 差分）
 
@@ -488,6 +500,10 @@ ESP32-S3 DevKitC-1（240 MHz 双核）
 | 急停 | 继电器切 12 V 电机域，**≤50 ms** | 逻辑域不断电，能记录 |
 
 > body 支路 eFuse 的 1.15× 是**故意的紧**：9 只舵机同时堵转是 8.7 A，eFuse 3 A 会在 0.3 s 内断开——这是最后一道保护，不是正常工况。正常峰值 2.61 A 有 1.15×，实测后按 3.5 A 定档。
+
+![图20 控制与供电链路](figs/fig19-power.svg)
+
+> **图 20**　实线是电与力、虚线是信号：12 V 从适配器经急停、eFuse 进两条总线，5 V 单独喂控制器；体侧 9 节点、底座 1 节点，电压与节点数都标在线上。
 
 ### 7.4 开环 / 闭环：分三层说
 
@@ -628,11 +644,16 @@ ESP32-S3 DevKitC-1（240 MHz 双核）
 
 ## 11. 复现与文件清单
 
+![图21 三合一总览](figs/fig20-overview.svg)
+
+> **图 21**　结构、运动、控制压在一张：中间是点线骨架，左边是运动链，右边是控制与供电；打印成 A3 就是一张能贴在工位上的总览。
+
 ```bash
 cd docs/skeleton
 python3 calc-skeleton.py    # checks.csv / mass.csv / bom.csv / dof.csv / motions.json / summary.json
 python3 fig-skeleton.py     # figs/fig1 / fig14 / fig16 + anim.html（布局、拓扑、分步）
 python3 fig-drive.py        # figs/fig2–fig13 + joint-explorer.html（夹持、驱动总图、逐关节、底座）
+python3 fig-pointline.py    # figs/fig17–fig20 + skeleton-hover.html（骨架、运动链、供电、总览）
 ```
 
 | 文件 | 内容 |
@@ -642,10 +663,15 @@ python3 fig-drive.py        # figs/fig2–fig13 + joint-explorer.html（夹持�
 | `figs/fig2-clamp.svg` | 图 2 夹持放大：夹哪一段、4.8 N 怎么闭合、力走到哪 |
 | `figs/fig3-drive-map.svg` | 图 3 驱动总图：10 只舵机 → 传动 → 夹爪 → 关节 |
 | `figs/fig4–fig12-*.svg` | 图 4–12 逐关节示意（头 yaw/pitch、腰、左右肩抬放/张收、左右肘） |
-| `figs/fig13-base-yaw.svg` | 图 13 底座自转：哪些跟着转、哪些不转 |
-| `figs/fig14-topology.svg` | 图 14 运动链 T0–T9 + 24 DOF 分配 + 力矩上限 + 与 R3 的槽位关系 |
-| `figs/fig16-storyboard.svg` | 图 16 A1 举枪的 6 格分步（侧视） |
-| `joint-explorer.html` | 图 15 交互动图：点关节 → 高亮舵机/传动/夹爪 + 行程弧 |
+| `figs/fig13-base-yaw.svg` | 图 15 底座自转：哪些跟着转、哪些不转 |
+| `figs/fig14-topology.svg` | 图 16 运动链 T0–T9 + 24 DOF 分配 + 力矩上限 + 与 R3 的槽位关系 |
+| `figs/fig16-storyboard.svg` | 图 19 A1 举枪的 6 格分步（侧视） |
+| `figs/fig17-skeleton.svg` | 图 13 整机点线骨架：R/P/F 节点 + 连杆 + 行程弧 + 舵机方块 |
+| `figs/fig18-chain.svg` | 图 18 运动链分层 L0–L13：主动/被动、传动比 |
+| `figs/fig19-power.svg` | 图 20 控制与供电链路：实线电力、虚线信号、12 V/5 V 与节点数 |
+| `figs/fig20-overview.svg` | 图 21 结构 + 运动 + 控制三合一总览（1500×940） |
+| `skeleton-hover.html` | 图 14 节点悬停：名称 / 自由度 / 驱动舵机 |
+| `joint-explorer.html` | 图 17 交互动图：点关节 → 高亮舵机/传动/夹爪 + 行程弧 |
 | `anim.html` | 5 段动作的可交互动画（侧视 + 俯视联动、时间轴、角度表） |
 | `checks.csv` | 19 项校核（C1–C19） |
 | `dof.csv` | 24 个手办 DOF + 底座，含传动方式与安装位置 |
@@ -653,6 +679,6 @@ python3 fig-drive.py        # figs/fig2–fig13 + joint-explorer.html（夹持�
 | `mass.csv` | 结构件逐项质量 |
 | `motions.json` | 5 段动作的关键帧与逐关节峰值速度/加速度 |
 | `summary.json` | 全部数字的机读版（绘图脚本的唯一输入） |
-| `calc-skeleton.py` / `fig-skeleton.py` / `fig-drive.py` | 单源计算与出图 |
+| `calc-skeleton.py` / `fig-skeleton.py` / `fig-drive.py` / `fig-pointline.py` | 单源计算与出图 |
 
 **下一步（不属于 v0）**：H-S2 实测 → 回写力矩上限 → P2/P3 打样 → 若 R-SK-1 触发则肘改软轴 → v1 再议腕驱动与 FD-M1S。
