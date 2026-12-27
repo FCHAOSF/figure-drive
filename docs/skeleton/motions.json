@@ -1,0 +1,777 @@
+{
+ "A1": {
+  "name": "举枪瞄准",
+  "dur": 4.5,
+  "tracks": [
+   [
+    0.0,
+    {
+     "head_yaw": 0,
+     "head_pitch": 0,
+     "waist_yaw": 0,
+     "base_yaw": 0,
+     "sh_L_pitch": 0,
+     "sh_L_roll": 8,
+     "elbow_L": 8,
+     "sh_R_pitch": 0,
+     "sh_R_roll": 8,
+     "elbow_R": 8
+    }
+   ],
+   [
+    0.55,
+    {
+     "head_yaw": 6,
+     "head_pitch": 4,
+     "waist_yaw": 0,
+     "base_yaw": 0,
+     "sh_L_pitch": 0,
+     "sh_L_roll": 8,
+     "elbow_L": 8,
+     "sh_R_pitch": 0,
+     "sh_R_roll": 8,
+     "elbow_R": 8
+    }
+   ],
+   [
+    1.55,
+    {
+     "head_yaw": 10,
+     "head_pitch": 5,
+     "waist_yaw": 8,
+     "base_yaw": 0,
+     "sh_L_pitch": 36,
+     "sh_L_roll": 18,
+     "elbow_L": 45,
+     "sh_R_pitch": 58,
+     "sh_R_roll": 16,
+     "elbow_R": 62
+    }
+   ],
+   [
+    2.05,
+    {
+     "head_yaw": 10,
+     "head_pitch": 5,
+     "waist_yaw": 9,
+     "base_yaw": 0,
+     "sh_L_pitch": 50,
+     "sh_L_roll": 20,
+     "elbow_L": 76,
+     "sh_R_pitch": 58,
+     "sh_R_roll": 16,
+     "elbow_R": 62
+    }
+   ],
+   [
+    2.85,
+    {
+     "head_yaw": 11,
+     "head_pitch": 6,
+     "waist_yaw": 9,
+     "base_yaw": 0,
+     "sh_L_pitch": 51,
+     "sh_L_roll": 20,
+     "elbow_L": 77,
+     "sh_R_pitch": 59,
+     "sh_R_roll": 16,
+     "elbow_R": 63
+    }
+   ],
+   [
+    4.5,
+    {
+     "head_yaw": 0,
+     "head_pitch": 0,
+     "waist_yaw": 0,
+     "base_yaw": 0,
+     "sh_L_pitch": 0,
+     "sh_L_roll": 8,
+     "elbow_L": 8,
+     "sh_R_pitch": 0,
+     "sh_R_roll": 8,
+     "elbow_R": 8
+    }
+   ]
+  ],
+  "stats": {
+   "head_yaw": {
+    "vmax": 17.133630476217785,
+    "amax": 97.69417511163225,
+    "lo": 0,
+    "hi": 11.0
+   },
+   "head_pitch": {
+    "vmax": 11.422420317478531,
+    "amax": 65.1294500744215,
+    "lo": 0,
+    "hi": 6.0
+   },
+   "waist_yaw": {
+    "vmax": 12.564303631251361,
+    "amax": 39.45569212766564,
+    "lo": 0,
+    "hi": 9.0
+   },
+   "base_yaw": {
+    "vmax": 0.0,
+    "amax": 0.0,
+    "lo": 0,
+    "hi": 0
+   },
+   "sh_L_pitch": {
+    "vmax": 56.53936634063115,
+    "amax": 275.71288794462134,
+    "lo": 0,
+    "hi": 51.0
+   },
+   "sh_L_roll": {
+    "vmax": 15.705379539064168,
+    "amax": 49.319615159593155,
+    "lo": 8,
+    "hi": 20.0
+   },
+   "elbow_L": {
+    "vmax": 97.3253052704365,
+    "amax": 610.507109020233,
+    "lo": 8,
+    "hi": 77.0
+   },
+   "sh_R_pitch": {
+    "vmax": 91.09120132657225,
+    "amax": 286.05376792562254,
+    "lo": 0,
+    "hi": 59.0
+   },
+   "sh_R_roll": {
+    "vmax": 12.564303631251406,
+    "amax": 39.455692127674524,
+    "lo": 8,
+    "hi": 16.0
+   },
+   "elbow_R": {
+    "vmax": 84.80904951094672,
+    "amax": 266.3259218618208,
+    "lo": 8,
+    "hi": 63.0
+   }
+  }
+ },
+ "A2": {
+  "name": "转身展示",
+  "dur": 3.6,
+  "tracks": [
+   [
+    0.0,
+    {
+     "head_yaw": 0,
+     "head_pitch": 0,
+     "waist_yaw": 0,
+     "base_yaw": 0,
+     "sh_L_pitch": 0,
+     "sh_L_roll": 8,
+     "elbow_L": 8,
+     "sh_R_pitch": 0,
+     "sh_R_roll": 8,
+     "elbow_R": 8
+    }
+   ],
+   [
+    0.5,
+    {
+     "head_yaw": 12,
+     "head_pitch": 2,
+     "waist_yaw": 0,
+     "base_yaw": 0,
+     "sh_L_pitch": 0,
+     "sh_L_roll": 8,
+     "elbow_L": 8,
+     "sh_R_pitch": 0,
+     "sh_R_roll": 8,
+     "elbow_R": 8
+    }
+   ],
+   [
+    2.6,
+    {
+     "head_yaw": 18,
+     "head_pitch": 2,
+     "waist_yaw": 20,
+     "base_yaw": 100,
+     "sh_L_pitch": 4,
+     "sh_L_roll": 8,
+     "elbow_L": 8,
+     "sh_R_pitch": 6,
+     "sh_R_roll": 8,
+     "elbow_R": 8
+    }
+   ],
+   [
+    3.6,
+    {
+     "head_yaw": 18,
+     "head_pitch": 2,
+     "waist_yaw": 20,
+     "base_yaw": 100,
+     "sh_L_pitch": 4,
+     "sh_L_roll": 8,
+     "elbow_L": 8,
+     "sh_R_pitch": 6,
+     "sh_R_roll": 8,
+     "elbow_R": 8
+    }
+   ]
+  ],
+  "stats": {
+   "head_yaw": {
+    "vmax": 37.67431171758817,
+    "amax": 236.3253325239145,
+    "lo": 0,
+    "hi": 18.0
+   },
+   "head_pitch": {
+    "vmax": 6.279051952931358,
+    "amax": 39.38755542065353,
+    "lo": 0,
+    "hi": 2.0
+   },
+   "waist_yaw": {
+    "vmax": 14.959407015263615,
+    "amax": 22.377133704409857,
+    "lo": 0,
+    "hi": 20.0
+   },
+   "base_yaw": {
+    "vmax": 74.79703507631754,
+    "amax": 111.88566852177173,
+    "lo": 0,
+    "hi": 100.0
+   },
+   "sh_L_pitch": {
+    "vmax": 2.9918814030527097,
+    "amax": 4.47542674087309,
+    "lo": 0,
+    "hi": 4.0
+   },
+   "sh_L_roll": {
+    "vmax": 0.0,
+    "amax": 0.0,
+    "lo": 8,
+    "hi": 8
+   },
+   "elbow_L": {
+    "vmax": 0.0,
+    "amax": 0.0,
+    "lo": 8,
+    "hi": 8
+   },
+   "sh_R_pitch": {
+    "vmax": 4.487822104579076,
+    "amax": 6.713140111306304,
+    "lo": 0,
+    "hi": 6.0
+   },
+   "sh_R_roll": {
+    "vmax": 0.0,
+    "amax": 0.0,
+    "lo": 8,
+    "hi": 8
+   },
+   "elbow_R": {
+    "vmax": 0.0,
+    "amax": 0.0,
+    "lo": 8,
+    "hi": 8
+   }
+  }
+ },
+ "A3": {
+  "name": "点头应答",
+  "dur": 2.2,
+  "tracks": [
+   [
+    0.0,
+    {
+     "head_yaw": 0,
+     "head_pitch": 0,
+     "waist_yaw": 0,
+     "base_yaw": 0,
+     "sh_L_pitch": 0,
+     "sh_L_roll": 8,
+     "elbow_L": 8,
+     "sh_R_pitch": 0,
+     "sh_R_roll": 8,
+     "elbow_R": 8
+    }
+   ],
+   [
+    0.55,
+    {
+     "head_yaw": 4,
+     "head_pitch": 18,
+     "waist_yaw": 0,
+     "base_yaw": 0,
+     "sh_L_pitch": 0,
+     "sh_L_roll": 8,
+     "elbow_L": 8,
+     "sh_R_pitch": 0,
+     "sh_R_roll": 8,
+     "elbow_R": 8
+    }
+   ],
+   [
+    0.92,
+    {
+     "head_yaw": 4,
+     "head_pitch": 2,
+     "waist_yaw": 0,
+     "base_yaw": 0,
+     "sh_L_pitch": 0,
+     "sh_L_roll": 8,
+     "elbow_L": 8,
+     "sh_R_pitch": 0,
+     "sh_R_roll": 8,
+     "elbow_R": 8
+    }
+   ],
+   [
+    1.3,
+    {
+     "head_yaw": 2,
+     "head_pitch": 15,
+     "waist_yaw": 0,
+     "base_yaw": 0,
+     "sh_L_pitch": 0,
+     "sh_L_roll": 8,
+     "elbow_L": 8,
+     "sh_R_pitch": 0,
+     "sh_R_roll": 8,
+     "elbow_R": 8
+    }
+   ],
+   [
+    1.62,
+    {
+     "head_yaw": 2,
+     "head_pitch": 2,
+     "waist_yaw": 0,
+     "base_yaw": 0,
+     "sh_L_pitch": 0,
+     "sh_L_roll": 8,
+     "elbow_L": 8,
+     "sh_R_pitch": 0,
+     "sh_R_roll": 8,
+     "elbow_R": 8
+    }
+   ],
+   [
+    2.2,
+    {
+     "head_yaw": 0,
+     "head_pitch": 2,
+     "waist_yaw": 0,
+     "base_yaw": 0,
+     "sh_L_pitch": 0,
+     "sh_L_roll": 8,
+     "elbow_L": 8,
+     "sh_R_pitch": 0,
+     "sh_R_roll": 8,
+     "elbow_R": 8
+    }
+   ]
+  ],
+  "stats": {
+   "head_yaw": {
+    "vmax": 11.422420317478531,
+    "amax": 68.0768261061715,
+    "lo": 0,
+    "hi": 4.0
+   },
+   "head_pitch": {
+    "vmax": 67.90592511383745,
+    "amax": 622.9712411755983,
+    "lo": 0,
+    "hi": 18.0
+   },
+   "waist_yaw": {
+    "vmax": 0.0,
+    "amax": 0.0,
+    "lo": 0,
+    "hi": 0
+   },
+   "base_yaw": {
+    "vmax": 0.0,
+    "amax": 0.0,
+    "lo": 0,
+    "hi": 0
+   },
+   "sh_L_pitch": {
+    "vmax": 0.0,
+    "amax": 0.0,
+    "lo": 0,
+    "hi": 0
+   },
+   "sh_L_roll": {
+    "vmax": 0.0,
+    "amax": 0.0,
+    "lo": 8,
+    "hi": 8
+   },
+   "elbow_L": {
+    "vmax": 0.0,
+    "amax": 0.0,
+    "lo": 8,
+    "hi": 8
+   },
+   "sh_R_pitch": {
+    "vmax": 0.0,
+    "amax": 0.0,
+    "lo": 0,
+    "hi": 0
+   },
+   "sh_R_roll": {
+    "vmax": 0.0,
+    "amax": 0.0,
+    "lo": 8,
+    "hi": 8
+   },
+   "elbow_R": {
+    "vmax": 0.0,
+    "amax": 0.0,
+    "lo": 8,
+    "hi": 8
+   }
+  }
+ },
+ "A4": {
+  "name": "抬手挥别",
+  "dur": 3.6,
+  "tracks": [
+   [
+    0.0,
+    {
+     "head_yaw": 0,
+     "head_pitch": 0,
+     "waist_yaw": 0,
+     "base_yaw": 0,
+     "sh_L_pitch": 0,
+     "sh_L_roll": 8,
+     "elbow_L": 8,
+     "sh_R_pitch": 0,
+     "sh_R_roll": 8,
+     "elbow_R": 8
+    }
+   ],
+   [
+    1.15,
+    {
+     "head_yaw": -8,
+     "head_pitch": -4,
+     "waist_yaw": 0,
+     "base_yaw": 0,
+     "sh_L_pitch": 0,
+     "sh_L_roll": 8,
+     "elbow_L": 8,
+     "sh_R_pitch": 96,
+     "sh_R_roll": 26,
+     "elbow_R": 72
+    }
+   ],
+   [
+    1.45,
+    {
+     "head_yaw": -8,
+     "head_pitch": -4,
+     "waist_yaw": 0,
+     "base_yaw": 0,
+     "sh_L_pitch": 0,
+     "sh_L_roll": 8,
+     "elbow_L": 8,
+     "sh_R_pitch": 98,
+     "sh_R_roll": 27,
+     "elbow_R": 78
+    }
+   ],
+   [
+    1.75,
+    {
+     "head_yaw": -8,
+     "head_pitch": -4,
+     "waist_yaw": 0,
+     "base_yaw": 0,
+     "sh_L_pitch": 0,
+     "sh_L_roll": 8,
+     "elbow_L": 8,
+     "sh_R_pitch": 96,
+     "sh_R_roll": 26,
+     "elbow_R": 66
+    }
+   ],
+   [
+    2.05,
+    {
+     "head_yaw": -8,
+     "head_pitch": -4,
+     "waist_yaw": 0,
+     "base_yaw": 0,
+     "sh_L_pitch": 0,
+     "sh_L_roll": 8,
+     "elbow_L": 8,
+     "sh_R_pitch": 98,
+     "sh_R_roll": 27,
+     "elbow_R": 78
+    }
+   ],
+   [
+    2.35,
+    {
+     "head_yaw": -8,
+     "head_pitch": -4,
+     "waist_yaw": 0,
+     "base_yaw": 0,
+     "sh_L_pitch": 0,
+     "sh_L_roll": 8,
+     "elbow_L": 8,
+     "sh_R_pitch": 96,
+     "sh_R_roll": 26,
+     "elbow_R": 66
+    }
+   ],
+   [
+    2.65,
+    {
+     "head_yaw": -8,
+     "head_pitch": -4,
+     "waist_yaw": 0,
+     "base_yaw": 0,
+     "sh_L_pitch": 0,
+     "sh_L_roll": 8,
+     "elbow_L": 8,
+     "sh_R_pitch": 98,
+     "sh_R_roll": 27,
+     "elbow_R": 78
+    }
+   ],
+   [
+    3.6,
+    {
+     "head_yaw": 0,
+     "head_pitch": 0,
+     "waist_yaw": 0,
+     "base_yaw": 0,
+     "sh_L_pitch": 0,
+     "sh_L_roll": 8,
+     "elbow_L": 8,
+     "sh_R_pitch": 0,
+     "sh_R_roll": 8,
+     "elbow_R": 8
+    }
+   ]
+  ],
+  "stats": {
+   "head_yaw": {
+    "vmax": 13.227155813086444,
+    "amax": 43.71549852308476,
+    "lo": -8.0,
+    "hi": 0
+   },
+   "head_pitch": {
+    "vmax": 6.613577906543222,
+    "amax": 21.85774926154238,
+    "lo": -4.0,
+    "hi": 0
+   },
+   "waist_yaw": {
+    "vmax": 0.0,
+    "amax": 0.0,
+    "lo": 0,
+    "hi": 0
+   },
+   "base_yaw": {
+    "vmax": 0.0,
+    "amax": 0.0,
+    "lo": 0,
+    "hi": 0
+   },
+   "sh_L_pitch": {
+    "vmax": 0.0,
+    "amax": 0.0,
+    "lo": 0,
+    "hi": 0
+   },
+   "sh_L_roll": {
+    "vmax": 0.0,
+    "amax": 0.0,
+    "lo": 8,
+    "hi": 8
+   },
+   "elbow_L": {
+    "vmax": 0.0,
+    "amax": 0.0,
+    "lo": 8,
+    "hi": 8
+   },
+   "sh_R_pitch": {
+    "vmax": 162.03265871030865,
+    "amax": 535.5148569077528,
+    "lo": 0,
+    "hi": 98.0
+   },
+   "sh_R_roll": {
+    "vmax": 31.414495056080227,
+    "amax": 103.82430899234407,
+    "lo": 8,
+    "hi": 27.0
+   },
+   "elbow_R": {
+    "vmax": 115.73761336450659,
+    "amax": 657.3725558072852,
+    "lo": 8,
+    "hi": 78.0
+   }
+  }
+ },
+ "A5": {
+  "name": "小幅摆动",
+  "dur": 4.0,
+  "tracks": [
+   [
+    0.0,
+    {
+     "head_yaw": 0,
+     "head_pitch": 0,
+     "waist_yaw": 0,
+     "base_yaw": 0,
+     "sh_L_pitch": 0,
+     "sh_L_roll": 8,
+     "elbow_L": 8,
+     "sh_R_pitch": 0,
+     "sh_R_roll": 8,
+     "elbow_R": 8
+    }
+   ],
+   [
+    0.55,
+    {
+     "head_yaw": -5,
+     "head_pitch": 2,
+     "waist_yaw": 6,
+     "base_yaw": -8,
+     "sh_L_pitch": 4,
+     "sh_L_roll": 8,
+     "elbow_L": 8,
+     "sh_R_pitch": 4,
+     "sh_R_roll": 8,
+     "elbow_R": 8
+    }
+   ],
+   [
+    1.6,
+    {
+     "head_yaw": 5,
+     "head_pitch": -2,
+     "waist_yaw": -6,
+     "base_yaw": 8,
+     "sh_L_pitch": 4,
+     "sh_L_roll": 8,
+     "elbow_L": 8,
+     "sh_R_pitch": 4,
+     "sh_R_roll": 8,
+     "elbow_R": 8
+    }
+   ],
+   [
+    2.7,
+    {
+     "head_yaw": -4,
+     "head_pitch": 1,
+     "waist_yaw": 5,
+     "base_yaw": -6,
+     "sh_L_pitch": 4,
+     "sh_L_roll": 8,
+     "elbow_L": 8,
+     "sh_R_pitch": 4,
+     "sh_R_roll": 8,
+     "elbow_R": 8
+    }
+   ],
+   [
+    4.0,
+    {
+     "head_yaw": 0,
+     "head_pitch": 0,
+     "waist_yaw": 0,
+     "base_yaw": 0,
+     "sh_L_pitch": 0,
+     "sh_L_roll": 8,
+     "elbow_L": 8,
+     "sh_R_pitch": 0,
+     "sh_R_roll": 8,
+     "elbow_R": 8
+    }
+   ]
+  ],
+  "stats": {
+   "head_yaw": {
+    "vmax": 14.959407015263526,
+    "amax": 81.41181259302854,
+    "lo": -5.0,
+    "hi": 5.0
+   },
+   "head_pitch": {
+    "vmax": 5.983762806105419,
+    "amax": 32.56472503721075,
+    "lo": -2.0,
+    "hi": 2.0
+   },
+   "waist_yaw": {
+    "vmax": 17.951288418316302,
+    "amax": 97.69417511163225,
+    "lo": -6.0,
+    "hi": 6.0
+   },
+   "base_yaw": {
+    "vmax": 23.935051224421677,
+    "amax": 130.258900148843,
+    "lo": -8.0,
+    "hi": 8.0
+   },
+   "sh_L_pitch": {
+    "vmax": 11.422420317478531,
+    "amax": 65.1294500744215,
+    "lo": 0,
+    "hi": 4.0
+   },
+   "sh_L_roll": {
+    "vmax": 0.0,
+    "amax": 0.0,
+    "lo": 8,
+    "hi": 8
+   },
+   "elbow_L": {
+    "vmax": 0.0,
+    "amax": 0.0,
+    "lo": 8,
+    "hi": 8
+   },
+   "sh_R_pitch": {
+    "vmax": 11.422420317478531,
+    "amax": 65.1294500744215,
+    "lo": 0,
+    "hi": 4.0
+   },
+   "sh_R_roll": {
+    "vmax": 0.0,
+    "amax": 0.0,
+    "lo": 8,
+    "hi": 8
+   },
+   "elbow_R": {
+    "vmax": 0.0,
+    "amax": 0.0,
+    "lo": 8,
+    "hi": 8
+   }
+  }
+ }
+}
