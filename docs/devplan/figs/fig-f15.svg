@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1180" viewBox="0 0 1480 1180"
+     font-family="Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif">
+  <defs>
+    <style>
+      .fr { fill:#eef1f4; stroke:#2b2b2b; stroke-width:1.2; }
+      .pt { fill:#c9d4dd; stroke:#2b2b2b; stroke-width:1.2; }
+      .sil{ fill:#dfe4e9; stroke:#2b2b2b; stroke-width:1.2; }
+      .hid{ fill:none; stroke:#7a8794; stroke-width:1.1; stroke-dasharray:6 4; }
+      .ax { fill:none; stroke:#c0392b; stroke-width:1.0; stroke-dasharray:14 4 3 4; }
+      .dm { fill:none; stroke:#1f6feb; stroke-width:1.0; }
+      .dm2{ fill:none; stroke:#1f6feb; stroke-width:1.0; stroke-dasharray:3 3; }
+      .ts { font-size:11px; fill:#4a4a4a; }
+      .td { font-size:11.5px; fill:#1f6feb; }
+      .h  { font-size:15px; fill:#111; font-weight:700; }
+      .ttl{ font-size:19px; fill:#111; font-weight:700; }
+      .nt { font-size:11px; fill:#2b2b2b; }
+      .lead{ fill:none; stroke:#8a8a8a; stroke-width:0.9; }
+      .hatch{ fill:none; stroke:#2b2b2b; stroke-width:0.7; }
+    </style>
+  </defs>
+
+  <rect x="14" y="14" width="1452" height="1152" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text class="ttl" x="34" y="46">FD-M2F-01 首款夹具 · figma 早濑优香（145 mm）</text>
+  <text class="ts"  x="34" y="66">单位 mm · 比例 A/B 1:2.8、C 1:10、D 1:4 · 未注公差 ±0.2 · 2026-12-27 · FD-FIX-F15 1.0</text>
+  <line x1="14" y1="80" x2="1466" y2="80" stroke="#111" stroke-width="1.2"/>
+
+  <!-- ==================== A 正视图 ==================== -->
+  <text class="h" x="60" y="106">A — 正视图</text>
+  <line x1="60" y1="580" x2="470" y2="580" stroke="#111" stroke-width="1.6"/>
+  <g stroke="#aaa" stroke-width="0.8">
+    <line x1="66" y1="580" x2="58" y2="592"/><line x1="96" y1="580" x2="88" y2="592"/>
+    <line x1="126" y1="580" x2="118" y2="592"/><line x1="156" y1="580" x2="148" y2="592"/>
+    <line x1="186" y1="580" x2="178" y2="592"/><line x1="216" y1="580" x2="208" y2="592"/>
+    <line x1="246" y1="580" x2="238" y2="592"/><line x1="276" y1="580" x2="268" y2="592"/>
+    <line x1="306" y1="580" x2="298" y2="592"/><line x1="336" y1="580" x2="328" y2="592"/>
+    <line x1="366" y1="580" x2="358" y2="592"/><line x1="396" y1="580" x2="388" y2="592"/>
+    <line x1="426" y1="580" x2="418" y2="592"/><line x1="456" y1="580" x2="448" y2="592"/>
+  </g>
+
+  <!-- 接口板（虚线：被手办遮挡） -->
+  <rect class="hid" x="205.6" y="263.9" width="128.8" height="128.8"/>
+  <line class="hid" x1="205.6" y1="263.9" x2="334.4" y2="392.7"/>
+  <line class="hid" x1="334.4" y1="263.9" x2="205.6" y2="392.7"/>
+  <!-- 腰托（虚线） -->
+  <path class="hid" d="M244.8,406.4 A25.2,10 0 0 0 295.2,406.4"/>
+
+  <!-- 手办 -->
+  <ellipse class="sil" cx="270" cy="199.2" rx="22.4" ry="25.2"/>
+  <path class="sil" d="M228,244 L312,244 L295.2,406.4 L244.8,406.4 Z"/>
+  <path class="sil" d="M244.8,406.4 L295.2,406.4 L318,440 L222,440 Z"/>
+  <line x1="254" y1="440" x2="254" y2="580" stroke="#2b2b2b" stroke-width="10" stroke-linecap="round"/>
+  <line x1="286" y1="440" x2="286" y2="580" stroke="#2b2b2b" stroke-width="10" stroke-linecap="round"/>
+  <path d="M230,248 L222,316 L236,372" fill="none" stroke="#2b2b2b" stroke-width="8"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M310,248 L318,316 L304,372" fill="none" stroke="#2b2b2b" stroke-width="8"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="270" y1="224" x2="270" y2="244" stroke="#2b2b2b" stroke-width="7"/>
+
+  <circle cx="270" cy="328.3" r="3.4" fill="none" stroke="#c0392b" stroke-width="1.2"/>
+  <line class="ax" x1="160" y1="328.3" x2="400" y2="328.3"/>
+
+  <!-- 尺寸 -->
+  <line class="dm" x1="112" y1="174" x2="112" y2="580"/>
+  <line class="dm" x1="104" y1="174" x2="120" y2="174"/>
+  <line class="dm" x1="104" y1="580" x2="120" y2="580"/>
+  <text class="td" x="104" y="374" text-anchor="end">145</text>
+  <text class="ts" x="104" y="390" text-anchor="end">全高</text>
+
+  <line class="dm" x1="150" y1="328.3" x2="150" y2="580"/>
+  <line class="dm" x1="142" y1="328.3" x2="158" y2="328.3"/>
+  <line class="dm" x1="142" y1="580" x2="158" y2="580"/>
+  <text class="td" x="164" y="452">89.9</text>
+  <text class="ts" x="164" y="467">孔心高 H-4</text>
+
+  <line class="dm" x1="205.6" y1="252" x2="334.4" y2="252"/>
+  <line class="dm" x1="205.6" y1="245" x2="205.6" y2="259"/>
+  <line class="dm" x1="334.4" y1="245" x2="334.4" y2="259"/>
+  <text class="td" x="338" y="250">46</text>
+
+  <path class="lead" d="M318,404 L372,392"/>
+  <text class="ts" x="374" y="390">C 腰托 V 鞍</text>
+  <text class="ts" x="374" y="404">z=62，限制滚转</text>
+  <path class="lead" d="M338,296 L386,282"/>
+  <text class="ts" x="388" y="280">B 接口板 46×46×3</text>
+  <text class="ts" x="388" y="294">（虚线=被遮挡）</text>
+
+  <text class="ts" x="60" y="616">手办髋部被裙装遮挡，全案不接触髋部；肩、肘、腕不加约束（由 v3 的 P1 模块接管）</text>
+
+  <!-- ==================== B 侧视图 ==================== -->
+  <text class="h" x="500" y="106">B — 侧视图（手办朝 +y）</text>
+  <line x1="500" y1="580" x2="930" y2="580" stroke="#111" stroke-width="1.6"/>
+  <g stroke="#aaa" stroke-width="0.8">
+    <line x1="506" y1="580" x2="498" y2="592"/><line x1="536" y1="580" x2="528" y2="592"/>
+    <line x1="566" y1="580" x2="558" y2="592"/><line x1="596" y1="580" x2="588" y2="592"/>
+    <line x1="626" y1="580" x2="618" y2="592"/><line x1="656" y1="580" x2="648" y2="592"/>
+    <line x1="686" y1="580" x2="678" y2="592"/><line x1="716" y1="580" x2="708" y2="592"/>
+    <line x1="746" y1="580" x2="738" y2="592"/><line x1="776" y1="580" x2="768" y2="592"/>
+    <line x1="806" y1="580" x2="798" y2="592"/><line x1="836" y1="580" x2="828" y2="592"/>
+    <line x1="866" y1="580" x2="858" y2="592"/><line x1="896" y1="580" x2="888" y2="592"/>
+  </g>
+
+  <!-- 手办侧轮廓：背面为竖直平面 x=800 -->
+  <ellipse class="sil" cx="820" cy="201" rx="22" ry="24"/>
+  <line x1="818" y1="225" x2="818" y2="244" stroke="#2b2b2b" stroke-width="6"/>
+  <path class="sil" d="M800,244 L852,244 L840,406.4 L800,406.4 Z"/>
+  <path class="sil" d="M800,406.4 L840,406.4 L876,440 L792,440 Z"/>
+  <line x1="824" y1="440" x2="824" y2="580" stroke="#2b2b2b" stroke-width="10" stroke-linecap="round"/>
+  <line x1="850" y1="440" x2="850" y2="580" stroke="#2b2b2b" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- 接口板 3.0 / 贴合垫 1.0 / 插头 -->
+  <rect class="pt" x="791.6" y="263.9" width="8.4" height="128.8"/>
+  <rect x="797.2" y="303.1" width="2.8" height="50.4" fill="#a8e6cf" stroke="#2b2b2b" stroke-width="1"/>
+  <rect x="800" y="325.7" width="14" height="5.2" fill="#f6c86a" stroke="#2b2b2b" stroke-width="1"/>
+  <rect x="784" y="322.9" width="16" height="10.8" fill="#f6c86a" stroke="#2b2b2b" stroke-width="1"/>
+  <!-- 腰托：半环绕至腰侧，侧视被手办遮挡（虚线） -->
+  <path class="hid" d="M791.6,402 L806,402"/>
+  <path class="hid" d="M800,398 A9,9 0 0 1 800,410"/>
+
+  <line class="ax" x1="740" y1="328.3" x2="900" y2="328.3"/>
+
+  <!-- 尺寸 -->
+  <line class="dm" x1="800" y1="300" x2="814" y2="300"/>
+  <line class="dm" x1="800" y1="293" x2="800" y2="307"/>
+  <line class="dm" x1="814" y1="293" x2="814" y2="307"/>
+  <text class="td" x="818" y="298">5.0</text>
+
+  <line class="dm" x1="791.6" y1="252" x2="800" y2="252"/>
+  <line class="dm" x1="791.6" y1="245" x2="791.6" y2="259"/>
+  <line class="dm" x1="800" y1="245" x2="800" y2="259"/>
+  <text class="td" x="788" y="249" text-anchor="end">3.0</text>
+
+  <line class="dm" x1="748" y1="328.3" x2="748" y2="580"/>
+  <line class="dm" x1="740" y1="328.3" x2="756" y2="328.3"/>
+  <line class="dm" x1="740" y1="580" x2="756" y2="580"/>
+  <text class="td" x="744" y="452" text-anchor="end">89.9</text>
+
+  <!-- 引线标注 -->
+  <path class="lead" d="M784,322 L742,300"/>
+  <text class="ts" x="740" y="296" text-anchor="end">A 插头总成</text>
+  <text class="ts" x="740" y="310" text-anchor="end">（凸轮锁）</text>
+  <path class="lead" d="M792,384 L760,392"/>
+  <text class="ts" x="758" y="396" text-anchor="end">B 接口板</text>
+  <path class="lead" d="M797.4,320 L866,302"/>
+  <text class="td" x="868" y="300">贴合垫 1.0</text>
+  <text class="ts" x="868" y="314">Ø18/Ø8·A50</text>
+  <path class="lead" d="M806,402 L868,390"/>
+  <text class="ts" x="870" y="394">C 腰托</text>
+
+  <text class="ts" x="500" y="616">保持力 8–15 N 由硅胶套压胀提供；释放后 ≤2 N —— 单手可脱，不靠「拽」背板</text>
+
+  <!-- ==================== 右上：假设与校核 ==================== -->
+  <rect x="956" y="120" width="494" height="494" fill="#fbfbf6" stroke="#bcbcbc" stroke-width="1"/>
+  <text class="h" x="974" y="146">待实测假设（实测后回写）</text>
+  <text class="nt" x="974" y="170">H-1  孔径 Ø3.00±0.05 · 3 样本 × 3 次 · 针规 0.01 步进</text>
+  <text class="nt" x="974" y="192">H-2  孔深 5.0（有效接触 4.6）· 每少 1 mm 保持力 −22%</text>
+  <text class="nt" x="974" y="214">H-3  CoM 距背板 18 mm、高 0.55H · 定倾覆矩 26.5 N·mm</text>
+  <text class="nt" x="974" y="236">H-4  背孔中心高 0.62H = 89.9 · 定立柱档位 H2</text>
+  <text class="nt" x="974" y="258">H-5  孔周壁厚 1.2 · 抗撕 226 N / 折减 75.4 N</text>
+
+  <line x1="974" y1="276" x2="1432" y2="276" stroke="#bcbcbc"/>
+  <text class="h" x="974" y="300">校核一览（calc-fixture.py）</text>
+  <text class="nt" x="974" y="324">贴合面峰值压力 0.104 MPa / 限 1       9.6×</text>
+  <text class="nt" x="974" y="346">插头根部弯曲 6.64 MPa / 限 45           6.8×</text>
+  <text class="nt" x="974" y="368">孔壁局部承压 0.68 MPa / 限 3            4.4×</text>
+  <text class="nt" x="974" y="390">背板抗撕 15 N / 75.4 N（折减）          5.0×</text>
+  <text class="nt" x="974" y="412">腰托抗滚转 10 / 56 N·mm                 5.6×</text>
+  <text class="nt" x="974" y="434">FD-M1 法兰 1.78 / 24.5 N               13.8×</text>
+  <text class="nt" x="974" y="456">二次保险绳 1.78 / 90 N                  50.6×</text>
+  <text class="nt" x="974" y="478">8 h 头部漂移 0.11 / 限 0.3 mm           2.7×</text>
+
+  <line x1="974" y1="496" x2="1432" y2="496" stroke="#bcbcbc"/>
+  <text class="h" x="974" y="520">关键工艺</text>
+  <text class="nt" x="974" y="544">保持力不可仅按模型定型：凸轮 3 刻度 × 芯 3 档，</text>
+  <text class="nt" x="974" y="566">出厂逐件实测（5 mm/min，5 次取中位），落 8–15 N</text>
+  <text class="nt" x="974" y="588">记合格并刻线；超 15 N 降档，不足 8 N 升档。</text>
+
+  <!-- ==================== C 插头剖面 ==================== -->
+  <text class="h" x="60" y="672">C — 插头剖面（过轴线，1:10）</text>
+  <line x1="60" y1="686" x2="900" y2="686" stroke="#ddd" stroke-width="1"/>
+
+  <!-- 手办背板（孔周凸台） -->
+  <rect x="370" y="740" width="60" height="240" fill="#dfe4e9" stroke="#2b2b2b" stroke-width="1.2"/>
+  <g class="hatch">
+    <line x1="370" y1="740" x2="430" y2="766"/><line x1="370" y1="772" x2="430" y2="798"/>
+    <line x1="370" y1="804" x2="430" y2="830"/><line x1="370" y1="836" x2="430" y2="862"/>
+    <line x1="370" y1="896" x2="430" y2="922"/><line x1="370" y1="928" x2="430" y2="954"/>
+  </g>
+  <text class="ts" x="436" y="712">手办背板（孔周局部加厚；薄壳按 1.2 折减，H-5）</text>
+
+  <!-- 背孔 Ø3.00 深 5.0 -->
+  <rect x="370" y="865" width="50" height="30" fill="#fff" stroke="#2b2b2b" stroke-width="1.2"/>
+
+  <!-- 贴合垫 1.0 / 接口板 3.0 -->
+  <rect x="360" y="740" width="10" height="240" fill="#a8e6cf" stroke="#2b2b2b" stroke-width="1.2"/>
+  <rect x="330" y="740" width="30" height="240" fill="#c9d4dd" stroke="#2b2b2b" stroke-width="1.2"/>
+
+  <!-- 硅胶套（孔内，Ø3.00 外 / Ø2.55 内） -->
+  <rect x="370" y="865" width="46" height="30" fill="#a8e6cf" stroke="#2b2b2b" stroke-width="1.2"/>
+  <!-- 插头芯 -->
+  <rect x="268" y="867.25" width="148" height="25.5" fill="#f6c86a" stroke="#2b2b2b" stroke-width="1.2"/>
+  <line x1="330" y1="880" x2="416" y2="880" stroke="#2b2b2b" stroke-width="1.4" stroke-dasharray="9 3"/>
+  <line x1="268" y1="880" x2="330" y2="880" stroke="#2b2b2b" stroke-width="0.8" stroke-dasharray="2 3"/>
+
+  <!-- 芯座 + 膨胀锥 -->
+  <rect x="232" y="838" width="36" height="84" fill="#c9d4dd" stroke="#2b2b2b" stroke-width="1.2"/>
+  <path d="M244,872 L268,867.25 L268,892.75 L244,888 Z" fill="#f6c86a" stroke="#2b2b2b" stroke-width="1.2"/>
+  <path d="M244,872 L268,867.25" stroke="#c0392b" stroke-width="0.9"/>
+  <path d="M244,888 L268,892.75" stroke="#c0392b" stroke-width="0.9"/>
+
+  <line class="ax" x1="196" y1="880" x2="470" y2="880"/>
+
+  <!-- 标注：左 -->
+  <path class="lead" d="M240,860 L206,846"/>
+  <text class="ts" x="204" y="842" text-anchor="end">膨胀锥 8° 自锁</text>
+  <path class="lead" d="M236,918 L206,934"/>
+  <text class="ts" x="204" y="938" text-anchor="end">凸轮 3 刻度</text>
+  <text class="ts" x="204" y="952" text-anchor="end">0.05 / 0.10 / 0.15</text>
+  <text class="td" x="306" y="860" text-anchor="middle">Ø2.55</text>
+
+  <!-- 标注：右 -->
+  <path class="lead" d="M394,865 L440,846"/>
+  <text class="td" x="442" y="842">硅胶套 0.225 壁</text>
+  <text class="ts" x="442" y="856">2.55/3.00 × 5.0</text>
+  <path class="lead" d="M414,895 L452,916"/>
+  <text class="ts" x="454" y="920">0.4 导角（接触 4.6）</text>
+
+  <!-- 尺寸：孔 Ø3.00 -->
+  <line class="dm" x1="476" y1="865" x2="476" y2="895"/>
+  <line class="dm" x1="469" y1="865" x2="483" y2="865"/>
+  <line class="dm" x1="469" y1="895" x2="483" y2="895"/>
+  <text class="td" x="486" y="876">Ø3.00±0.05</text>
+  <text class="ts" x="486" y="890">H-1</text>
+  <line class="dm2" x1="384" y1="857" x2="440" y2="857"/>
+  <line class="dm2" x1="384" y1="903" x2="440" y2="903"/>
+  <text class="td" x="446" y="952">Ø3.10 锁位</text>
+  <text class="ts" x="446" y="966">过盈 0.10</text>
+
+  <!-- 尺寸：孔深 5.0 -->
+  <line class="dm" x1="370" y1="1000" x2="420" y2="1000"/>
+  <line class="dm" x1="370" y1="993" x2="370" y2="1007"/>
+  <line class="dm" x1="420" y1="993" x2="420" y2="1007"/>
+  <text class="td" x="395" y="1018" text-anchor="middle">5.0 孔深 H-2</text>
+
+  <!-- 有效接触长度以引线标注（见右） -->
+
+  <!-- 尺寸：垫 1.0 / 板 3.0 -->
+  <line class="dm" x1="360" y1="1044" x2="370" y2="1044"/>
+  <line class="dm" x1="360" y1="1037" x2="360" y2="1051"/>
+  <line class="dm" x1="370" y1="1037" x2="370" y2="1051"/>
+  <text class="td" x="374" y="1062">1.0</text>
+  <line class="dm" x1="330" y1="1044" x2="360" y2="1044"/>
+  <line class="dm" x1="330" y1="1037" x2="330" y2="1051"/>
+  <text class="td" x="345" y="1062" text-anchor="middle">3.0</text>
+
+  <!-- ==================== D 接口板 ==================== -->
+  <text class="h" x="960" y="672">D — 接口板 B 结合面（1:4）</text>
+  <line x1="960" y1="686" x2="1440" y2="686" stroke="#ddd" stroke-width="1"/>
+
+  <rect x="1080" y="772" width="184" height="184" fill="#c9d4dd" stroke="#2b2b2b" stroke-width="1.4"/>
+  <circle cx="1172" cy="864" r="18" fill="#eef1f4" stroke="#2b2b2b" stroke-width="1.2"/>
+  <circle cx="1172" cy="864" r="10" fill="none" stroke="#2b2b2b" stroke-width="1"/>
+  <g fill="#fff" stroke="#2b2b2b" stroke-width="1.2">
+    <circle cx="1080" cy="864" r="6"/><circle cx="1264" cy="864" r="6"/>
+    <circle cx="1172" cy="772" r="6"/><circle cx="1172" cy="956" r="6"/>
+  </g>
+  <g fill="#fff" stroke="#c0392b" stroke-width="1.8">
+    <circle cx="1092" cy="864" r="8"/><circle cx="1252" cy="864" r="8"/>
+  </g>
+  <line class="dm" x1="1092" y1="834" x2="1252" y2="834"/>
+  <line class="dm" x1="1092" y1="827" x2="1092" y2="841"/>
+  <line class="dm" x1="1252" y1="827" x2="1252" y2="841"/>
+  <text class="td" x="1172" y="826" text-anchor="middle">40 ±0.02（2×Ø4 H8）</text>
+
+  <g fill="#2b2b2b">
+    <rect x="1222" y="908" width="7" height="7" rx="1.5"/>
+    <rect x="1233" y="908" width="7" height="7" rx="1.5"/>
+    <rect x="1244" y="908" width="7" height="7" rx="1.5"/>
+  </g>
+  <circle cx="1204" cy="926" r="4" fill="#fff" stroke="#2b2b2b" stroke-width="1.2"/>
+
+  <g fill="#fff" stroke="#1f6feb" stroke-width="1.3" stroke-dasharray="4 2">
+    <rect x="1048" y="858" width="26" height="12" rx="6"/>
+    <rect x="1270" y="858" width="26" height="12" rx="6"/>
+    <rect x="1166" y="746" width="12" height="22" rx="6"/>
+    <rect x="1166" y="960" width="12" height="22" rx="6"/>
+  </g>
+
+  <line class="dm" x1="1080" y1="986" x2="1264" y2="986"/>
+  <line class="dm" x1="1080" y1="979" x2="1080" y2="993"/>
+  <line class="dm" x1="1264" y1="979" x2="1264" y2="993"/>
+  <text class="td" x="1172" y="1004" text-anchor="middle">46 × 46 × 3</text>
+
+  <text class="ts" x="960" y="1032">红 2×Ø4 H8 销孔 @40（一面两销，限 5 DOF）</text>
+  <text class="ts" x="960" y="1050">黑 4×M3 Ø46 沉头（与 v3 通用）</text>
+  <text class="ts" x="960" y="1068">蓝 ±3 长圆槽（Y 向用 0.5 垫片组）</text>
+  <text class="ts" x="960" y="1086">■ 3bit 色码  ○ Ø2 h8×0.8 定位凸台</text>
+
+  <!-- ==================== 图签 ==================== -->
+  <line x1="14" y1="1104" x2="1466" y2="1104" stroke="#111" stroke-width="1.2"/>
+  <text class="ts" x="34" y="1126">FD-M2F-01 · A 背孔插头 + B 接口板 + C 腰托 + D 二次保险环 · 15.73 g · ¥9.4（量产 BOM）</text>
+  <text class="ts" x="34" y="1146">打样 PETG FDM（0.12/0.16 层，4 壁）+ 硅胶 A50；首件 25 件（含变体），硬件 ¥77–96</text>
+  <text class="ts" x="1120" y="1126">图号 FD-FIX-F15-01</text>
+  <text class="ts" x="1120" y="1146">Rev 1.0 · 2026-12-27</text>
+</svg>
