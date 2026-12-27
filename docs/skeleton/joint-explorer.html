@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>FD-SK-F15 v0 · 点关节看链路</title>
+<style>
+  :root{--ink:#1d2630;--grey:#8c9aa8;--org:#a35a20;--orgh:#f0a13a;--brz:#b5651d;--blu:#2f6ea8;--grn:#2e8b57;}
+  *{box-sizing:border-box}
+  body{margin:0;background:#eef1f4;color:var(--ink);font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+  header{padding:16px 24px 10px;background:#fff;border-bottom:1px solid #dfe5ec}
+  h1{margin:0;font-size:18px}
+  .sub{color:#5b6a78;font-size:12px;margin-top:5px}
+  main{display:flex;gap:16px;padding:16px 24px;flex-wrap:wrap}
+  canvas{background:#fff;border:1px solid #dfe5ec;border-radius:8px;cursor:pointer}
+  .side{width:330px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+  button.j{font:inherit;font-size:12px;padding:7px 6px;border:1px solid #d5dde5;background:#fff;border-radius:6px;cursor:pointer;text-align:left}
+  button.j:hover{border-color:#f0a13a}
+  button.j.on{background:#fff6e8;border-color:#f0a13a;font-weight:600;color:#7a4a12}
+  .card{background:#fff;border:1px solid #dfe5ec;border-radius:8px;padding:14px}
+  .row{display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-bottom:1px dashed #eef1f4}
+  .row b{font-weight:600}
+  .k{color:var(--grey)}
+  .big{font-size:20px;font-weight:700;color:#a35a20;margin:2px 0 6px}
+  .chain{display:flex;align-items:center;gap:4px;margin:10px 0 4px;font-size:11px}
+  .chip{flex:1;text-align:center;padding:6px 2px;border-radius:5px;border:1px solid #dfe5ec;color:#8c9aa8;background:#f8fafc}
+  .chip.on{border-color:#f0a13a;background:#fff6e8;color:#7a4a12;font-weight:600}
+  .arw{color:#b4bfca}
+</style>
+</head>
+<body>
+<header>
+  <h1>点一个关节，看它由谁带、怎么带</h1>
+  <div class="sub">左图画的是同一台机器：橙=舵机　铜=夹爪　蓝=直驱轴　绿=拉线。点右侧按钮或图上的橙点都行。</div>
+</header>
+<main>
+  <canvas id="cv" width="720" height="600"></canvas>
+  <div class="side">
+    <div class="grid" id="btns"></div>
+    <div class="card" id="card"></div>
+  </div>
+</main>
+<script>
+const J = [
+ {id:'head_yaw', n:'① 头 左右转', s:'SCS0009 #1', t:'直驱 Ø4 竖轴', c:'后脑下缘夹', rg:'±38°', sp:'17 °/s', px:[0,138], pv:[0,138], r:22, a:[-38,38], arc:'yaw'},
+ {id:'head_pitch', n:'② 头 点头', s:'SCS0009 #2', t:'L 支架到耳侧', c:'耳侧 2 点夹', rg:'−20…+25°', sp:'11 °/s', px:[-16,140], pv:[0,135], r:20, a:[-20,25], arc:'pitch'},
+ {id:'waist', n:'③ 腰 转', s:'SCS0009 #3（偏置）', t:'拉线 2:1', c:'胸环（两半）', rg:'±22°', sp:'13 °/s', px:[-30,100], pv:[0,101], r:24, a:[-22,22], arc:'yaw'},
+ {id:'shR_p', n:'④ 肩 抬/放 R', s:'SCS0009 #7', t:'同轴 Ø4 延长轴', c:'上臂夹 R', rg:'0…96°', sp:'57 °/s', px:[-9,122], pv:[0,119], r:27, a:[0,96], arc:'arm', side:1},
+ {id:'shR_r', n:'⑤ 肩 张/收 R', s:'SCS0009 #6', t:'前向轴', c:'上臂夹 R', rg:'4…22°', sp:'16 °/s', px:[-13,114], pv:[0,119], r:20, a:[4,22], arc:'roll', side:1},
+ {id:'elR', n:'⑥ 肘 弯 R', s:'SCS0009 #8', t:'串在肩轴上', c:'前臂夹 R', rg:'0…135°', sp:'97 °/s', px:[-3,96], pv:[0,92], r:21, a:[0,135], arc:'elbow', side:1},
+ {id:'shL_p', n:'⑦ 肩 抬/放 L', s:'SCS0009 #9', t:'同轴 Ø4 延长轴', c:'上臂夹 L', rg:'0…96°', sp:'57 °/s', px:[9,122], pv:[0,119], r:27, a:[0,96], arc:'arm', side:-1},
+ {id:'shL_r', n:'⑧ 肩 张/收 L', s:'SCS0009 #8', t:'前向轴', c:'上臂夹 L', rg:'4…22°', sp:'13 °/s', px:[13,114], pv:[0,119], r:20, a:[4,22], arc:'roll', side:-1},
+ {id:'elL', n:'⑨ 肘 弯 L', s:'SCS0009 #10', t:'串在肩轴上', c:'前臂夹 L', rg:'0…135°', sp:'85 °/s', px:[3,96], pv:[0,92], r:21, a:[0,135], arc:'elbow', side:-1},
+ {id:'base', n:'⑩ 底座 自转', s:'STS3215 #1', t:'直驱 齿轮/直接', c:'整机', rg:'360°', sp:'—', px:[-30,4], pv:[0,4], r:60, a:[-70,70], arc:'base'}
+];
+const cv = document.getElementById('cv'), g = cv.getContext('2d');
+const K = 2.9, OX = 390, OY = 560;
+const X = y => OX + y * K, Y = z => OY - z * K;
+let sel = 0;
+const RAD = Math.PI / 180;
+
+function fig(){
+  g.save();
+  g.fillStyle = '#dde5ee'; g.strokeStyle = '#b3bfcb'; g.lineWidth = 1;
+  // 腿
+  g.lineWidth = 5.6; g.strokeStyle = '#ccd6e0'; g.lineCap = 'round';
+  [-3.4, 3.4].forEach(dx => { g.beginPath(); g.moveTo(X(dx), Y(53)); g.lineTo(X(dx*1.1), Y(8)); g.stroke(); });
+  // 躯干
+  g.beginPath();
+  g.moveTo(X(-7.5), Y(126)); g.lineTo(X(7.5), Y(126)); g.lineTo(X(8), Y(112));
+  g.lineTo(X(6), Y(72)); g.lineTo(X(-6), Y(72)); g.lineTo(X(-8), Y(112)); g.closePath();
+  g.fillStyle = '#d7dfe8'; g.fill(); g.strokeStyle = '#b3bfcb'; g.lineWidth = 1; g.stroke();
+  // 裙
+  g.beginPath(); g.moveTo(X(-6), Y(72)); g.lineTo(X(6), Y(72)); g.lineTo(X(11), Y(52));
+  g.lineTo(X(-11), Y(52)); g.closePath(); g.fillStyle = '#dfe6ee'; g.fill(); g.stroke();
+  // 头
+  g.beginPath(); g.arc(X(0), Y(136), 9.6*K, 0, 7); g.fillStyle = '#e6ebf1'; g.fill(); g.stroke();
+  // 手臂（静止姿）
+  g.lineCap = 'round'; g.strokeStyle = '#ccd6e0'; g.lineWidth = 7;
+  [[1],[-1]].forEach(([s])=>{ g.beginPath(); g.moveTo(X(s*4), Y(119)); g.lineTo(X(s*7), Y(94)); g.lineTo(X(s*9), Y(73)); g.stroke(); });
+  g.restore();
+}
+
+function servoBox(j, on){
+  g.save();
+  g.fillStyle = on ? '#f0a13a' : '#a35a20';
+  g.strokeStyle = '#5c3312'; g.lineWidth = 1.2;
+  const s = 13;
+  g.beginPath(); g.roundRect(X(j.px[0])-s, Y(j.px[1])-s, s*2, s*2, 3); g.fill(); g.stroke();
+  g.fillStyle = '#fff8ee'; g.beginPath(); g.roundRect(X(j.px[0])-6, Y(j.px[1])-6, 12, 12, 2); g.fill();
+  g.restore();
+}
+
+function draw(){
+  g.clearRect(0,0,720,600);
+  // 台面
+  g.fillStyle = '#f2f5f8'; g.fillRect(X(-100), Y(0), 200*K, 7*K);
+  g.strokeStyle = '#d5dde5'; g.strokeRect(X(-100), Y(0), 200*K, 7*K);
+  fig();
+  // 机架立柱
+  g.fillStyle = '#f2f5f8'; g.fillRect(X(-70), Y(150), 18*K, 150*K);
+  g.strokeStyle = '#dde4ea'; g.strokeRect(X(-70), Y(150), 18*K, 150*K);
+  // 舵机
+  J.forEach((j,i)=>servoBox(j, i===sel));
+  // 选中：轴 / 拉线 + 夹爪 + 弧
+  const j = J[sel];
+  const px = X(j.px[0]), py = Y(j.px[1]);
+  const vx = X(j.pv[0]), vy = Y(j.pv[1]);
+  g.save();
+  if(j.id === 'waist'){
+    g.strokeStyle = '#2e8b57'; g.setLineDash([5,4]); g.lineWidth = 2;
+    g.beginPath(); g.moveTo(px+6, py-4); g.lineTo(vx-24, vy-14); g.stroke();
+    g.beginPath(); g.moveTo(px+6, py+4); g.lineTo(vx-24, vy+14); g.stroke();
+    g.setLineDash([]);
+    g.strokeStyle = '#b5651d'; g.lineWidth = 5; g.beginPath(); g.arc(vx, vy, 26, 120*RAD, 420*RAD); g.stroke();
+  } else if(Math.abs(j.pv[0]-j.px[0])+Math.abs(j.pv[1]-j.px[1]) > 2){
+    g.strokeStyle = '#2f6ea8'; g.lineWidth = 5; g.beginPath(); g.moveTo(px, py); g.lineTo(vx, vy); g.stroke();
+  }
+  g.strokeStyle = '#b5651d'; g.fillStyle = '#b5651d';
+  if(j.id==='base'){
+    g.lineWidth = 4; g.beginPath(); g.moveTo(X(-46),Y(6)); g.lineTo(X(46),Y(6)); g.stroke();
+  } else if(j.arc==='arm' || j.arc==='elbow'){
+    const sx = X(j.side*3), sy = Y(119);
+    g.beginPath(); g.arc(vx, vy, 15, 0, 7); g.fillStyle='#b5651d'; g.fill();
+  } else if(j.arc==='roll'){
+    g.beginPath(); g.arc(vx, vy, 6, 0, 7); g.fill();
+  } else {
+    g.lineWidth = 5; g.beginPath(); g.arc(vx, vy, j.id==='head_yaw'? 24:20, 0, 7); g.stroke();
+  }
+  // 行程弧
+  g.strokeStyle = '#f0a13a'; g.lineWidth = 3;
+  let a0, a1;
+  if(j.arc==='yaw'){ a0 = (-j.a[1])*RAD - Math.PI/2; a1 = (-j.a[0])*RAD - Math.PI/2; }
+  else if(j.arc==='pitch'){ a0 = (j.a[0]-90)*RAD; a1 = (j.a[1]-90)*RAD; }
+  else if(j.arc==='arm'){ a0 = (90 - j.a[1])*RAD; a1 = (90 - j.a[0])*RAD; }
+  else if(j.arc==='elbow'){ a0 = (90 - j.a[1])*RAD; a1 = (90 - j.a[0])*RAD; }
+  else if(j.arc==='roll'){ a0 = (-j.a[1])*RAD - Math.PI/2; a1 = (-j.a[0])*RAD - Math.PI/2; }
+  else { a0 = -j.a[1]*RAD; a1 = j.a[1]*RAD; }
+  const R = j.r * K;
+  g.beginPath(); g.arc(vx, vy, R, a0, a1); g.stroke();
+  // 端点小箭头
+  g.fillStyle = '#f0a13a';
+  g.beginPath(); g.arc(vx + R*Math.cos(a1), vy + R*Math.sin(a1), 5, 0, 7); g.fill();
+  // 关节名贴在弧旁
+  g.fillStyle = '#7a4a12'; g.font = '600 13px sans-serif';
+  const lx = vx + R*Math.cos((a0+a1)/2), ly = vy + R*Math.sin((a0+a1)/2);
+  g.fillText(j.rg, lx + 8, ly - 6);
+  g.restore();
+  // 底座整体旋转提示
+  if(j.id==='base'){
+    g.save(); g.strokeStyle='#f0a13a'; g.setLineDash([6,5]); g.lineWidth=2;
+    g.beginPath(); g.arc(X(0), Y(80), 120, 0, 7); g.stroke(); g.restore();
+  }
+}
+
+function card(){
+  const j = J[sel];
+  const step = i => `<span class="chip ${i===3?'':''}">`;
+  document.getElementById('card').innerHTML = `
+    <div class="k" style="font-size:11px">当前关节</div>
+    <div class="big">${j.n}</div>
+    <div class="row"><span class="k">行程</span><b>${j.rg}</b></div>
+    <div class="row"><span class="k">峰值速度</span><b>${j.sp}</b></div>
+    <div class="row"><span class="k">舵机</span><b>${j.s}</b></div>
+    <div class="row"><span class="k">传动</span><b>${j.t}</b></div>
+    <div class="row"><span class="k">夹爪</span><b>${j.c}</b></div>
+    <div class="chain">
+      <span class="chip on">舵机</span><span class="arw">→</span>
+      <span class="chip on">传动</span><span class="arw">→</span>
+      <span class="chip on">夹爪</span><span class="arw">→</span>
+      <span class="chip on">关节</span>
+    </div>
+    <div class="k" style="font-size:11px;margin-top:8px">橙色弧 = 该关节的运动行程；图上高亮的方块是驱动它的舵机。</div>`;
+}
+
+document.getElementById('btns').innerHTML = J.map((j,i)=>`<button class="j" data-i="${i}">${j.n}</button>`).join('');
+document.getElementById('btns').addEventListener('click', e=>{
+  const b = e.target.closest('button.j'); if(!b) return;
+  sel = +b.dataset.i; sync();
+});
+cv.addEventListener('click', e=>{
+  const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+  let best = -1, bd = 26;
+  J.forEach((j,i)=>{ const d = Math.hypot(X(j.px[0])-mx, Y(j.px[1])-my); if(d<bd){ bd=d; best=i; } });
+  if(best>=0){ sel = best; sync(); }
+});
+function sync(){
+  document.querySelectorAll('button.j').forEach((b,i)=>b.classList.toggle('on', i===sel));
+  draw(); card();
+}
+sync();
+</script>
+</body>
+</html>

@@ -325,7 +325,7 @@ def fig2():
     p.txt(950, 760, 'E 与 R3 的关系', 'h')
     p.txt(950, 782, '槽位号/总线 ID 完全沿用 rig_FD-R3-FULL：用 1,2,3,5,6,8,10,11,13 + 25。', 'ts')
     p.txt(950, 799, '稀疏帧 9 节点 → 35 B；T1(13 槽) 是 47 B。同一套 .rig/.fdj 格式。', 'ts')
-    open(os.path.join(OUT, 'fig2-topology.svg'), 'w', encoding='utf-8').write(
+    open(os.path.join(OUT, 'fig14-topology.svg'), 'w', encoding='utf-8').write(
         p.svg('FD-SK-F15 v0 · 运动链与自由度分配'))
 
 # ---------------------------------------------------------------- fig3 动作分步
@@ -381,7 +381,7 @@ def fig3():
         p.add('</g>')
     p.txt(26, 776, '注：A1 全程最大关节速度 97 °/s、最大加速度 611 °/s²；余弦缓动，段内无速度台阶。'
                    '红色右臂（持枪手），蓝色左臂（托枪手）。', 'ts')
-    open(os.path.join(OUT, 'fig3-storyboard.svg'), 'w', encoding='utf-8').write(
+    open(os.path.join(OUT, 'fig16-storyboard.svg'), 'w', encoding='utf-8').write(
         p.svg('A1 举枪瞄准 · 分步示意（侧视，躯干为参考）'))
 
 # ---------------------------------------------------------------- 动画
