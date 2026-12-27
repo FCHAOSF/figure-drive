@@ -261,7 +261,7 @@ figures.json 记 **23 轴**，其中腰部写成"1 轴（胸部球关节）"。�
 
 **转身怎么分**：沿用 R3 的 turn 分配器（`total_yaw` ≤22° 全给腰；22…162° 腰锁 22、余量给台；>162° 报 E01）。A2 的 100° 转身因此是"腰 20 + 台 100"。
 
-![图13 底座自转](figs/fig13-base-yaw.svg)
+![图15 底座自转](figs/fig13-base-yaw.svg)
 
 > **图 15**　底座只干一件事：把整个台子（立柱、9 只舵机、夹具、手办）一起转到该朝的方向，671 g 的东西刚性随动。
 
@@ -321,7 +321,7 @@ SCS0009 20 g / 手办整臂 7.5 g = 2.7 倍
 
 **延长轴是这套传动的核心件**：肩 pitch 的舵机在 |x|=42，而肩心在 |x|=15，中间 27 mm 全靠一根 Ø4 轴 + 两个 683ZZ 支承。轴上的弯矩 = 手臂重量 × 力臂 ≈ 27 mN·m，Ø4 钢轴的弯曲应力 2.1 MPa（许用 200），挠度 0.02 mm——不是问题。**双轴承是必须的**：单轴承会让夹爪在 0.5 N 侧向力下歪 0.3°，直接体现为夹持点滑移。
 
-![图14 运动链拓扑](figs/fig14-topology.svg)
+![图16 运动链拓扑](figs/fig14-topology.svg)
 
 > **图 16**　把 9 个舵机、各自带的肢体和末端位移画在一张树上，就能看出为什么先砍腕和 twist。
 
@@ -430,7 +430,7 @@ R-SAF-06 要求"顶部 100 mm 处 50 N 水平推力滑移 ≤5 mm"。整机 1.27
 | **A4** | 抬手挥别 | **3.6 s** | 0→1.15 s 右肩 96、外展 26、肘 72、头 −8/−4 → 1.45/1.75/2.05/2.35/2.65 s 肘 72↔78 摆 3 次 → 3.60 s 回零 |
 | **A5** | 小幅摆动 | **4.0 s** | 腰 ±6、台 ∓8、双肩 ±4、头 ∓5、pitch ±2，1.5 个周期 |
 
-![图16 举枪分步](figs/fig16-storyboard.svg)
+![图19 举枪分步](figs/fig16-storyboard.svg)
 
 > **图 19**　举枪瞄准拆成 6 格：从自然下垂到枪口朝前，每格标注该时刻的肩/肘/头角度。
 
@@ -654,6 +654,7 @@ python3 calc-skeleton.py    # checks.csv / mass.csv / bom.csv / dof.csv / motion
 python3 fig-skeleton.py     # figs/fig1 / fig14 / fig16 + anim.html（布局、拓扑、分步）
 python3 fig-drive.py        # figs/fig2–fig13 + joint-explorer.html（夹持、驱动总图、逐关节、底座）
 python3 fig-pointline.py    # figs/fig17–fig20 + skeleton-hover.html（骨架、运动链、供电、总览）
+python3 check-figs.py       # 图号校验：正文图注 ↔ 附录索引表 ↔ figs/ 实际文件
 ```
 
 | 文件 | 内容 |
@@ -662,7 +663,15 @@ python3 fig-pointline.py    # figs/fig17–fig20 + skeleton-hover.html（骨架�
 | `figs/fig1-layout.svg` | 图 1 整体布局：侧视 / 俯视 / 正视 + 13 处标注 + 尺寸链 |
 | `figs/fig2-clamp.svg` | 图 2 夹持放大：夹哪一段、4.8 N 怎么闭合、力走到哪 |
 | `figs/fig3-drive-map.svg` | 图 3 驱动总图：10 只舵机 → 传动 → 夹爪 → 关节 |
-| `figs/fig4–fig12-*.svg` | 图 4–12 逐关节示意（头 yaw/pitch、腰、左右肩抬放/张收、左右肘） |
+| `figs/fig4-head-yaw.svg` | 图 4 头左右转（yaw） |
+| `figs/fig5-head-pitch.svg` | 图 5 头点头（pitch） |
+| `figs/fig6-waist-yaw.svg` | 图 6 腰转（拉线 2:1） |
+| `figs/fig7-shoulder-pitch-R.svg` | 图 7 右肩抬/放 |
+| `figs/fig8-shoulder-roll-R.svg` | 图 8 右肩张/收 |
+| `figs/fig9-elbow-R.svg` | 图 9 右肘弯 |
+| `figs/fig10-shoulder-pitch-L.svg` | 图 10 左肩抬/放 |
+| `figs/fig11-shoulder-roll-L.svg` | 图 11 左肩张/收 |
+| `figs/fig12-elbow-L.svg` | 图 12 左肘弯 |
 | `figs/fig13-base-yaw.svg` | 图 15 底座自转：哪些跟着转、哪些不转 |
 | `figs/fig14-topology.svg` | 图 16 运动链 T0–T9 + 24 DOF 分配 + 力矩上限 + 与 R3 的槽位关系 |
 | `figs/fig16-storyboard.svg` | 图 19 A1 举枪的 6 格分步（侧视） |
@@ -680,5 +689,6 @@ python3 fig-pointline.py    # figs/fig17–fig20 + skeleton-hover.html（骨架�
 | `motions.json` | 5 段动作的关键帧与逐关节峰值速度/加速度 |
 | `summary.json` | 全部数字的机读版（绘图脚本的唯一输入） |
 | `calc-skeleton.py` / `fig-skeleton.py` / `fig-drive.py` / `fig-pointline.py` | 单源计算与出图 |
+| `check-figs.py` | 图号一致性校验（21 条图注 / 索引表 / 文件三方比对） |
 
 **下一步（不属于 v0）**：H-S2 实测 → 回写力矩上限 → P2/P3 打样 → 若 R-SK-1 触发则肘改软轴 → v1 再议腕驱动与 FD-M1S。

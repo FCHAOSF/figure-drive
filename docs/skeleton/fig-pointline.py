@@ -103,19 +103,19 @@ def node(p, x, y, kind='R', label='', side='right', sub='', rng='', servo=False,
     # 标签
     if label:
         if side == 'right':
-            p.txt(x + (30 if servo else 14), y - 3, label, 9.5, INK if not dim else DASH, 'start', '600')
+            p.txt(x + (34 if servo else 14), y - 3, label, 9.5, INK if not dim else DASH, 'start', '600')
             if sub:
-                p.txt(x + (30 if servo else 14), y + 9, sub, 8, '#7b8794', 'start')
+                p.txt(x + (34 if servo else 14), y + 9, sub, 8, '#7b8794', 'start')
         elif side == 'left':
-            p.txt(x - (30 if servo else 14), y - 3, label, 9.5, INK if not dim else DASH, 'end', '600')
+            p.txt(x - (34 if servo else 14), y - 3, label, 9.5, INK if not dim else DASH, 'end', '600')
             if sub:
-                p.txt(x - (30 if servo else 14), y + 9, sub, 8, '#7b8794', 'end')
+                p.txt(x - (34 if servo else 14), y + 9, sub, 8, '#7b8794', 'end')
         elif side == 'top':
             p.txt(x, y - 14, label, 9.5, INK if not dim else DASH, 'middle', '600')
             if sub:
                 p.txt(x, y - 24, sub, 8, '#7b8794', 'middle')
     if rng:
-        dx = (30 if servo else 14)
+        dx = (34 if servo else 14)
         dy = 21 if sub else 10
         if side == 'left':
             p.txt(x - dx, y + dy, rng, 8, ACC, 'end')
@@ -210,10 +210,10 @@ def fig17():
     node(p, *N['slide'], 'P', '滑台', 'left', '升降 24 mm（手动）')
     node(p, *N['e0'], 'F', '背架 E0', 'left')
     node(p, *N['pelvis'], 'F', '骨盆夹具', 'left', 'A/B/C/D 四件')
-    node(p, *N['chest'], 'R', '胸环', 'right', '', rng='±22°', servo=True, sname='③')
+    node(p, *N['chest'], 'R', '腰转（胸环）', 'right', '', rng='±22°', servo=True, sname='③')
     node(p, *N['yoke'], 'F', '肩桥', 'left')
-    node(p, *N['headY'], 'R', '头 yaw', 'left', '', rng='±38°', servo=True, sname='①')
-    node(p, *N['headP'], 'R', '头 pitch', 'left', '−20…25°', rng='', servo=True, sname='②')
+    node(p, *N['headY'], 'R', '头 yaw', 'right', '', rng='±38°', servo=True, sname='①')
+    node(p, *N['headP'], 'R', '头 pitch', 'right', '−20…25°', rng='', servo=True, sname='②')
     node(p, *N['neck'], 'F', '颈环夹', 'right', '2 垫 + 后脑垫')
     node(p, *N['figHead'], 'F', '手办头', 'right', '被动', dim=True, dashed=True)
     node(p, *N['podL'], 'R', '肩张/收 L', 'left', '', '4…22°', servo=True, sname='⑧', servo_dx=1)
@@ -228,11 +228,11 @@ def fig17():
     node(p, *N['elbowR'], 'R', '肘 R', 'right', '', '0…135°', servo=True, sname='⑥', servo_dx=-1)
     node(p, *N['clampFR'], 'F', '前臂夹 R', 'right', '')
     node(p, *N['figArmR'], 'F', '手办臂 R', 'right', '被动', dim=True, dashed=True)
-    # 运动弧（画在主干左侧，避开标签）
-    p.arc_arrow(N['baseR'][0] - 26, N['baseR'][1], 16, math.radians(120), math.radians(-120), None)
-    p.arc_arrow(N['chest'][0] - 24, N['chest'][1], 15, math.radians(150), math.radians(30), None)
-    p.arc_arrow(N['headY'][0] - 24, N['headY'][1], 14, math.radians(150), math.radians(30), None)
-    p.arc_arrow(N['headP'][0] + 24, N['headP'][1], 14, math.radians(-150), math.radians(-30), None)
+    # 运动弧（全部画在主干左侧，标签统一在右侧，互不压线）
+    p.arc_arrow(N['baseR'][0] - 32, N['baseR'][1], 16, math.radians(120), math.radians(-120), None)
+    p.arc_arrow(N['chest'][0] - 32, N['chest'][1], 15, math.radians(150), math.radians(30), None)
+    p.arc_arrow(N['headY'][0] - 32, N['headY'][1], 14, math.radians(150), math.radians(30), None)
+    p.arc_arrow(N['headP'][0] - 32, N['headP'][1], 14, math.radians(150), math.radians(30), None)
     for s, sgn in (('L', 1), ('R', -1)):
         pod = N['pod' + s]; shp = N['shP' + s]; elb = N['elbow' + s]
         p.arc_arrow(pod[0] + sgn * 62, pod[1], 13, math.radians(-70), math.radians(70), None)
@@ -425,7 +425,7 @@ def fig20():
     lab = [('base', '底板 200×200', 'right'), ('baseR', '底座自转 ±140°', 'right'),
            ('col', '立柱 2020', 'left'), ('slide', '滑台 P', 'left'),
            ('e0', '背架 E0', 'left'), ('pelvis', '骨盆夹具', 'left'),
-           ('chest', '胸环 ±22°', 'right'), ('yoke', '肩桥', 'left'),
+           ('chest', '腰转 ±22°', 'right'), ('yoke', '肩桥', 'left'),
            ('headY', '头 yaw ±38°', 'left'), ('headP', '头 pitch', 'left'),
            ('neck', '颈环夹', 'right'),
            ('podL', '肩张/收', 'left'), ('shPL', '肩抬/放', 'left'), ('elbowL', '肘', 'left'),
